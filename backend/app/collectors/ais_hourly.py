@@ -40,7 +40,9 @@ def _area_of(lat: float, lon: float) -> str | None:
 
 
 def connect_db() -> psycopg.Connection:
-    ref, pw = os.environ["SUPABASE_PROJECT_REF"], os.environ["SUPABASE_INGEST_PASSWORD"]
+    ref, pw = os.environ["SUPABASE_PROJECT_REF"], os.environ.get("SUPABASE_INGEST_PASSWORD", "")
+    if not pw:
+        raise SystemExit("Segredo SUPABASE_INGEST_PASSWORD vazio ou ausente no GitHub (confira o nome exato).")
     region = os.environ.get("SUPABASE_REGION", "sa-east-1")
     last = None
     for host in (f"aws-0-{region}.pooler.supabase.com", f"aws-1-{region}.pooler.supabase.com"):
