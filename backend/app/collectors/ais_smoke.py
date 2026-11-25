@@ -27,8 +27,22 @@ async def main(seconds: int) -> None:
     sub = {"APIKey": s.aisstream_api_key, "BoundingBoxes": list(BOXES.values()),
            "FilterMessageTypes": ["PositionReport", "ShipStaticData"]}
     types, ok, bad, ships, sample = Counter(), 0, 0, set(), []
+    ws, attempts = None, []
+    for attempt in range(1, 4):                      # handshake can be slow; retry with longer timeout
+        t0 = time.time()
+        try:
+            ws = await websockets.connect(s.aisstream_url, open_timeout=45, ping_interval=20)
+            attempts.append({"tentativa": attempt, "resultado": "ok", "segundos": round(time.time() - t0, 1)})
+            break
+        except Exception as e:                       # noqa: BLE001 - report any connection failure
+            attempts.append({"tentativa": attempt, "resultado": type(e).__name__, "detalhe": str(e)[:200],
+                             "segundos": round(time.time() - t0, 1)})
+            await asyncio.sleep(5 * attempt)
+    if ws is None:
+        print(json.dumps({"conectou": False, "tentativas": attempts}, ensure_ascii=False, indent=2))
+        return
     end = time.time() + seconds
-    async with websockets.connect(s.aisstream_url) as ws:
+    async with ws:
         await ws.send(json.dumps(sub))
         while time.time() < end:
             try:
@@ -49,7 +63,7 @@ async def main(seconds: int) -> None:
                     bad += 1
                     if bad == 1:
                         print("Mensagem não normalizada (verificar campos):", json.dumps(msg)[:600])
-    print(json.dumps({"segundos": seconds, "mensagens_por_tipo": types, "posicoes_validas": ok,
+    print(json.dumps({"conectou": True, "tentativas": attempts, "segundos": seconds, "mensagens_por_tipo": types, "posicoes_validas": ok,
                       "posicoes_rejeitadas": bad, "navios_distintos": len(ships), "amostra": sample},
                      default=str, ensure_ascii=False, indent=2))
 
