@@ -252,6 +252,7 @@ label.f{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-fa
 .risk .ev{grid-column:2;font-size:11.5px;color:var(--mute);font-family:var(--mono)}
 .why{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.why:last-child{border-bottom:0}.why .dot{width:10px;height:10px;border-radius:50%;margin-top:6px}
 .how li{margin:6px 0;font-size:13.5px}
+.pbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:10px}.pb{border:1px solid var(--line2);padding:14px;cursor:pointer;transition:border-color .15s,transform .1s;background:var(--panel)}.pb:hover{border-color:var(--y)}.pb.on{border-color:var(--y);box-shadow:inset 3px 0 0 var(--y)}.pbh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.pbh b{font-size:15px}.pba{font-family:var(--mono);font-size:10.5px;background:var(--y);color:#03101f;padding:1px 6px}.pbt{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--yt);border:1px solid #ffcc0080;padding:1px 6px}.pb p{font-size:13.5px;margin:8px 0;color:var(--mute)}.pbk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:8px}.pbk small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--mute);letter-spacing:.04em}.pbk b{font-size:12.5px;font-weight:500}.pbk .dim{opacity:.25}.pbf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.pbf .st{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border:1px solid}.pbf .st.ok{color:var(--green);border-color:#8fb4e866}.pbf .st.val{color:var(--yt);border-color:#ffcc0080}.pb .ev{font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:6px}@media(max-width:600px){.pbk{grid-template-columns:1fr 1fr}}
 .rsearch{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr .8fr auto;gap:12px;align-items:end}.rsearch .btn{min-height:42px}@media(max-width:1100px){.rsearch{grid-template-columns:1fr 1fr}}@media(max-width:600px){.rsearch{grid-template-columns:1fr}}
 .opp{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 24px;border-top:1px solid var(--line2);font-size:14px;color:#d5e0f0;background:#ffcc0008}.how{padding-left:18px;margin:8px 0}
 @media(max-width:980px){.clhero{grid-template-columns:1fr}.clhero .k{border-left:0;border-top:1px solid var(--line2)}}
@@ -428,6 +429,7 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
         <div class="card"><div class="row" style="justify-content:space-between"><h3>Riscos monitorados</h3><span class="small muted">rota recomendada</span></div><div id="rcRisks"></div></div>
       </div>
       <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3>Cronograma do embarque</h3><span class="small muted">riscos e marcos de controle</span></div><div class="fig" id="rcTl" style="min-height:230px"></div></div>
+      <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3>Plano B · se o alerta se confirmar</h3><span class="small muted">alternativas prontas, priorizadas pelos alertas ativos · toque para ver no mapa</span></div><div id="rcPlanB" class="pbgrid"></div></div>
       <div class="grid2" style="margin-top:14px">
         <div class="card"><h3>Alternativas avaliadas</h3><div id="rcWhy"></div></div>
         <div class="card" id="rcHow"></div>
@@ -634,7 +636,7 @@ function Globe(cv,opt){
 const maps=[];
 function Map2D(svg,opt){const o={svg,opt};maps.push(o);o.render=()=>render2D(o);new ResizeObserver(()=>o.render()).observe(svg);return o;}
 function render2D(o){const svg=o.svg,opt=o.opt();const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-  const all=opt.lines.flatMap(l=>l.c).concat(opt.points.map(p=>p.c));if(!all.length){svg.innerHTML='';return;}
+  if(opt.extraPoints)opt.points=opt.points.concat(opt.extraPoints);const all=opt.lines.flatMap(l=>l.c).concat(opt.points.map(p=>p.c));if(!all.length){svg.innerHTML='';return;}
   const proj=d3.geoMercator().fitExtent([[50,64],[W-50,H-84]],{type:'MultiPoint',coordinates:all});
   const pth=d3.geoPath(proj);const L=land50||land;
   let h=`<rect width="${W}" height="${H}" fill="#030c1a"/><g class="z"><path d="${pth(d3.geoGraticule10())}" fill="none" stroke="#ffffff10"/><path d="${pth(L)}" fill="#123462" stroke="#28548e" stroke-width=".6"/>`;
@@ -807,7 +809,7 @@ function pickKey(){const v=$('#rPick').value.toLowerCase();return /suzhou|china|
 function fillPol(){const k=pickKey(),cur=$('#rPol').value;$('#rOrig').value=k;const gws=[...new Set(ALT[k].map(a=>a.gw))];
   $('#rPol').innerHTML=`<option value="ANY">Todos · melhor opção</option>`+gws.map(g=>`<option value="${g}">${POLN[g]}</option>`).join('');if(gws.includes(cur))$('#rPol').value=cur;}
 function rAlts(){const k=$('#rOrig').value,pol=$('#rPol').value||'ANY';if($('#rPod').value!=='BRSSZ')return [];return ALT[k].filter(a=>pol==='ANY'||a.gw===pol);}
-function routeSearch(){rSel='A';rcSel=null;const al=rAlts(),pod=$('#rPod').value,pol=$('#rPol').value;
+function routeSearch(){rSel='A';rcSel=null;pbSel=null;const al=rAlts(),pod=$('#rPod').value,pol=$('#rPol').value;
   $('#rDest').textContent=`Destino: ${PODN[pod]} (${pod}) · 1x40HC · carga geral`;
   const empty=!al.length;$('#rEmpty').hidden=!empty;
   if(empty){$('#rClient').hidden=true;$('#rAnalyst').hidden=true;$('#rEmpty').innerHTML=`<b>Sem schedules demo para ${esc(pol==='ANY'?'as origens':POLN[pol])} → ${PODN[pod]}.</b> Com a API DCSA dos armadores ativa, esta busca consulta as saídas reais e calcula o risco de cada transbordo.`;return;}
@@ -835,6 +837,53 @@ SHA:{
  C:[{id:'p1',n:'Transbordo adicional em Busan',sev:'medio',d:[4,7],c:[129.05,35.1],ev:'Estrutura do serviço',act:'Monitoramento da conexão em Busan.'},
     {id:'p2',n:'Fila no fundeadouro de Santos',sev:'medio',d:[38,43],c:[-46.2,-24.1],ev:'Histórico AIS · Santos',act:'Monitoramento diário da janela de atracação.'}]}};
 const SEVN={alto:'ALTO',medio:'MÉDIO',baixo:'BAIXO'};
+/* ---------- Plano B: rotas alternativas acionadas por alerta (DEMO) ---------- */
+const PB_PTS={MXP:[8.72,45.63],VCP:[-47.13,-23.01],ROT:[4.05,51.95],BCN:[2.17,41.35],PNG:[-48.51,-25.5],IOA:[-48.6,-26.12],DXB:[55.36,25.25],JEA:[55.03,24.99],PVG:[121.8,31.15],MEL:[9.4,45.5]};
+const RISKTAG={a1:'pol',a2:'pod',a3:'customs',b1:'ts',b2:'pod',c1:'road',c2:'svc',s1:'ts',s2:'pod',n1:'pol',n2:'pod',p1:'ts',p2:'pod'};
+const PBT={gw:'GATEWAY',rail:'FERROVIÁRIO',pod:'DESTINO BR',ts:'TRANSBORDO',seaair:'SEA-AIR',split:'SPLIT AÉREO',air:'AÉREO'};
+const ATLN=[[-12,35],[-20,20],[-28,5],[-34,-8],[-40,-18]];
+const PLANB={MIL:[
+ {id:'pb-spz',t:'gw',gw:'SPZ',n:'Trocar o gateway para La Spezia',what:'Mesma rota marítima direta, saindo de La Spezia (220 km de Milão).',tr:['pol'],tt:[25,30],cost:1,co2:'≈ marítimo',dec:-3,st:'Serviço publicado',stOk:1,src:'Schedule do armador',
+  path:[[[9.19,45.46],[9.83,44.1]],[[9.83,44.1],[8.5,42.6],[3,39.5],[-1,37.4],...GIB,[-46.3,-23.96]]]},
+ {id:'pb-rail',t:'rail',n:'Ferroviário até Rotterdam + serviço Norte da Europa',what:'Trem Milão (Melzo) → Rotterdam em cerca de 24 h e embarque no serviço Norte da Europa × Costa Leste da América do Sul.',tr:['pol','svc'],tt:[27,33],cost:2,co2:'menor que rodoviário',dec:-4,st:'Trem com saídas regulares; validar conexão com o navio',stOk:1,src:'Operador ferroviário (Hannibal) · schedule do armador',
+  path:[[[9.4,45.5],[8.6,47.5],[7.6,48.6],[6.5,50.5],[4.4,51.9]],[[4.05,51.95],[2,51.2],[-1.5,50],[-5,48.6],[-10,43],...ATLN,[-46.3,-23.96]]]},
+ {id:'pb-iberia',t:'gw',gw:'BCN',n:'Gateway ibérico: Barcelona ou Lisboa',what:'Rodoviário até a Península Ibérica e embarque em serviço com escala em Algeciras ou Lisboa rumo a Santos.',tr:['pol','svc'],tt:[24,31],cost:2,co2:'+ trecho rodoviário',dec:-5,st:'Serviços com escala em Lisboa e Algeciras existem; validar sailing',stOk:0,src:'Rotações publicadas pelos armadores',
+  path:[[[9.19,45.46],[7.2,43.7],[3.2,43.2],[2.17,41.35]],[[2.17,41.35],[0,38.5],[-2,37.2],...GIB,[-46.3,-23.96]]]},
+ {id:'pb-pod',t:'pod',n:'Descarregar em Paranaguá ou Itapoá',what:'Desviar a descarga para um porto do Sul e seguir por rodoviário até Jundiaí, fugindo da fila de Santos.',tr:['pod'],tt:[25,31],cost:2,co2:'+ rodoviário no Brasil',dec:6,st:'Depende de escala do serviço; terminais do Sul também operam com alta ocupação',stOk:0,src:'Rotação do serviço · ocupação dos terminais',
+  path:[[[8.92,44.41],[7.5,42.5],[3,39.5],[-1,37.4],...GIB,[-46.3,-24.6],[-48.51,-25.5]],[[-48.51,-25.5],[-47.5,-24.2],[-46.88,-23.19]]]},
+ {id:'pb-split',t:'split',n:'Split: parte urgente por aéreo até Viracopos',what:'Embarcar por aéreo Malpensa → Viracopos só o volume crítico para a data exigida; o restante segue no marítimo.',tr:['pod','ts','svc','pol','customs','road'],tt:[4,7],cost:4,co2:'alto no volume aéreo',dec:0,st:'Capacidade aérea regular',stOk:1,src:'Rotas aéreas MXP-VCP',
+  path:[[[9.19,45.46],[8.72,45.63]],[[8.72,45.63],[-47.13,-23.01]]],air:1}],
+SHA:[
+ {id:'pb-direct',t:'ts',n:'Serviço direto Ningbo, sem transbordo',what:'Trocar a rota com transbordo por um serviço direto, eliminando o risco de conexão perdida.',tr:['ts'],tt:[36,41],cost:1,co2:'≈ marítimo',dec:-3,st:'Serviço publicado',stOk:1,src:'Schedule do armador',gw:'NGB',
+  path:[[[120.6,31.3],[121.9,29.9]],[[121.9,29.9],[123,26],[118,18],[111,9],[105,3],[103.8,1.26],[100,3.5],...CAPE,[-46.3,-23.96]]]},
+ {id:'pb-seaair',t:'seaair',n:'Sea-air via Dubai',what:'Marítimo Xangai → Jebel Ali e aéreo Dubai → Viracopos. Meio-termo entre prazo e custo quando o marítimo puro estoura a data.',tr:['ts','pod','svc'],tt:[20,27],cost:3,co2:'intermediário',dec:-2,st:'Produto sea-air ofertado por grandes agentes; validar capacidade',stOk:0,src:'Ofertas sea-air via Dubai',
+  path:[[[121.6,31.2],[122,25],[115,15],[106,4],[95,6],[80,7],[65,15],[56.5,24.5],[55.03,24.99]],[[55.36,25.25],[-47.13,-23.01]]],air:1},
+ {id:'pb-pod',t:'pod',n:'Descarregar em Itapoá ou Paranaguá',what:'Usar um serviço Ásia × Costa Leste que escala nos portos do Sul e seguir por rodoviário até Jundiaí.',tr:['pod'],tt:[37,44],cost:2,co2:'+ rodoviário no Brasil',dec:10,st:'Há serviços Ásia com escala em Itapoá; validar sailing',stOk:0,src:'Rotações publicadas pelos armadores',
+  path:[[[121.6,31.2],[118,18],[111,9],[105,3],[103.8,1.26],[100,3.5],...CAPE,[-48.3,-26.4],[-48.6,-26.12]],[[-48.6,-26.12],[-47.7,-24.5],[-46.88,-23.19]]]},
+ {id:'pb-split',t:'split',n:'Split: parte urgente por aéreo até Viracopos',what:'Volume crítico por aéreo Pudong → Viracopos; o restante segue no marítimo.',tr:['ts','pod','svc','pol'],tt:[4,8],cost:4,co2:'alto no volume aéreo',dec:0,st:'Capacidade aérea regular',stOk:1,src:'Rotas aéreas PVG-VCP',
+  path:[[[120.6,31.3],[121.8,31.15]],[[121.8,31.15],[-47.13,-23.01]]],air:1}]};
+let pbSel=null;
+function planB(key,a,risks,margin){const tags=new Set(risks.filter(r=>r.sev!=='baixo').map(r=>RISKTAG[r.id]));
+  return (PLANB[key]||[]).filter(p=>p.gw!==a.gw)
+    .map(p=>{const hit=risks.filter(r=>p.tr.includes(RISKTAG[r.id])&&r.sev!=='baixo').map(r=>r.n);return {...p,hit,act:hit.length>0&&!(p.t==='split'&&margin!=null&&margin>=7)};})
+    .sort((x,y)=>(y.act-x.act)||(x.t==='split')-(y.t==='split')||x.cost-y.cost||x.tt[1]-y.tt[1]);}
+function renderPlanB(key,a,risks,ready,margin){const el=$('#rcPlanB');if(!el)return;const list=planB(key,a,risks,margin);
+  if(pbSel&&!list.find(p=>p.id===pbSel))pbSel=null;
+  if(!list.length){el.innerHTML='<p class="small muted">Sem alternativas cadastradas para esta origem.</p>';return;}
+  el.innerHTML=list.map(p=>{const d0=p.tt[0]-a.tt[0],d1=p.tt[1]-a.tt[1];const dl=new Date(+ready+p.dec*DAY);
+    const dtxt=d1<0?`${-d1} a ${Math.max(0,-d0)} dias mais rápido`:d0>0?`+${d0} a +${d1} dias`:`${d0===0?'0':d0} a +${d1} dias`;
+    return `<div class="pb ${p.id===pbSel?'on':''}" data-p="${p.id}" tabindex="0">
+      <div class="pbh"><span class="pbt">${PBT[p.t]}</span>${p.act?'<span class="pba">ALERTA ATIVO</span>':''}<b>${esc(p.n)}</b></div>
+      <p>${esc(p.what)}</p>
+      <div class="pbk"><div><small>PRAZO VS. RECOMENDADA</small><b>${p.t==='split'?p.tt[0]+' a '+p.tt[1]+' dias (volume aéreo)':dtxt}</b></div><div><small>CUSTO RELATIVO</small><b>${'$'.repeat(p.cost)}<span class="dim">${'$'.repeat(5-p.cost)}</span></b></div><div><small>CO₂</small><b>${esc(p.co2)}</b></div><div><small>DECIDIR ATÉ</small><b>${fd(dl)}</b></div></div>
+      <div class="pbf"><span class="st ${p.stOk?'ok':'val'}">${esc(p.st)}</span>${p.hit.length?`<span class="small muted">responde a: ${esc(p.hit.join(', '))}</span>`:`<span class="small muted">pronto para acionar se surgir: ${esc(p.tr.map(t=>({pol:'problema no porto de origem',pod:'fila no destino',ts:'risco no transbordo',svc:'cancelamento do serviço',road:'bloqueio rodoviário',customs:'retenção aduaneira'}[t])).slice(0,2).join(', '))}</span>`}</div>
+      <div class="ev">fonte: ${esc(p.src)}</div></div>`;}).join('');
+  el.querySelectorAll('.pb').forEach(c=>{const f=()=>{pbSel=pbSel===c.dataset.p?null:c.dataset.p;renderClient();};c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});}
+const PBLAB={'pb-spz':['La Spezia',[9.83,44.1]],'pb-rail':['Rotterdam (trem)',[4.05,51.95]],'pb-iberia':['Barcelona',[2.17,41.35]],'pb-pod':null,'pb-split':null,'pb-direct':['Ningbo',[121.9,29.9]],'pb-seaair':['Dubai',[55.36,25.25]]};
+function pbLines(key){const p=(PLANB[key]||[]).find(x=>x.id===pbSel);if(!p)return {lines:[],points:[]};
+  const lab=PBLAB[p.id]||(p.t==='pod'?(key==='MIL'?['Paranaguá',[-48.51,-25.5]]:['Itapoá',[-48.6,-26.12]]):p.t==='split'?['Viracopos',[-47.13,-23.01]]:null);
+  return {lines:p.path.map(c=>({c,col:'#eaf0f8',w:2.4,dash:1,op:.95})),points:lab?[{c:lab[1],lab:'Plano B · '+lab[0],r:5,col:'#eaf0f8',pri:3}]:[]};}
+
 let rcSel=null,rcMap=null;
 const bookable=al=>al.filter(x=>!x.stat.startsWith('Hipótese'));
 function recBest(al){if(!al.length)return null;const el=bookable(al).length?bookable(al):al,sc=scoreAlts(el);return sc.reduce((m,x)=>x.tot>m.tot?x:m).a;}
@@ -855,10 +904,12 @@ function renderClient(){const key=$('#rOrig').value,alts=rAlts();if(!alts.length
   document.querySelectorAll('#rcRisks .risk').forEach(el=>{const f=()=>{rcSel=rcSel===el.dataset.r?null:el.dataset.r;renderClient();};el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});
   $('#rcLeg').innerHTML=`<span><i style="border-color:#ffcc00"></i>Recomendada</span><span><i style="border-color:#6f7f99"></i>Alternativas</span><span style="color:#ffcc00">◇ Risco</span>`;
   if(!rcMap)rcMap=Map2D($('#rcMap'),()=>{const k=$('#rOrig').value,al=rAlts(),b=recBest(al);if(!b)return {lines:[],points:[]};
-    return {lines:[...al.filter(x=>x!==b).flatMap(x=>x.path.map(c=>({c,col:'#6f7f99',w:1.4,op:.7,dash:1}))),...b.path.map(c=>({c,col:'#ffcc00',w:3.2}))],
+    const pbl=pbLines(k);
+    return {lines:[...al.filter(x=>x!==b).flatMap(x=>x.path.map(c=>({c,col:'#6f7f99',w:1.4,op:pbSel?.35:.7,dash:1}))),...pbl.lines,...b.path.map(c=>({c,col:'#ffcc00',w:3.2}))],
       points:[...new Set(al.flatMap(x=>x.legs.flatMap(l=>[l[0],l[1]])))].map(p=>({c:P[p].c,lab:P[p].n,r:4,col:b.legs.some(l=>l[0]===p||l[1]===p)?'#ffcc00':'#6f7f99',pri:b.legs.some(l=>l[0]===p||l[1]===p)?1:0})),
-      risks:(RISK[k][b.id]||[]).map(r=>({...r,on:r.id===rcSel})),onRisk:id=>{rcSel=id;renderClient();}};});else rcMap.render();
+      extraPoints:pbl.points,risks:(RISK[k][b.id]||[]).map(r=>({...r,on:r.id===rcSel})),onRisk:id=>{rcSel=id;renderClient();}};});else rcMap.render();
   drawClientTl(a,risks,ready,due,e0,e1);
+  renderPlanB(key,a,risks,ready,margin);
   $('#rcWhy').innerHTML=others.map(o=>{const rs=(RISK[key][o.id]||[]).filter(r=>r.sev==='alto');const why=[];if(o.tt[1]>a.tt[1])why.push(`+${o.tt[1]-a.tt[1]} dias no pior caso`);if(o.ts>a.ts)why.push(`+${o.ts-a.ts} transbordo`);if(rs.length)why.push('risco alto: '+rs.map(r=>r.n).join(', '));if(o.stat.startsWith('Hipótese'))why.push('sailing a confirmar');if(o.rel[1]<10)why.push('histórico insuficiente');if(!why.length)why.push('score inferior');
     return `<div class="why"><span class="dot" style="background:${o.col}"></span><div><b>${esc(o.n)}</b><div class="small muted">${esc(o.car)} · ${o.tt[0]} a ${o.tt[1]} dias</div><div style="font-size:13.5px;margin-top:3px">${esc(why.join(' · '))}</div></div></div>`;}).join('');
   $('#rcHow').innerHTML=`<h3>Base da recomendação</h3><ul class="how"><li>Schedules dos armadores</li><li>${a.rel[1]} embarques comparáveis no corredor</li><li>AIS e fila em Santos</li><li>Alertas de clima e eventos portuários</li></ul><p class="small muted">Critérios e pesos na aba Comparativo</p><div class="notice small" style="margin-top:10px"><b>Assertividade no corredor:</b> 10 de 12 entregas dentro da janela informada</div>`;}
