@@ -1,0 +1,66 @@
+{
+  "conectou": true,
+  "tentativas": [
+    {
+      "tentativa": 1,
+      "resultado": "ok",
+      "segundos": 22.7
+    }
+  ],
+  "segundos": 90,
+  "mensagens_por_tipo": {
+    "SubscriptionConfirmation": 1,
+    "PositionReport": 21,
+    "ShipStaticData": 14
+  },
+  "posicoes_validas": 21,
+  "posicoes_rejeitadas": 0,
+  "navios_distintos": 21,
+  "amostra": [
+    {
+      "mmsi": "224069840",
+      "name": "AITA MARI",
+      "lat": 39.46143166666666,
+      "lon": -0.3204283333333333,
+      "sog_kn": 0.0,
+      "nav_status": "moored",
+      "observed_at": "2026-11-25 01:28:26+00:00"
+    },
+    {
+      "mmsi": "636023461",
+      "name": "FIONA",
+      "lat": 39.400455,
+      "lon": -0.256065,
+      "sog_kn": 0.0,
+      "nav_status": "at_anchor",
+      "observed_at": "2026-11-25 01:28:28+00:00"
+    },
+    {
+      "mmsi": "710033530",
+      "name": "SAAM CARCARA",
+      "lat": -23.969646666666666,
+      "lon": -46.29699166666667,
+      "sog_kn": 0.0,
+      "nav_status": "under_way",
+      "observed_at": "2026-11-25 01:28:32+00:00"
+    },
+    {
+      "mmsi": "253261000",
+      "name": "ZHENG HE",
+      "lat": 39.44771333333333,
+      "lon": -0.29530666666666666,
+      "sog_kn": 0.0,
+      "nav_status": "other",
+      "observed_at": "2026-11-25 01:28:55+00:00"
+    },
+    {
+      "mmsi": "710005753",
+      "name": "SM FLAMENGO",
+      "lat": -23.96108333333333,
+      "lon": -46.302791666666664,
+      "sog_kn": 2.0,
+      "nav_status": "under_way",
+      "observed_at": "2026-11-25 01:28:55+00:00"
+    }
+  ]
+}
