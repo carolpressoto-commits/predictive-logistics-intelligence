@@ -1,0 +1,36 @@
+# Teste de conexão AISStream. Roda nos servidores do GitHub quando .github/ais-trigger muda.
+# A chave vem do segredo AISSTREAM_API_KEY do repositório e nunca é impressa.
+# O resultado (sem a chave) é gravado em docs/ais/ no próprio branch.
+name: AIS smoke test
+on:
+  push:
+    branches: [prototipo-fase-3]
+    paths: ['.github/ais-trigger']
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - name: Escutar Santos e Valência por 90 s
+        working-directory: backend
+        env:
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+        run: |
+          mkdir -p ../docs/ais
+          if [ -z "$AISSTREAM_API_KEY" ]; then echo '{"erro":"segredo AISSTREAM_API_KEY não configurado"}' > ../docs/ais/smoke-result.json; exit 0; fi
+          python -m app.collectors.ais_smoke --seconds 90 > ../docs/ais/smoke-result.json 2> ../docs/ais/smoke-error.txt || true
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > ../docs/ais/smoke-ran-at.txt
+      - name: Gravar resultado no branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ais
+          git commit -m "Resultado do teste AISStream" || exit 0
+          git push
