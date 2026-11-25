@@ -1,0 +1,19 @@
+{
+  "_about": "Valores publicados, inseridos manualmente com a citação. Não há raspagem de sites de relatórios. Atualizar mensalmente a partir dos press releases públicos.",
+  "metrics": [
+    {"key": "glp.reliability.GLOBAL", "value": 50.6, "unit": "%", "period": "2026-09",
+     "definition": "Pontualidade de chegada dos navios conforme metodologia Sea-Intelligence GLP",
+     "source": "Sea-Intelligence GLP, via FreshPlaza", "source_url": "https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/"},
+    {"key": "glp.reliability.MAEU", "value": 64.8, "unit": "%", "period": "2026-09",
+     "source": "Sea-Intelligence GLP, via FreshPlaza", "source_url": "https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/"},
+    {"key": "glp.reliability.HLCU", "value": 60.4, "unit": "%", "period": "2026-09",
+     "source": "Sea-Intelligence GLP, via FreshPlaza", "source_url": "https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/"},
+    {"key": "glp.reliability.MSCU", "value": 57.7, "unit": "%", "period": "2026-09",
+     "source": "Sea-Intelligence GLP, via FreshPlaza", "source_url": "https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/"},
+    {"key": "glp.reliability.CMDU", "value": 51.8, "unit": "%", "period": "2026-09",
+     "source": "Sea-Intelligence GLP, via FreshPlaza", "source_url": "https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/"},
+    {"key": "glp.avg_late_delay_days.GLOBAL", "value": 6.06, "unit": "dias", "period": "2026-07",
+     "definition": "Atraso médio das chegadas atrasadas",
+     "source": "Sea-Intelligence GLP, via FreshPlaza", "source_url": "https://www.freshplaza.com/asia/article/9867075/global-schedule-reliability-falls-to-56-4-in-july-2026-lowest-since-february-2025/"}
+  ]
+}

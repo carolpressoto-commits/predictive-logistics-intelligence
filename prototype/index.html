@@ -252,6 +252,7 @@ label.f{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-fa
 .risk .ev{grid-column:2;font-size:11.5px;color:var(--mute);font-family:var(--mono)}
 .why{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.why:last-child{border-bottom:0}.why .dot{width:10px;height:10px;border-radius:50%;margin-top:6px}
 .how li{margin:6px 0;font-size:13.5px}
+.rsearch{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr .8fr auto;gap:12px;align-items:end}.rsearch .btn{min-height:42px}@media(max-width:1100px){.rsearch{grid-template-columns:1fr 1fr}}@media(max-width:600px){.rsearch{grid-template-columns:1fr}}
 .opp{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 24px;border-top:1px solid var(--line2);font-size:14px;color:#d5e0f0;background:#ffcc0008}.how{padding-left:18px;margin:8px 0}
 @media(max-width:980px){.clhero{grid-template-columns:1fr}.clhero .k{border-left:0;border-top:1px solid var(--line2)}}
 @media(max-width:1200px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.col{border-bottom:1px solid var(--line)}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.mods{grid-template-columns:repeat(3,minmax(0,1fr))}.mod{border-bottom:1px solid var(--line)}}
@@ -408,13 +409,18 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
   <section class="view" id="v-roteamento">
     <div class="row" style="justify-content:space-between"><h2>Predictive Routing</h2><div class="row"><div class="seg" role="tablist" aria-label="Visão"><button id="rvC" class="on" role="tab" aria-selected="true">Recomendação</button><button id="rvA" role="tab" aria-selected="false">Comparativo</button></div></div></div>
     <div class="card" style="margin-top:12px">
-      <div class="grid3" style="max-width:820px">
-        <div><label class="f" for="rOrig">Fornecedor</label><select id="rOrig" class="inp"><option value="MIL">Milão, IT (CEP 20121)</option><option value="SHA">Suzhou, CN (215000)</option></select></div>
+      <form class="rsearch" id="rForm" autocomplete="off">
+        <div><label class="f" for="rPick">Pick-up</label><input id="rPick" class="inp" list="rPickL" value="Milão, IT · 20121" placeholder="Endereço ou código postal"><datalist id="rPickL"><option value="Milão, IT · 20121"><option value="Suzhou, CN · 215000"></datalist></div>
+        <div><label class="f" for="rPol">Porto de origem</label><select id="rPol" class="inp"></select></div>
+        <div><label class="f" for="rPod">Porto de destino</label><select id="rPod" class="inp"><option value="BRSSZ">Santos · BRSSZ</option><option value="BRPNG">Paranaguá · BRPNG</option><option value="BRITJ">Itajaí · BRITJ</option><option value="BRNVT">Navegantes · BRNVT</option><option value="BRIOA">Itapoá · BRIOA</option><option value="BRRIG">Rio Grande · BRRIG</option><option value="BRRIO">Rio de Janeiro · BRRIO</option><option value="BRSUA">Suape · BRSUA</option><option value="BRSSA">Salvador · BRSSA</option><option value="BRPEC">Pecém · BRPEC</option><option value="BRVIX">Vitória · BRVIX</option></select></div>
         <div><label class="f" for="rReady">Cargo ready</label><input id="rReady" type="date" class="inp" value="2026-12-07"></div>
         <div><label class="f" for="rDue">Entrega exigida</label><input id="rDue" type="date" class="inp" value="2027-01-15"></div>
-      </div>
-      <p class="small muted" style="margin:10px 0 0">Destino: Jundiaí, SP · via Santos · 1x40HC · carga geral</p>
+        <button class="btn y" type="submit">Buscar rotas</button>
+        <input type="hidden" id="rOrig" value="MIL">
+      </form>
+      <p class="small muted" style="margin:10px 0 0" id="rDest">1x40HC · carga geral</p>
     </div>
+    <div class="notice" id="rEmpty" hidden style="margin-top:14px"></div>
     <div id="rClient">
       <div class="clhero" id="rcHero"></div>
       <div class="grid2" style="margin-top:14px">
@@ -628,7 +634,7 @@ function Globe(cv,opt){
 const maps=[];
 function Map2D(svg,opt){const o={svg,opt};maps.push(o);o.render=()=>render2D(o);new ResizeObserver(()=>o.render()).observe(svg);return o;}
 function render2D(o){const svg=o.svg,opt=o.opt();const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-  const all=opt.lines.flatMap(l=>l.c).concat(opt.points.map(p=>p.c));
+  const all=opt.lines.flatMap(l=>l.c).concat(opt.points.map(p=>p.c));if(!all.length){svg.innerHTML='';return;}
   const proj=d3.geoMercator().fitExtent([[50,64],[W-50,H-84]],{type:'MultiPoint',coordinates:all});
   const pth=d3.geoPath(proj);const L=land50||land;
   let h=`<rect width="${W}" height="${H}" fill="#030c1a"/><g class="z"><path d="${pth(d3.geoGraticule10())}" fill="none" stroke="#ffffff10"/><path d="${pth(L)}" fill="#123462" stroke="#28548e" stroke-width=".6"/>`;
@@ -769,7 +775,7 @@ function scoreAlts(alts){const key=$('#rOrig').value;const vals={tt:a=>(a.tt[0]+
   return alts.map(a=>{const comp={};let tot=0;Object.keys(vals).forEach(k=>{if(!active[k]){comp[k]=null;return;}const vs=alts.map(vals[k]),mn=Math.min(...vs),mx=Math.max(...vs),v=vals[k](a);
     const nrm=better[k]>0?(mx?v/mx:1):(v?mn/v:1);comp[k]=nrm*WG[k]/wsum*10;tot+=comp[k];});return {a,comp,tot,active};});}
 let rMap=null;
-function renderRouting(){const key=$('#rOrig').value,alts=ALT[key];if(!alts.find(a=>a.id===rSel))rSel='A';const sc=scoreAlts(alts);const best=sc.reduce((m,x)=>x.tot>m.tot?x:m);
+function renderRouting(){const key=$('#rOrig').value,alts=rAlts();if(!alts.length)return;if(!alts.find(a=>a.id===rSel))rSel=alts[0].id;const sc=scoreAlts(alts);const best=sc.reduce((m,x)=>x.tot>m.tot?x:m);
   const ready=T($('#rReady').value||'2026-12-07'),due=$('#rDue').value?T($('#rDue').value):null;
   $('#rTable').innerHTML=`<thead><tr><th>Alternativa</th><th>Transit porta a porta</th><th>Entrega estimada</th><th>Transb.</th><th>Confiab. (n)</th><th>Custo (cotação)</th><th>Risco atual</th><th class="n">Score</th></tr></thead><tbody>${sc.map(({a,comp,tot})=>{
     const e0=new Date(+ready+a.tt[0]*DAY),e1=new Date(+ready+a.tt[1]*DAY);const ok=!due?'':e1<=due?'<span class="pill g">no prazo</span>':e0>due?'<span class="pill r">fora do prazo</span>':'<span class="pill a">em risco</span>';
@@ -782,20 +788,35 @@ function renderRouting(){const key=$('#rOrig').value,alts=ALT[key];if(!alts.find
   document.querySelectorAll('#rTable tbody tr').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.tagName==='INPUT')return;rSel=tr.dataset.a;renderRouting();}));
   document.querySelectorAll('#rTable .q').forEach(i=>i.addEventListener('change',()=>{const v=parseFloat(i.value.replace(/\./g,'').replace(',','.'));if(v>0)quotes[i.dataset.k]=v;else delete quotes[i.dataset.k];renderRouting();}));
   $('#weights').innerHTML=Object.keys(WG).map(k=>`<div class="wt"><label for="w-${k}"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${WC[k]};margin-right:6px"></span>${WL[k]}</label><input type="range" id="w-${k}" data-k="${k}" min="0" max="100" value="${WG[k]}"><b>${WG[k]}</b></div>`).join('');
-  document.querySelectorAll('#weights input').forEach(i=>i.addEventListener('input',()=>{WG[i.dataset.k]=+i.value;i.nextElementSibling.textContent=i.value;const s2=scoreAlts(ALT[$('#rOrig').value]);renderRoutingScoresOnly(s2);}));
+  document.querySelectorAll('#weights input').forEach(i=>i.addEventListener('input',()=>{WG[i.dataset.k]=+i.value;i.nextElementSibling.textContent=i.value;const s2=scoreAlts(rAlts());renderRoutingScoresOnly(s2);}));
   $('#presets').innerHTML=Object.keys(PRE).map(p=>`<button class="chip" data-p="${p}">${p}</button>`).join('');
   document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('click',()=>{WG={...PRE[b.dataset.p]};renderRouting();}));
   const sel=alts.find(a=>a.id===rSel);
   $('#rReco').innerHTML=`<h3>Melhor score: ${best.a.id} · ${esc(best.a.n)} (${n1(best.tot)})</h3><p style="margin-top:6px">${recoText(best,sc)}</p><p class="small muted">Selecionada no mapa: ${esc(sel.n)}</p>`;
   $('#rLegend').innerHTML=alts.map(a=>`<span><i style="border-color:${a.col}"></i>${a.id}</span>`).join('');
-  if(!rMap)rMap=Map2D($('#rMap'),()=>{const al=ALT[$('#rOrig').value];return {lines:al.flatMap(a=>a.path.map(c=>({c,col:a.col,w:a.id===rSel?3.4:1.6,op:a.id===rSel?1:.55}))),points:[...new Set(al.flatMap(a=>a.legs.flatMap(l=>[l[0],l[1]])))].map(k=>({c:P[k].c,lab:P[k].n,r:4,pri:/fornecedor|CD/.test(P[k].n)?0:1}))};});
+  if(!rMap)rMap=Map2D($('#rMap'),()=>{const al=rAlts();if(!al.length)return {lines:[],points:[]};return {lines:al.flatMap(a=>a.path.map(c=>({c,col:a.col,w:a.id===rSel?3.4:1.6,op:a.id===rSel?1:.55}))),points:[...new Set(al.flatMap(a=>a.legs.flatMap(l=>[l[0],l[1]])))].map(k=>({c:P[k].c,lab:P[k].n,r:4,pri:/fornecedor|CD/.test(P[k].n)?0:1}))};});
   else rMap.render();}
 function renderRoutingScoresOnly(sc){document.querySelectorAll('#rTable tbody tr').forEach((tr,i)=>{const {comp,tot}=sc[i];tr.querySelector('.score').textContent=n1(tot);tr.querySelector('.comp').innerHTML=Object.keys(comp).map(k=>comp[k]?`<i style="width:${comp[k]*10}%;background:${WC[k]}"></i>`:'').join('');});
   const best=sc.reduce((m,x)=>x.tot>m.tot?x:m);$('#rReco h3').textContent=`Melhor score: ${best.a.id} · ${best.a.n} (${n1(best.tot)})`;$('#rReco p').innerHTML=recoText(best,sc);}
-function recoText(best,sc){const o=sc.filter(x=>x!==best).sort((p,q)=>q.tot-p.tot)[0];const a=best.a,b=o.a;
+function recoText(best,sc){const o=sc.filter(x=>x!==best).sort((p,q)=>q.tot-p.tot)[0];if(!o)return 'Única alternativa para a origem selecionada.';const a=best.a,b=o.a;
   const f=a.tt[1]<b.tt[1]?`${b.tt[1]-a.tt[1]} dias mais rápida no pior caso`:`${a.tt[1]-b.tt[1]} dias mais lenta no pior caso`;
   return `Versus ${b.id} · ${esc(b.n)}: ${f}, ${a.ts} x ${b.ts} transbordos.${a.rel[1]<10?' Amostra insuficiente.':''}${a.stat.startsWith('Hipótese')?' Rota a validar.':''} Trade-off: ${esc(a.riskT.toLowerCase())}.`;}
-['rOrig','rReady','rDue'].forEach(id=>$('#'+id).addEventListener('change',()=>{rSel='A';rcSel=null;renderRouting();if(!$('#rClient').hidden)renderClient();}));
+const PODN={BRSSZ:'Santos',BRPNG:'Paranaguá',BRITJ:'Itajaí',BRNVT:'Navegantes',BRIOA:'Itapoá',BRRIG:'Rio Grande',BRRIO:'Rio de Janeiro',BRSUA:'Suape',BRSSA:'Salvador',BRPEC:'Pecém',BRVIX:'Vitória'};
+const POLN={GOA:'Gênova · ITGOA',SPZ:'La Spezia · ITSPE',LIS:'Lisboa · PTLIS',SHA:'Xangai · CNSHA',NGB:'Ningbo · CNNGB'};
+function pickKey(){const v=$('#rPick').value.toLowerCase();return /suzhou|china|\bcn\b|2150/.test(v)?'SHA':'MIL';}
+function fillPol(){const k=pickKey(),cur=$('#rPol').value;$('#rOrig').value=k;const gws=[...new Set(ALT[k].map(a=>a.gw))];
+  $('#rPol').innerHTML=`<option value="ANY">Todos · melhor opção</option>`+gws.map(g=>`<option value="${g}">${POLN[g]}</option>`).join('');if(gws.includes(cur))$('#rPol').value=cur;}
+function rAlts(){const k=$('#rOrig').value,pol=$('#rPol').value||'ANY';if($('#rPod').value!=='BRSSZ')return [];return ALT[k].filter(a=>pol==='ANY'||a.gw===pol);}
+function routeSearch(){rSel='A';rcSel=null;const al=rAlts(),pod=$('#rPod').value,pol=$('#rPol').value;
+  $('#rDest').textContent=`Destino: ${PODN[pod]} (${pod}) · 1x40HC · carga geral`;
+  const empty=!al.length;$('#rEmpty').hidden=!empty;
+  if(empty){$('#rClient').hidden=true;$('#rAnalyst').hidden=true;$('#rEmpty').innerHTML=`<b>Sem schedules demo para ${esc(pol==='ANY'?'as origens':POLN[pol])} → ${PODN[pod]}.</b> Com a API DCSA dos armadores ativa, esta busca consulta as saídas reais e calcula o risco de cada transbordo.`;return;}
+  const c=$('#rvC').classList.contains('on');$('#rClient').hidden=!c;$('#rAnalyst').hidden=c;
+  if(rMap)rMap.t=null;if(rcMap)rcMap.t=null;renderRouting();if(c)renderClient();}
+fillPol();
+$('#rForm').addEventListener('submit',e=>{e.preventDefault();routeSearch();});
+$('#rPick').addEventListener('change',()=>{fillPol();routeSearch();});
+['rPol','rPod','rReady','rDue'].forEach(id=>$('#'+id).addEventListener('change',routeSearch));
 
 /* ---------- Predictive Routing: customer view ---------- */
 const RISK={MIL:{
@@ -816,8 +837,8 @@ SHA:{
 const SEVN={alto:'ALTO',medio:'MÉDIO',baixo:'BAIXO'};
 let rcSel=null,rcMap=null;
 const bookable=al=>al.filter(x=>!x.stat.startsWith('Hipótese'));
-function recBest(al){const el=bookable(al),sc=scoreAlts(el);return sc.reduce((m,x)=>x.tot>m.tot?x:m).a;}
-function renderClient(){const key=$('#rOrig').value,alts=ALT[key],a=recBest(alts),hyp=alts.filter(x=>x.stat.startsWith('Hipótese'));
+function recBest(al){if(!al.length)return null;const el=bookable(al).length?bookable(al):al,sc=scoreAlts(el);return sc.reduce((m,x)=>x.tot>m.tot?x:m).a;}
+function renderClient(){const key=$('#rOrig').value,alts=rAlts();if(!alts.length)return;const a=recBest(alts),hyp=alts.filter(x=>x.stat.startsWith('Hipótese'));
   const ready=T($('#rReady').value||'2026-12-07'),due=$('#rDue').value?T($('#rDue').value):null;
   const e0=new Date(+ready+a.tt[0]*DAY),e1=new Date(+ready+a.tt[1]*DAY);const others=alts.filter(x=>x!==a&&!hyp.includes(x));
   const worstGain=others.length?Math.min(...others.map(o=>o.tt[1]))-a.tt[1]:0;const margin=due?Math.round((due-e1)/DAY):null;
@@ -833,7 +854,7 @@ function renderClient(){const key=$('#rOrig').value,alts=ALT[key],a=recBest(alts
   $('#rcRisks').innerHTML=risks.map(r=>{const w0=new Date(+ready+r.d[0]*DAY),w1=new Date(+ready+r.d[1]*DAY);return `<div class="risk ${r.id===rcSel?'on':''}" data-r="${r.id}" tabindex="0"><span class="sev ${r.sev}">${SEVN[r.sev]}</span><div><b>${esc(r.n)}</b><div class="w">${fd(w0)} a ${fd(w1)}</div></div><div class="act"><em>AÇÃO RECOMENDADA</em>${esc(r.act)}</div><div class="ev">fonte: ${esc(r.ev)}</div></div>`;}).join('')+`<p class="small muted" style="margin-top:10px">Alerta proativo em caso de mudança</p>`;
   document.querySelectorAll('#rcRisks .risk').forEach(el=>{const f=()=>{rcSel=rcSel===el.dataset.r?null:el.dataset.r;renderClient();};el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});
   $('#rcLeg').innerHTML=`<span><i style="border-color:#ffcc00"></i>Recomendada</span><span><i style="border-color:#6f7f99"></i>Alternativas</span><span style="color:#ffcc00">◇ Risco</span>`;
-  if(!rcMap)rcMap=Map2D($('#rcMap'),()=>{const k=$('#rOrig').value,al=ALT[k],b=recBest(al);
+  if(!rcMap)rcMap=Map2D($('#rcMap'),()=>{const k=$('#rOrig').value,al=rAlts(),b=recBest(al);if(!b)return {lines:[],points:[]};
     return {lines:[...al.filter(x=>x!==b).flatMap(x=>x.path.map(c=>({c,col:'#6f7f99',w:1.4,op:.7,dash:1}))),...b.path.map(c=>({c,col:'#ffcc00',w:3.2}))],
       points:[...new Set(al.flatMap(x=>x.legs.flatMap(l=>[l[0],l[1]])))].map(p=>({c:P[p].c,lab:P[p].n,r:4,col:b.legs.some(l=>l[0]===p||l[1]===p)?'#ffcc00':'#6f7f99',pri:b.legs.some(l=>l[0]===p||l[1]===p)?1:0})),
       risks:(RISK[k][b.id]||[]).map(r=>({...r,on:r.id===rcSel})),onRisk:id=>{rcSel=id;renderClient();}};});else rcMap.render();
@@ -853,7 +874,7 @@ function drawClientTl(a,risks,ready,due,e0,e1){const el=$('#rcTl'),W=el.clientWi
   if(due)h+=`<line x1="${x(due)}" x2="${x(due)}" y1="20" y2="${H-24}" stroke="#eaf0f8" stroke-dasharray="4 3"/><text x="${x(due)-5}" y="16" text-anchor="end" font-size="11" fill="var(--ink)" font-family="IBM Plex Mono, monospace">data exigida ${fd(due)}</text>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Linha do tempo do embarque com riscos e marcos"><defs><pattern id="rch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#eaf0f8" stroke-width="1.4"/></pattern></defs>${h}</svg>`;
   el.querySelectorAll('.rtl').forEach(g=>g.addEventListener('click',()=>{rcSel=g.dataset.r;renderClient();}));}
-function setRView(c){$('#rClient').hidden=!c;$('#rAnalyst').hidden=c;$('#rvC').classList.toggle('on',c);$('#rvA').classList.toggle('on',!c);$('#rvC').setAttribute('aria-selected',c);$('#rvA').setAttribute('aria-selected',!c);if(c)renderClient();else{renderRouting();if(rMap)rMap.render();}}
+function setRView(c){if(!rAlts().length){$('#rvC').classList.toggle('on',c);$('#rvA').classList.toggle('on',!c);return;}$('#rClient').hidden=!c;$('#rAnalyst').hidden=c;$('#rvC').classList.toggle('on',c);$('#rvA').classList.toggle('on',!c);$('#rvC').setAttribute('aria-selected',c);$('#rvA').setAttribute('aria-selected',!c);if(c)renderClient();else{renderRouting();if(rMap)rMap.render();}}
 $('#rvC').addEventListener('click',()=>setRView(true));$('#rvA').addEventListener('click',()=>setRView(false));
 const rcRO=new ResizeObserver(()=>{if($('#v-roteamento').classList.contains('on')&&!$('#rClient').hidden)renderClient();});rcRO.observe($('#rcTl'));
 
@@ -1152,7 +1173,7 @@ function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
   if(v==='investigacao'&&invGlobe)invGlobe.size();
   if(v==='atraso'){syncDelaySel();renderDelay();}
   if(v==='porto')renderPort();
-  if(v==='roteamento'){renderRouting();if(!$('#rClient').hidden)renderClient();}
+  if(v==='roteamento'){routeSearch();}
   if(v==='simulador'){if(!$('#sBase').innerHTML)fillSim();else renderSim();}
   if(v==='performance')renderPerf();}
 addEventListener('hashchange',show);show();
