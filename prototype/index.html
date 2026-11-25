@@ -234,6 +234,26 @@ label.f{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-fa
 .ci{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:transparent;padding:10px 16px;min-height:44px;font-size:14px}.ci small{color:var(--mute);font-family:var(--mono);font-size:11px}.ci.on,.ci:hover{background:var(--panel2);box-shadow:inset 2px 0 0 var(--y)}
 @media(max-width:900px){#pres .pcols{grid-template-columns:1fr 1fr}.eta3{grid-template-columns:1fr 1fr}.eta3>div{border-bottom:1px solid var(--line)}}
 @media(max-width:600px){#pres .pcols{grid-template-columns:1fr}.top .tools .kbd{display:none}.sbar{font-size:10.5px;gap:10px}}
+
+.seg{display:flex;border:1px solid var(--line2)}.seg button{border:0;background:transparent;color:var(--mute);padding:0 14px;min-height:38px;font-size:13px;font-weight:500}.seg button.on{background:var(--panel2);color:var(--y)}
+.clhero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:14px;border:1px solid var(--line2);background:linear-gradient(120deg,#0b2753 0,#071a33 55%)}
+.clhero .v{padding:22px 24px;position:relative}.clhero .v::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;background:var(--y)}
+.clhero .eyebrow{font-family:var(--mono);font-size:11px;color:var(--y);letter-spacing:.06em}
+.clhero h2{font-size:clamp(24px,2.4vw,34px);margin:8px 0 10px}
+.clhero ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}.clhero li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px;color:#d5e0f0}.clhero li::before{content:"✓";color:var(--y);font-weight:700}
+.clhero .k{border-left:1px solid var(--line2);display:grid;grid-template-rows:repeat(3,1fr)}
+.clhero .k>div{padding:14px 18px;border-bottom:1px solid var(--line2)}.clhero .k>div:last-child{border-bottom:0}
+.clhero .k small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute);letter-spacing:.05em}.clhero .k b{display:block;font-family:var(--mono);font-size:22px;font-weight:500;margin-top:3px}.clhero .k span{font-size:12px;color:var(--mute)}
+.risk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.risk:last-child{border-bottom:0}
+.risk.on{background:#ffcc000c;box-shadow:inset 2px 0 0 var(--y);padding-left:10px}
+.sev{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border:1px solid;border-radius:2px;height:fit-content;white-space:nowrap}.sev.alto{background:var(--y);color:#03101f;border-color:var(--y)}.sev.medio{color:var(--y);border-color:#ffcc0080}.sev.baixo{color:#8fb4e8;border-color:#8fb4e866}
+.risk b{font-size:14.5px;font-weight:600}.risk .w{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.risk .act{grid-column:2;font-size:13px;color:#d5e0f0;border-left:2px solid var(--blue2);padding-left:10px;margin-top:4px}.risk .act em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:#8fb4e8;display:block;letter-spacing:.05em}
+.risk .ev{grid-column:2;font-size:11.5px;color:var(--mute);font-family:var(--mono)}
+.why{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.why:last-child{border-bottom:0}.why .dot{width:10px;height:10px;border-radius:50%;margin-top:6px}
+.how li{margin:6px 0;font-size:13.5px}
+.opp{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 24px;border-top:1px solid var(--line2);font-size:14px;color:#d5e0f0;background:#ffcc0008}.how{padding-left:18px;margin:8px 0}
+@media(max-width:980px){.clhero{grid-template-columns:1fr}.clhero .k{border-left:0;border-top:1px solid var(--line2)}}
 @media(max-width:1200px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.col{border-bottom:1px solid var(--line)}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.mods{grid-template-columns:repeat(3,minmax(0,1fr))}.mod{border-bottom:1px solid var(--line)}}
 @media(max-width:980px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.brand{border:0}.nav{flex-direction:row;flex-wrap:wrap;gap:2px;padding:4px 8px 8px}.nav a{padding:6px 9px;min-height:44px}.nav a[aria-current=page]::before{left:8px;right:8px;top:auto;bottom:0;width:auto;height:2px}.side .foot{display:none}.grid2,.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr 1fr}.top{position:static}}
 @media(max-width:600px){.mods,.grid3,.board{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.geo{min-height:360px}.hero .geo{min-height:380px}.top{height:auto;padding:10px 16px;flex-wrap:wrap}.search::before{display:none}.wt{grid-template-columns:96px minmax(0,1fr) 36px}.hbar{grid-template-columns:100px minmax(0,1fr) 56px}.chip,.btn,.nav a{min-height:44px}}
@@ -321,15 +341,29 @@ label.f{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-fa
   </section>
 
   <section class="view" id="v-roteamento">
-    <div class="row" style="justify-content:space-between"><h2>Predictive Routing</h2><span class="mock sm">MOCK DATA · transit times, confiabilidade e riscos fictícios</span></div>
-    <div style="margin-top:12px">
-      <div class="card">
-        <div class="grid3" style="max-width:820px">
-          <div><label class="f" for="rOrig">Fornecedor</label><select id="rOrig" class="inp"><option value="MIL">Milão, IT (CEP 20121)</option><option value="SHA">Suzhou, CN (215000)</option></select></div>
-          <div><label class="f" for="rReady">Cargo ready</label><input id="rReady" type="date" class="inp" value="2026-12-07"></div>
-          <div><label class="f" for="rDue">Entrega exigida</label><input id="rDue" type="date" class="inp" value="2027-01-15"></div>
-        </div>
-        <p class="small muted" style="margin:10px 0 4px">Destino: CD do cliente em Jundiaí, SP, via Santos · 1x40HC carga geral</p>
+    <div class="row" style="justify-content:space-between"><h2>Predictive Routing</h2><div class="row"><div class="seg" role="tablist" aria-label="Visão"><button id="rvC" class="on" role="tab" aria-selected="true">Visão do cliente</button><button id="rvA" role="tab" aria-selected="false">Visão do analista</button></div><span class="mock sm">MOCK DATA</span></div></div>
+    <div class="card" style="margin-top:12px">
+      <div class="grid3" style="max-width:820px">
+        <div><label class="f" for="rOrig">Fornecedor</label><select id="rOrig" class="inp"><option value="MIL">Milão, IT (CEP 20121)</option><option value="SHA">Suzhou, CN (215000)</option></select></div>
+        <div><label class="f" for="rReady">Cargo ready</label><input id="rReady" type="date" class="inp" value="2026-12-07"></div>
+        <div><label class="f" for="rDue">Entrega exigida</label><input id="rDue" type="date" class="inp" value="2027-01-15"></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Destino: CD do cliente em Jundiaí, SP, via Santos · 1x40HC carga geral</p>
+    </div>
+    <div id="rClient">
+      <div class="clhero" id="rcHero"></div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="geo" style="min-height:440px"><svg class="map" id="rcMap" aria-label="Mapa das alternativas com riscos monitorados"></svg><span class="mock sm src">MOCK DATA</span><div class="legend" id="rcLeg"></div></div>
+        <div class="card"><div class="row" style="justify-content:space-between"><h3>Riscos que já estamos monitorando</h3><span class="small muted">na rota recomendada</span></div><div id="rcRisks"></div></div>
+      </div>
+      <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3>Seu embarque, do cargo ready à entrega</h3><span class="small muted">Janelas de risco e o que a a empresa faz em cada uma</span></div><div class="fig" id="rcTl" style="min-height:230px"></div></div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="card"><h3>Por que não as outras opções</h3><div id="rcWhy"></div></div>
+        <div class="card" id="rcHow"></div>
+      </div>
+    </div>
+    <div id="rAnalyst" hidden>
+      <div class="card" style="margin-top:14px">
         <div class="scroll"><table id="rTable"></table></div>
         <p class="small muted" id="rNote"></p>
       </div>
@@ -343,8 +377,8 @@ label.f{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-fa
           <p class="small muted" style="margin-top:8px">Cada critério é normalizado contra a melhor alternativa (melhor = 1, demais proporcionais; zero transbordo ou zero alerta = 1). Score = soma ponderada × 10. Nenhum modelo opaco.</p>
         </div>
       </div>
+      <div class="card" style="margin-top:16px" id="rReco"></div>
     </div>
-    <div class="card" style="margin-top:16px" id="rReco"></div>
   </section>
 
   <section class="view" id="v-simulador">
@@ -537,11 +571,13 @@ function render2D(o){const svg=o.svg,opt=o.opt();const W=svg.clientWidth,H=svg.c
   (opt.events||[]).forEach(e=>{const [x,y]=proj(e.c);const c=CLS[e.k].c.replace('var(--red)','#ffcc00').replace('var(--orange)','#ffcc00').replace('var(--amber)','#e8edf5').replace('var(--grey)','#9aa7b8');
     const shape=e.k==='contrib'?`<path d="M0 -8L8 0L0 8L-8 0Z" fill="${c}" stroke="#030c1a" stroke-width="1.5"/>`:e.k==='hyp'?`<circle r="6.5" fill="#030c1a" stroke="${c}" stroke-width="2.5"/>`:e.k==='na'?`<rect x="-6" y="-6" width="12" height="12" fill="#030c1a" stroke="${c}" stroke-width="2" stroke-dasharray="2 2"/>`:e.k==='nr'?`<path d="M-5 -5L5 5M5 -5L-5 5" stroke="${c}" stroke-width="2.4"/>`:`<circle r="7" fill="${c}" stroke="#030c1a" stroke-width="1.5"/>`;
     h+=`<g class="evm" data-e="${esc(e.id)}" transform="translate(${x},${y})" style="cursor:pointer"><circle r="14" fill="transparent"/>${shape}<title>${esc(e.t)}</title></g>`;});
+  (opt.risks||[]).forEach(r=>{const [x,y]=proj(r.c);const z=r.sev==='alto'?9:r.sev==='medio'?7.5:6;h+=`<g class="rkm" data-r="${r.id}" transform="translate(${x},${y})" style="cursor:pointer"><circle r="16" fill="transparent"/>${r.on?`<circle r="15" fill="none" stroke="#ffcc00" stroke-dasharray="3 3"/>`:''}<path d="M0 -${z}L${z} 0L0 ${z}L-${z} 0Z" fill="${r.sev==='alto'?'#ffcc00':'#030c1a'}" stroke="${r.sev==='baixo'?'#8fb4e8':'#ffcc00'}" stroke-width="2"/><title>${esc(r.n)}</title></g>`;});
   if(opt.vessel){const [x,y]=proj(opt.vessel);h+=`<g transform="translate(${x},${y})"><circle r="11" fill="#ffcc0040"/><circle r="5.5" fill="#ffcc00" stroke="#fff" stroke-width="2"/></g>`;}
   h+='</g>';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
   const g=d3.select(svg).select('g.z');const zm=d3.zoom().scaleExtent([1,12]).on('zoom',e=>g.attr('transform',e.transform));d3.select(svg).call(zm);
   if(o.t)d3.select(svg).call(zm.transform,o.t);zm.on('end',e=>{o.t=e.transform;});
-  svg.querySelectorAll('.evm').forEach(m=>m.addEventListener('click',()=>openEv(cur,m.dataset.e)));}
+  svg.querySelectorAll('.evm').forEach(m=>m.addEventListener('click',()=>openEv(cur,m.dataset.e)));
+  svg.querySelectorAll('.rkm').forEach(m=>m.addEventListener('click',()=>opt.onRisk&&opt.onRisk(m.dataset.r)));}
 function redrawMaps(){maps.forEach(m=>{if(m.svg.clientWidth)m.render();});}
 
 /* ---------- drawer ---------- */
@@ -695,7 +731,67 @@ function renderRoutingScoresOnly(sc){document.querySelectorAll('#rTable tbody tr
 function recoText(best,sc){const o=sc.filter(x=>x!==best).sort((p,q)=>q.tot-p.tot)[0];const a=best.a,b=o.a;
   const f=a.tt[1]<b.tt[1]?`chega até ${b.tt[1]-a.tt[1]} dia(s) antes no pior caso`:`é até ${a.tt[1]-b.tt[1]} dia(s) mais lenta no pior caso`;
   return `Contra a segunda colocada (${b.id} · ${esc(b.n)}), a ${a.id} ${f}, com ${a.ts} transbordo(s) contra ${b.ts}. ${a.rel[1]<10?'Atenção: confiabilidade sem amostra suficiente.':''} ${a.stat.startsWith('Hipótese')?'Atenção: é hipótese de rota, precisa de validação de serviço antes de ofertar.':''} Trade off: ${esc(a.riskT.toLowerCase())}.`;}
-['rOrig','rReady','rDue'].forEach(id=>$('#'+id).addEventListener('change',()=>{rSel='A';renderRouting();}));
+['rOrig','rReady','rDue'].forEach(id=>$('#'+id).addEventListener('change',()=>{rSel='A';rcSel=null;renderRouting();if(!$('#rClient').hidden)renderClient();}));
+
+/* ---------- Predictive Routing: customer view (MOCK) ---------- */
+const RISK={MIL:{
+ A:[{id:'a1',n:'Cut-off em Gênova',sev:'baixo',d:[2,3],c:[8.92,44.41],ev:'Schedule do armador · consulta MOCK',act:'Coleta programada 48 h antes do cut-off, com confirmação do gate-in.'},
+    {id:'a2',n:'Fila no fundeadouro de Santos',sev:'medio',d:[19,24],c:[-46.2,-24.1],ev:'Histórico AIS de espera em Santos no período · MOCK',act:'Acompanhamento diário da fila e da janela de atracação; agendamento de retirada flexível.'},
+    {id:'a3',n:'Liberação aduaneira no destino',sev:'baixo',d:[24,27],c:[-46.36,-23.98],ev:'Seu histórico de canais de parametrização · MOCK',act:'Documentos revisados antes da chegada para registro antecipado.'}],
+ B:[{id:'b1',n:'Roll-over no transbordo em Valência',sev:'alto',d:[7,11],c:[-0.32,39.45],ev:'Histórico de conexões deste serviço · MOCK',act:'Monitorar a conexão; acionar o próximo navio-mãe se o container não embarcar.'},
+    {id:'b2',n:'Fila no fundeadouro de Santos',sev:'medio',d:[23,28],c:[-46.2,-24.1],ev:'Histórico AIS de espera em Santos · MOCK',act:'Acompanhamento diário da janela de atracação.'}],
+ C:[{id:'c1',n:'Perna rodoviária de 2.050 km até Lisboa',sev:'medio',d:[0,4],c:[-2.5,41.5],ev:'Distância rodoviária estimada · MOCK',act:'Transportadora com rastreamento e janela de coleta confirmada.'},
+    {id:'c2',n:'Serviço Lisboa x Santos não confirmado',sev:'alto',d:[3,5],c:[-9.14,38.7],ev:'Hipótese de rota: sem sailing validado',act:'Validar o sailing com o armador antes de ofertar.'}]},
+SHA:{
+ A:[{id:'s1',n:'Conexão perdida em Singapura',sev:'alto',d:[8,12],c:[103.8,1.26],ev:'Conexões perdidas recorrentes neste corredor · MOCK',act:'Monitorar o feeder até o cut-off do navio-mãe; plano B mapeado.'},
+    {id:'s2',n:'Fila no fundeadouro de Santos',sev:'medio',d:[36,41],c:[-46.2,-24.1],ev:'Histórico AIS de espera em Santos · MOCK',act:'Acompanhamento diário da janela de atracação.'}],
+ B:[{id:'n1',n:'Cut-off em Ningbo',sev:'baixo',d:[1,2],c:[121.9,29.9],ev:'Schedule do armador · consulta MOCK',act:'Coleta programada com antecedência e confirmação do gate-in.'},
+    {id:'n2',n:'Janela de berço em Santos',sev:'medio',d:[34,38],c:[-46.2,-24.1],ev:'Histórico AIS de espera em Santos · MOCK',act:'Pré-alerta ao terminal e acompanhamento diário da fila.'}],
+ C:[{id:'p1',n:'Transbordo adicional em Busan',sev:'medio',d:[4,7],c:[129.05,35.1],ev:'Estrutura do serviço · MOCK',act:'Monitorar a conexão em Busan.'},
+    {id:'p2',n:'Fila no fundeadouro de Santos',sev:'medio',d:[38,43],c:[-46.2,-24.1],ev:'Histórico AIS de espera em Santos · MOCK',act:'Acompanhamento diário da janela de atracação.'}]}};
+const SEVN={alto:'ALTO',medio:'MÉDIO',baixo:'BAIXO'};
+let rcSel=null,rcMap=null;
+const bookable=al=>al.filter(x=>!x.stat.startsWith('Hipótese'));
+function recBest(al){const el=bookable(al),sc=scoreAlts(el);return sc.reduce((m,x)=>x.tot>m.tot?x:m).a;}
+function renderClient(){const key=$('#rOrig').value,alts=ALT[key],a=recBest(alts),hyp=alts.filter(x=>x.stat.startsWith('Hipótese'));
+  const ready=T($('#rReady').value||'2026-12-07'),due=$('#rDue').value?T($('#rDue').value):null;
+  const e0=new Date(+ready+a.tt[0]*DAY),e1=new Date(+ready+a.tt[1]*DAY);const others=alts.filter(x=>x!==a&&!hyp.includes(x));
+  const worstGain=others.length?Math.min(...others.map(o=>o.tt[1]))-a.tt[1]:0;const margin=due?Math.round((due-e1)/DAY):null;
+  const reasons=[];
+  reasons.push(worstGain>0?`Chega até ${worstGain} dia(s) antes da segunda melhor opção, mesmo no pior caso.`:`Melhor equilíbrio entre prazo, confiabilidade e risco para o seu embarque.`);
+  reasons.push(a.ts===0?'Serviço direto, sem transbordo: elimina o principal motivo de atraso neste corredor, a conexão perdida.':`${a.ts} transbordo, com a conexão monitorada por nós.`);
+  if(a.rel[1]>=10)reasons.push(`${Math.round(a.rel[0]*100)}% de entregas no prazo em ${a.rel[1]} embarques semelhantes.`);else reasons.push('Histórico ainda pequeno nesta rota: acompanhamento reforçado em cada marco.');
+  if(margin!=null)reasons.push(margin>=0?`Folga de ${margin} dias até a sua data exigida, mesmo no pior caso.`:`Atenção: o pior caso passa ${-margin} dia(s) da data exigida.`);
+  const conf=a.rel[1]>=10&&a.rel[0]>=.7&&margin>=0?'Alta':margin>=0?'Média':'Baixa';
+  const risks=(RISK[key][a.id]||[]);if(!rcSel||!risks.find(r=>r.id===rcSel))rcSel=null;
+  $('#rcHero').innerHTML=`<div class="v"><div class="eyebrow">RECOMENDAÇÃO RECOMENDADA PARA O SEU EMBARQUE</div><h2>${esc(a.n)}</h2><div class="small muted mono">${esc(a.car)} · ${esc(a.freq)} · terrestre ${esc(a.inland)}${a.stat.startsWith('Hipótese')?' · <span style="color:var(--y)">serviço a validar</span>':''}</div><ul>${reasons.map(r=>`<li><span>${esc(r)}</span></li>`).join('')}</ul></div>
+   <div class="k"><div><small>ENTREGA ESTIMADA</small><b>${fd(e0)} a ${fd(e1)}</b><span>${a.tt[0]} a ${a.tt[1]} dias porta a porta</span></div><div><small>DATA EXIGIDA</small><b style="color:${margin>=0?'var(--green)':'var(--y)'}">${due?fd(due):'n/d'}</b><span>${margin==null?'':margin>=0?'dentro do prazo em todo o intervalo':'em risco'}</span></div><div><small>CONFIANÇA DA RECOMENDAÇÃO</small><b>${conf}</b><span>${risks.length} risco(s) mapeado(s), cada um com plano de ação</span></div></div>${hyp.map(hp=>`<div class="opp"><span class="sev medio">EM VALIDAÇÃO</span><div><b>Oportunidade: ${esc(hp.n)}</b> pode encurtar a entrega para ${hp.tt[0]} a ${hp.tt[1]} dias (${a.tt[1]-hp.tt[1]>0?'até '+(a.tt[1]-hp.tt[1])+' dia(s) a menos no pior caso':'prazo semelhante'}). Ainda não recomendamos: o sailing não está confirmado e não há histórico suficiente. Estamos validando com o armador e avisamos se virar opção real.</div></div>`).join('')}`;
+  $('#rcRisks').innerHTML=risks.map(r=>{const w0=new Date(+ready+r.d[0]*DAY),w1=new Date(+ready+r.d[1]*DAY);return `<div class="risk ${r.id===rcSel?'on':''}" data-r="${r.id}" tabindex="0"><span class="sev ${r.sev}">${SEVN[r.sev]}</span><div><b>${esc(r.n)}</b><div class="w">janela ${fd(w0)} a ${fd(w1)}</div></div><div class="act"><em>O QUE A a empresa FAZ</em>${esc(r.act)}</div><div class="ev">evidência: ${esc(r.ev)}</div></div>`;}).join('')+`<p class="small muted" style="margin-top:10px">Se algum desses sinais mudar, você recebe o aviso antes do impacto, com a nova estimativa e a fonte.</p>`;
+  document.querySelectorAll('#rcRisks .risk').forEach(el=>{const f=()=>{rcSel=rcSel===el.dataset.r?null:el.dataset.r;renderClient();};el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});
+  $('#rcLeg').innerHTML=`<span><i style="border-color:#ffcc00"></i>Recomendada</span><span><i style="border-color:#6f7f99"></i>Alternativas avaliadas</span><span style="color:#ffcc00">◇ Risco monitorado</span>`;
+  if(!rcMap)rcMap=Map2D($('#rcMap'),()=>{const k=$('#rOrig').value,al=ALT[k],b=recBest(al);
+    return {lines:[...al.filter(x=>x!==b).flatMap(x=>x.path.map(c=>({c,col:'#6f7f99',w:1.4,op:.7,dash:1}))),...b.path.map(c=>({c,col:'#ffcc00',w:3.2}))],
+      points:[...new Set(al.flatMap(x=>x.legs.flatMap(l=>[l[0],l[1]])))].map(p=>({c:P[p].c,lab:P[p].n,r:4,col:b.legs.some(l=>l[0]===p||l[1]===p)?'#ffcc00':'#6f7f99',pri:b.legs.some(l=>l[0]===p||l[1]===p)?1:0})),
+      risks:(RISK[k][b.id]||[]).map(r=>({...r,on:r.id===rcSel})),onRisk:id=>{rcSel=id;renderClient();}};});else rcMap.render();
+  drawClientTl(a,risks,ready,due,e0,e1);
+  $('#rcWhy').innerHTML=others.map(o=>{const rs=(RISK[key][o.id]||[]).filter(r=>r.sev==='alto');const why=[];if(o.tt[1]>a.tt[1])why.push(`até ${o.tt[1]-a.tt[1]} dia(s) mais lenta no pior caso`);if(o.ts>a.ts)why.push(`${o.ts} transbordo(s) a mais`);if(rs.length)why.push('risco alto: '+rs.map(r=>r.n).join(', '));if(o.stat.startsWith('Hipótese'))why.push('serviço ainda não confirmado');if(o.rel[1]<10)why.push('histórico insuficiente para medir confiabilidade');if(!why.length)why.push('score menor no equilíbrio entre prazo, confiabilidade e risco');
+    return `<div class="why"><span class="dot" style="background:${o.col}"></span><div><b>${esc(o.n)}</b><div class="small muted">${esc(o.car)} · ${o.tt[0]} a ${o.tt[1]} dias</div><div style="font-size:13.5px;margin-top:3px">${esc(why.join('; '))}.</div></div></div>`;}).join('');
+  $('#rcHow').innerHTML=`<h3>Como chegamos a esta recomendação</h3><ul class="how"><li>Schedules publicados pelos armadores, com data de consulta</li><li>${a.rel[1]} embarques semelhantes no corredor, para medir confiabilidade</li><li>Posição dos navios (AIS) e fila em Santos nas últimas semanas</li><li>Alertas de clima, desastres e notícias nos portos da rota</li></ul><p class="small muted">Critérios e pesos são abertos na visão do analista. Nenhuma recomendação vem de modelo opaco.</p><div class="notice small" style="margin-top:10px"><b>Histórico neste corredor (MOCK):</b> das últimas 12 recomendações, 10 entregues dentro da janela informada ao cliente.</div>`;}
+function drawClientTl(a,risks,ready,due,e0,e1){const el=$('#rcTl'),W=el.clientWidth;if(!W)return;const l=16,r=16,H=230;
+  const end=new Date(Math.max(+e1,due?+due:0)+4*DAY);const x=d3.scaleTime().domain([new Date(+ready-2*DAY),end]).range([l,W-r]);
+  let h=x.ticks(W<560?4:8).map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="${H-24}" stroke="var(--line)"/><text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">${fd(t)}</text>`).join('');
+  h+=`<text x="${l}" y="34" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">TRANSPORTE</text><rect x="${x(ready)}" y="42" width="${x(e0)-x(ready)}" height="14" fill="#3d7fe0"/><rect x="${x(e0)}" y="42" width="${Math.max(3,x(e1)-x(e0))}" height="14" fill="url(#rch)" stroke="#eaf0f8"/><text x="${x(e1)+6}" y="53" font-size="11.5" fill="var(--ink)" font-family="IBM Plex Mono, monospace">entrega ${fd(e0)} a ${fd(e1)}</text>`;
+  h+=`<text x="${l}" y="90" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">RISCOS MONITORADOS</text>`;
+  risks.forEach((rk,i)=>{const x0=x(new Date(+ready+rk.d[0]*DAY)),x1=x(new Date(+ready+rk.d[1]*DAY)),y=98+(i%2)*22;h+=`<g class="rtl" data-r="${rk.id}" style="cursor:pointer"><rect x="${x0}" y="${y}" width="${Math.max(4,x1-x0)}" height="14" fill="${rk.sev==='alto'?'#ffcc00':'none'}" stroke="${rk.sev==='baixo'?'#8fb4e8':'#ffcc00'}" ${rk.id===rcSel?'stroke-width="2"':''}/><text x="${x1+6}" y="${y+11}" font-size="11" fill="${rk.id===rcSel?'#ffcc00':'#c9d6ea'}">${esc(rk.n)}</text><title>${esc(rk.n)}</title></g>`;});
+  const cps=[[0,'Coleta confirmada'],[2,'Cut-off confirmado'],[a.tt[0]-5,'Pré-alerta ao terminal'],[a.tt[0]-3,'Documentos para registro antecipado']];
+  h+=`<text x="${l}" y="160" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">MARCOS ACOMPANHADOS PELA a empresa</text>`;
+  cps.forEach((c,i)=>{const xx=x(new Date(+ready+c[0]*DAY));h+=`<path d="M${xx} 168l6 6-6 6-6-6z" fill="#eaf0f8"/><text x="${xx}" y="${i%2?196:194}" dy="${i%2?10:0}" text-anchor="${i===0?'start':'middle'}" font-size="10.5" fill="#c9d6ea" font-family="IBM Plex Mono, monospace">${c[1]}</text>`;});
+  if(due)h+=`<line x1="${x(due)}" x2="${x(due)}" y1="20" y2="${H-24}" stroke="#eaf0f8" stroke-dasharray="4 3"/><text x="${x(due)-5}" y="16" text-anchor="end" font-size="11" fill="var(--ink)" font-family="IBM Plex Mono, monospace">data exigida ${fd(due)}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Linha do tempo do embarque com riscos e marcos"><defs><pattern id="rch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#eaf0f8" stroke-width="1.4"/></pattern></defs>${h}</svg>`;
+  el.querySelectorAll('.rtl').forEach(g=>g.addEventListener('click',()=>{rcSel=g.dataset.r;renderClient();}));}
+function setRView(c){$('#rClient').hidden=!c;$('#rAnalyst').hidden=c;$('#rvC').classList.toggle('on',c);$('#rvA').classList.toggle('on',!c);$('#rvC').setAttribute('aria-selected',c);$('#rvA').setAttribute('aria-selected',!c);if(c)renderClient();else{renderRouting();if(rMap)rMap.render();}}
+$('#rvC').addEventListener('click',()=>setRView(true));$('#rvA').addEventListener('click',()=>setRView(false));
+const rcRO=new ResizeObserver(()=>{if($('#v-roteamento').classList.contains('on')&&!$('#rClient').hidden)renderClient();});rcRO.observe($('#rcTl'));
 
 /* ---------- simulator ---------- */
 const STRESS=[{id:'ssz',n:'Congestionamento em Santos',d:[2,4],test:a=>true},{id:'ts',n:'Roll-over no transbordo',d:[5,7],test:a=>a.ts>0},{id:'org',n:'Greve portuária na origem',d:[1,3],test:a=>true},{id:'road',n:'Bloqueio rodoviário na perna longa',d:[1,2],test:a=>a.gw==='LIS'}];const ST={};
@@ -990,7 +1086,7 @@ function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
   if(v==='investigacao'&&invGlobe)invGlobe.size();
   if(v==='atraso'){syncDelaySel();renderDelay();}
   if(v==='porto')renderPort();
-  if(v==='roteamento')renderRouting();
+  if(v==='roteamento'){renderRouting();if(!$('#rClient').hidden)renderClient();}
   if(v==='simulador'){if(!$('#sBase').innerHTML)fillSim();else renderSim();}
   if(v==='performance')renderPerf();}
 addEventListener('hashchange',show);show();
