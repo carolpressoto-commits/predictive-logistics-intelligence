@@ -1,0 +1,32 @@
+# Coleta AIS agendada (a cada hora) gravando no Supabase (projeto Supabase de desenvolvimento, schema dli).
+# O agendamento só vale quando este arquivo estiver no branch principal (main).
+# Também roda quando .github/ais-collect-trigger muda, para testes.
+name: AIS collect
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [prototipo-fase-3]
+    paths: ['.github/ais-collect-trigger']
+concurrency:
+  group: ais-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - name: Coletar 10 minutos
+        working-directory: backend
+        env:
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+          SUPABASE_INGEST_PASSWORD: ${{ secrets.SUPABASE_INGEST_PASSWORD }}
+          SUPABASE_PROJECT_REF: bsdaylsubzjidhjwsljs
+          SUPABASE_REGION: sa-east-1
+        run: python -m app.collectors.ais_hourly --seconds 600
