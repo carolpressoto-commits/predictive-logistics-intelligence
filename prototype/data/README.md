@@ -1,0 +1,7 @@
+# Dados do protótipo
+
+- `land-50m.json`: contornos de terra (Natural Earth via world-atlas).
+- `world-ports.json`: portos do UN/LOCODE (função porto, com coordenadas), formato `[código, nome, lat, lon, aproximado]`. Para 20 grandes portos sem coordenadas no UN/LOCODE (ex.: Shanghai, Valencia, Jebel Ali), a posição é aproximada do terminal principal e marcada com `1` no último campo.
+- `world-places.json`: localidades do UN/LOCODE com aeroporto, usadas para buscar cidades.
+
+Fonte UN/LOCODE: cópia pública em github.com/datasets/un-locode.

@@ -164,6 +164,8 @@ label.f{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-fa
 .cmd input::placeholder{text-transform:none;letter-spacing:0;font-family:Archivo;color:var(--dim)}
 .cmd button{border:0;background:var(--y);color:#03101f;font-weight:600;padding:0 20px}
 .recent tr{cursor:pointer}.recent td{font-size:12.5px}.recent td:first-child{font-family:var(--mono)}
+.gpform{position:relative;display:grid;grid-template-columns:1fr auto;gap:0;margin-top:12px}.gpform .inp{min-height:48px;font-size:15px}.gpform .btn{min-height:48px}.gpsug{position:absolute;top:100%;left:0;right:0;z-index:30;background:var(--panel);border:1px solid var(--line2);box-shadow:0 18px 40px -20px #0008;max-height:360px;overflow:auto}.gpsug button{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;padding:10px 14px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}.gpsug button:hover,.gpsug button:focus{background:var(--panel2)}.gph{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}.gph h3{font-size:22px;margin:2px 0}#gpOut .grid2>*{min-width:0}#gpOut .geo{max-width:100%}.gph>div{min-width:0}.gph h3{overflow-wrap:anywhere}@media(max-width:600px){.gpsug button{grid-template-columns:56px 1fr}.gpsug button span:last-child{grid-column:2}.gph .btn{width:100%}}
+.gpcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gpcards .card{margin:0}.gpwx{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:6px 0}.gpwx b{display:block;font-size:20px}.gpwx small{color:var(--mute);font-size:11.5px}.gpn{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;padding:9px 0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}.gpn .mono{grid-row:1/3;grid-column:2;align-self:center;color:var(--yt)}.gpn:hover b{color:var(--yt)}.gpnear{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 18px}#gpOut .st.ok{font-family:var(--mono);font-size:10.5px;color:var(--green);border:1px solid #8fb4e866;padding:1px 6px}@media(max-width:900px){.gpcards{grid-template-columns:1fr}}
 .alerts{margin-top:14px;border:1px solid var(--line);background:var(--panel);padding:16px 18px}.alh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.alg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.al{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border:1px solid var(--line2);padding:14px;transition:border-color .15s}.al:hover{border-color:var(--y)}.al .sev{align-self:flex-start}.al p{margin:0}.alc{margin-top:auto;font-size:13px;color:var(--yt)}@media(max-width:900px){.alg{grid-template-columns:1fr}}body[data-view=home] #gsearch{visibility:hidden}
 .mods{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:14px;border:1px solid var(--line);background:var(--panel)}
 .mod{display:block;text-decoration:none;padding:14px;border-right:1px solid var(--line);min-height:112px;transition:background .15s}
@@ -348,7 +350,7 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
 <main>
   <header class="top">
     <form class="search" id="gsearch" role="search">
-      <input id="gq" placeholder="MBL ou HBL" aria-label="MBL ou HBL" autocomplete="off">
+      <input id="gq" placeholder="MBL, HBL, porto ou endereço" aria-label="MBL, HBL, porto ou endereço" autocomplete="off">
       <button type="submit">Investigar</button>
     </form>
     <div class="tools"><button class="btn ghost theme" id="themeBtn" aria-label="Alternar modo claro e escuro" title="Modo claro / escuro"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button class="btn ghost kbd" id="cmdBtn" aria-label="Abrir paleta de comandos">⌘K</button><button class="btn y" id="presBtn">Modo apresentação</button><span class="mock" title="Ambiente de demonstração com dados simulados">DEMO</span></div>
@@ -360,7 +362,7 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
         <div class="row" style="justify-content:space-between"><span class="small muted mono">SHIPMENT INVESTIGATION</span></div>
         <h1>Investigação de embarques</h1>
         <p class="muted">Jornada completa, desvio por etapa e causas com evidência.</p>
-        <form class="cmd" id="homeF"><input id="homeQ" placeholder="MBL ou HBL" aria-label="MBL ou HBL" autocomplete="off"><button>Investigar</button></form>
+        <form class="cmd" id="homeF"><input id="homeQ" placeholder="MBL, HBL, porto ou endereço" aria-label="MBL, HBL, porto ou endereço" autocomplete="off"><button>Investigar</button></form>
         <div><div class="small muted mono" style="margin-bottom:6px">EMBARQUES RECENTES</div><table class="recent" id="recent"></table></div>
       </div>
       <div class="geo" data-enter><canvas id="homeGlobe" aria-label="Globo com as rotas dos embarques de demonstração"></canvas><button class="gpause" id="homePause" aria-label="Pausar animação do globo">❚❚</button>
@@ -386,7 +388,10 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
   </section>
 
   <section class="view" id="v-porto">
-    <div class="row" style="justify-content:space-between"><h2>Port Intelligence · Santos <span class="mono" id="pMbl"></span></h2></div>
+    <div class="row" style="justify-content:space-between"><h2>Port Intelligence</h2><span class="small muted">qualquer porto ou endereço do mundo</span></div>
+    <form class="gpform" id="gpForm" autocomplete="off" role="search"><input id="gpQ" class="inp" placeholder="Porto, cidade, endereço ou coordenadas (ex.: Valencia, Itajaí, CNSHA, -23.5, -46.6)" aria-label="Pesquisar porto ou endereço"><button class="btn y" type="submit">Pesquisar</button><div class="gpsug" id="gpSug" hidden></div></form>
+    <div id="gpOut"></div>
+    <div class="row" id="pDetail" style="justify-content:space-between;margin-top:22px"><h3>Santos · fila e berços em detalhe <span class="mono small" id="pMbl"></span></h3><span class="small muted">módulo completo da demo</span></div>
     <div class="chain" id="pChain"></div>
     <div class="pgrid">
       <div>
@@ -670,7 +675,90 @@ $('#dx').addEventListener('click',closeD);document.addEventListener('keydown',e=
 /* ---------- search / routing ---------- */
 const chips=(el,act)=>{el.innerHTML=[...S.map(s=>`<button class="chip" data-q="${s.mbl}">MBL ${s.mbl}</button>`),`<button class="chip" data-q="FWDBR24117">HBL FWDBR24117</button>`,`<button class="chip" data-q="ONEYSAO8812345">MBL sem dados</button>`].join('');
   el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>act(b.dataset.q)));};
-function go(q){q=(q||'').trim().toUpperCase().replace(/\s+/g,'');if(!q)return;$('#gq').value=q;location.hash='investigacao';renderInv(q);}
+function go(q){const raw=(q||'').trim();if(!raw)return;q=raw.toUpperCase().replace(/\s+/g,'');if(!(/^[A-Z]{4}[A-Z0-9]{6,}$/.test(q)&&/\d/.test(q))){location.hash='porto';setTimeout(()=>gpInit(raw),30);return;}$('#gq').value=q;location.hash='investigacao';renderInv(q);}
+/* ---------- Busca global de portos e locais ---------- */
+let GPP=null,GPL=null,gpMap=null,gpState=null;const gpCache={};
+const DN=(()=>{try{return new Intl.DisplayNames(['pt-BR'],{type:'region'});}catch(e){return null;}})();
+const ctry=cc=>{try{return DN?DN.of(cc):cc;}catch(e){return cc;}};
+const norm=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+function km(a,b){const R=6371,t=Math.PI/180,dl=(b[0]-a[0])*t,dp=(b[1]-a[1])*t;const h=Math.sin(dp/2)**2+Math.cos(a[1]*t)*Math.cos(b[1]*t)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+async function gpLoad(){if(GPP)return;const [p,l]=await Promise.all([fetch('data/world-ports.json').then(r=>r.json()),fetch('data/world-places.json').then(r=>r.json()).catch(()=>[])]);
+  GPP=p.map(x=>({code:x[0],n:x[1],c:[x[3],x[2]],sup:x[4],k:norm(x[1]+' '+x[0]+' '+ctry(x[0].slice(0,2)))}));GPL=l.map(x=>({code:x[0],n:x[1],c:[x[3],x[2]],k:norm(x[1]+' '+x[0]+' '+ctry(x[0].slice(0,2)))}));}
+const MONITORED={BRSSZ:'coletor AIS ativo (Santos + fundeadouro)',ESVLC:'coletor AIS ativo (Valência + fundeadouro)'};
+const DEMO_LOC={GOA:'ITGOA',SPZ:'ITSPE',VLC:'ESVLC',LIS:'PTLIS',SSZ:'BRSSZ',SHA:'CNSHA',NGB:'CNNGB',SIN:'SGSIN',PUS:'KRPUS',HAM:'DEHAM',BRV:'DEBRV'};
+function gpMatches(q){const t=norm(q);if(t.length<2)return [];const code=t.replace(/\s/g,'').toUpperCase();
+  const sc=x=>x.code===code?0:norm(x.n)===t?1:norm(x.n).startsWith(t)?2:x.k.includes(t)?3:9;
+  const ports=GPP.map(x=>[sc(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].sup-a[1].sup)).slice(0,6).map(a=>({...a[1],type:'port'}));
+  const places=GPL.map(x=>[sc(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>({...a[1],type:'place'}));
+  return ports.concat(places);}
+function gpSuggest(){const q=$('#gpQ').value,box=$('#gpSug');if(!GPP||norm(q).length<2){box.hidden=true;return;}
+  const m=gpMatches(q);const ll=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  let h=m.map((x,i)=>`<button type="button" data-i="${i}"><span class="mono small">${x.type==='port'?'PORTO':'LOCAL'}</span><b>${esc(x.n)}</b><span class="muted small">${esc(ctry(x.code.slice(0,2)))} · ${x.code}</span></button>`).join('');
+  if(ll)h=`<button type="button" data-ll="1"><span class="mono small">COORD.</span><b>${ll[1]}, ${ll[2]}</b><span class="muted small">ponto informado</span></button>`+h;
+  if(!m.length&&!ll)h=`<button type="button" data-geo="1"><span class="mono small">ENDEREÇO</span><b>Buscar "${esc(q)}" no mapa</b><span class="muted small">endereço completo (versão com backend)</span></button>`;
+  box.innerHTML=h;box.hidden=false;
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{box.hidden=true;if(b.dataset.ll)gpPoint([+ll[2],+ll[1]],'Ponto informado');else if(b.dataset.geo)gpGeocode(q);else{const x=m[+b.dataset.i];x.type==='port'?gpPort(x):gpPoint(x.c,x.n,x.code);}}));}
+const MAJOR=new Set('CNSHA CNNGB CNSZX SGSIN CNTAO CNCAN KRPUS CNTSN HKHKG NLRTM AEJEA MYPKG BEANR CNXMN MYTPP TWKHH DEHAM USLAX USLGB USNYC MAPTM ESVLC ESALG LKCMB VNSGN THLCH GRPIR PAONX PAMIT COCTG JPTYO JPYOK INNSA EGPSD TRMER ITGOA ITSPE ITGIT ESBCN PTLIS PTSIE PTLEI FRLEH FRFOS GBFXT GBSOU DEBRV PLGDN BRSSZ BRPNG BRITJ BRNVT BRIOA BRRIG BRRIO BRSPB BRSUA BRSSA BRPEC BRVIX BRMAO BRVDC UYMVD ARBUE CLSAI CLVAP PECLL ECGYE MXZLO MXVER USSAV USHOU USCHS USORF USMIA USOAK USSEA CAVAN CAMTR ZADUR ZACPT NGAPP KEMBA AUMEL AUSYD IDJKT PHMNL'.split(' '));
+function nearest(c,n=6,maj){return GPP.filter(p=>maj===undefined||MAJOR.has(p.code)===maj).map(p=>({...p,d:km(c,p.c)})).sort((a,b)=>a.d-b.d).slice(0,n);}
+async function gpGeocode(q){$('#gpOut').innerHTML='<div class="card"><p class="muted">Buscando endereço…</p></div>';
+  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q),{headers:{'Accept-Language':'pt-BR'}});const j=await r.json();
+    if(!j.length){$('#gpOut').innerHTML=`<div class="card"><p>Endereço não encontrado. Tente cidade e país, ou coordenadas no formato <span class="mono">-23.5, -46.6</span>.</p></div>`;return;}
+    gpPoint([+j[0].lon,+j[0].lat],j[0].display_name,null,'OpenStreetMap Nominatim');}
+  catch(e){$('#gpOut').innerHTML=`<div class="card"><p><b>Endereço completo ainda não disponível nesta demo.</b> A busca por rua e número usa geocodificação externa, ativa na versão com backend. Aqui, pesquise pela cidade, pelo porto ou por coordenadas (<span class="mono">-23.5, -46.6</span>).</p></div>`;}}
+function gpPoint(c,name,code,src){gpState={type:'place',c,name,code};const near=nearest(c,5,true),minor=nearest(c,3,false);
+  $('#gpOut').innerHTML=`<div class="gph card"><div><div class="eyebrow mono small">LOCAL</div><h3>${esc(name)}</h3><div class="small muted mono">${code?code+' · ':''}${c[1].toFixed(2)}, ${c[0].toFixed(2)}${src?' · '+esc(src):''}</div></div>
+   <div class="row" style="gap:8px"><button class="btn y" id="gpUse">Usar como pick-up no Predictive Routing</button></div></div>
+   <div class="grid2" style="margin-top:14px"><div class="geo"><svg class="map" id="gpMap"></svg></div>
+   <div class="card"><h3>Portos mais próximos</h3><p class="small muted">Distância em linha reta. A melhor opção depende também de serviços, frequência e acesso rodoviário.</p>
+   <div class="eyebrow mono small" style="margin-top:8px">PORTOS DE CONTÊINER</div>${near.map((p,i)=>`<button class="gpn" data-i="${i}"><b>${esc(p.n)}</b><span class="muted small">${esc(ctry(p.code.slice(0,2)))} · ${p.code}</span><span class="mono">${Math.round(p.d).toLocaleString('pt-BR')} km</span></button>`).join('')}<p class="small muted" style="margin-top:8px">Outros pontos portuários próximos (fluviais ou de menor porte): ${minor.map(p=>esc(p.n)+' '+Math.round(p.d)+' km').join(' · ')}</p></div></div>`;
+  $('#gpUse').addEventListener('click',()=>{$('#rPick').value=name.split(',').slice(0,2).join(',');location.hash='roteamento';setTimeout(()=>{fillPol();routeSearch();},50);});
+  document.querySelectorAll('.gpn').forEach(b=>b.addEventListener('click',()=>gpPort(near[+b.dataset.i])));
+  gpDrawMap({c,lab:name.split(',')[0]},near);}
+function gpDrawMap(main,near){const svg=$('#gpMap');gpMap=null;svg.innerHTML='';
+  Map2D(svg,()=>({lines:near.slice(0,4).map(p=>({c:[main.c,p.c],col:'#6f7f99',w:1,dash:1,op:.7})),
+    points:[{c:main.c,lab:main.lab,r:6,col:'#ffcc00',pri:3},...near.filter(p=>km(p.c,main.c)>1).slice(0,5).map(p=>({c:p.c,lab:p.n,r:3.5,col:'#8fb4e8',pri:1}))]}));}
+const WMO={0:'céu limpo',1:'predomínio de sol',2:'parcialmente nublado',3:'nublado',45:'nevoeiro',48:'nevoeiro com geada',51:'garoa fraca',53:'garoa',55:'garoa forte',61:'chuva fraca',63:'chuva',65:'chuva forte',71:'neve fraca',73:'neve',75:'neve forte',80:'pancadas fracas',81:'pancadas',82:'pancadas fortes',95:'trovoadas',96:'trovoadas com granizo',99:'trovoadas fortes com granizo'};
+function gpPort(p){gpState={type:'port',p};const near=nearest(p.c,6,true).filter(x=>x.code!==p.code).slice(0,5);
+  const demo=Object.entries(DEMO_LOC).filter(([k,v])=>v===p.code).map(([k])=>k);
+  const routes=demo.length?Object.values(ALT).flat().filter(a=>a.legs.some(l=>demo.includes(l[0])||demo.includes(l[1]))):[];
+  $('#gpOut').innerHTML=`<div class="gph card"><div><div class="eyebrow mono small">PORTO</div><h3>${esc(p.n)}</h3><div class="small muted mono">${p.code} · ${esc(ctry(p.code.slice(0,2)))} · ${p.c[1].toFixed(2)}, ${p.c[0].toFixed(2)}${p.sup?' · posição aproximada':''}</div></div>
+    ${p.code==='BRSSZ'?'<a class="btn y" href="#porto" id="gpSantos">Fila e berços em detalhe ↓</a>':''}</div>
+   <div class="grid2" style="margin-top:14px"><div class="geo"><svg class="map" id="gpMap"></svg></div>
+   <div class="gpcards">
+    <div class="card" id="gpWx"><h3>Condições agora</h3><p class="small muted">Consultando…</p></div>
+    <div class="card"><h3>Monitoramento AIS</h3>${MONITORED[p.code]?`<p><span class="st ok">ATIVO</span> ${MONITORED[p.code]}</p>`:`<p class="small muted">Fora da área do coletor hoje. Pode ser incluído na lista de portos monitorados.</p>`}</div>
+    <div class="card" id="gpPw"><h3>Atividade do porto</h3><p class="small muted">Consultando IMF PortWatch…</p></div>
+    <div class="card"><h3>Rotas que usam este porto</h3>${routes.length?routes.map(a=>`<p class="small"><b>${esc(a.n)}</b> · ${esc(a.car)} · ${a.tt[0]} a ${a.tt[1]} dias</p>`).join(''):'<p class="small muted">Nenhuma rota da demo passa por este porto. Com os schedules dos armadores integrados, aparecem aqui os serviços que escalam nele.</p>'}</div>
+   </div></div>
+   <div class="card" style="margin-top:14px"><h3>Portos próximos</h3><div class="gpnear">${near.map((x,i)=>`<button class="gpn" data-i="${i}"><b>${esc(x.n)}</b><span class="muted small">${x.code}</span><span class="mono">${Math.round(km(p.c,x.c)).toLocaleString('pt-BR')} km</span></button>`).join('')}</div></div>`;
+  document.querySelectorAll('.gpn').forEach(b=>b.addEventListener('click',()=>gpPort(near[+b.dataset.i])));
+  if(p.code==='BRSSZ')$('#gpSantos').addEventListener('click',e=>{e.preventDefault();$('#pDetail').scrollIntoView({behavior:'smooth'});});
+  gpDrawMap({c:p.c,lab:p.n},near);gpWeather(p);gpPortWatch(p);}
+async function gpWeather(p){const el=$('#gpWx');const key='wx'+p.code;
+  try{const [lat,lon]=[p.c[1],p.c[0]];
+    const w=gpCache[key]||await Promise.all([fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&wind_speed_unit=kn&timezone=UTC`).then(r=>r.json()),
+      fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=wave_height`).then(r=>r.json()).catch(()=>null)]);gpCache[key]=w;
+    const c=w[0].current,m=w[1]&&w[1].current;const gust=c.wind_gusts_10m;const flag=gust>=34?'<span class="sev alto">VENTO FORTE</span>':gust>=25?'<span class="sev medio">ATENÇÃO</span>':'<span class="sev baixo">NORMAL</span>';
+    el.innerHTML=`<h3>Condições agora</h3><div class="gpwx">${flag}<div><b>${Math.round(c.wind_speed_10m)} kn</b><small>vento</small></div><div><b>${Math.round(gust)} kn</b><small>rajadas</small></div>${m&&m.wave_height!=null?`<div><b>${m.wave_height.toFixed(1)} m</b><small>ondas</small></div>`:''}<div><b>${Math.round(c.temperature_2m)}°C</b><small>${WMO[c.weather_code]||'—'}</small></div></div>
+      <p class="ev small">fonte: Open-Meteo · ${String(c.time).replace('T',' ')} UTC · modelo meteorológico, não observação do porto</p>`;}
+  catch(e){el.innerHTML='<h3>Condições agora</h3><p class="small muted">Vento, rajadas, ondas e tempo no porto, atualizados de hora em hora (Open-Meteo e marine). Ativo na versão com backend; esta página de demonstração não acessa fontes externas.</p><p class="ev small">produção: exige plano comercial do Open-Meteo</p>';}}
+async function gpPortWatch(p){const el=$('#gpPw');const iso={BR:'BRA',ES:'ESP',IT:'ITA',CN:'CHN',NL:'NLD',DE:'DEU',SG:'SGP',KR:'KOR',US:'USA',PT:'PRT',FR:'FRA',BE:'BEL',AR:'ARG',UY:'URY',MA:'MAR',AE:'ARE',GB:'GBR',PA:'PAN',CO:'COL',IN:'IND',JP:'JPN',TW:'TWN',MY:'MYS',VN:'VNM',TH:'THA',GR:'GRC',TR:'TUR',EG:'EGY',CL:'CHL',PE:'PER',MX:'MEX'}[p.code.slice(0,2)];
+  if(!iso){el.innerHTML='<h3>Atividade do porto</h3><p class="small muted">País ainda não mapeado para a consulta ao PortWatch.</p>';return;}
+  const nm=norm(p.n).split(/[ (]/)[0].replace(/'/g,'');
+  const url=`https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query?where=${encodeURIComponent(`ISO3='${iso}' AND LOWER(portname) LIKE '%${nm}%'`)}&outFields=portname,date,portcalls,portcalls_container&orderByFields=date%20DESC&resultRecordCount=56&returnGeometry=false&f=json`;
+  try{const j=await fetch(url).then(r=>r.json());const f=(j.features||[]).map(x=>x.attributes).reverse();
+    if(!f.length){el.innerHTML='<h3>Atividade do porto</h3><p class="small muted">Porto não encontrado no IMF PortWatch.</p>';return;}
+    const vals=f.map(x=>x.portcalls_container??x.portcalls??0),last=f.slice(-7).reduce((s,x)=>s+(x.portcalls_container??0),0),prev=f.slice(-35,-7);const base=prev.length?prev.reduce((s,x)=>s+(x.portcalls_container??0),0)/prev.length*7:null;
+    const W=260,H=50,mx=Math.max(...vals,1);const pts=vals.map((v,i)=>`${(i/(vals.length-1||1))*W},${H-v/mx*H}`).join(' ');const asof=new Date(f[f.length-1].date);
+    el.innerHTML=`<h3>Atividade do porto</h3><div class="gpwx"><div><b>${last}</b><small>escalas de porta-contêineres, últimos 7 dias</small></div>${base?`<div><b>${Math.round((last/base-1)*100)>0?'+':''}${Math.round((last/base-1)*100)}%</b><small>vs. média das 4 semanas anteriores</small></div>`:''}</div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:50px"><polyline points="${pts}" fill="none" stroke="#3d7fe0" stroke-width="1.5"/></svg>
+      <p class="ev small">fonte: IMF PortWatch (${esc(f[0].portname)}) · dados até ${isNaN(asof)?'?':fd(asof)} · publicado com defasagem de dias</p>`;}
+  catch(e){el.innerHTML='<h3>Atividade do porto</h3><p class="small muted">Escalas diárias de porta-contêineres e tendência das últimas semanas (IMF PortWatch). A consulta já está pronta no backend; esta página de demonstração não acessa fontes externas.</p><p class="ev small">publicado pelo IMF com defasagem de alguns dias</p>';}}
+function gpInit(q){gpLoad().then(()=>{if(q){$('#gpQ').value=q;const m=gpMatches(q);if(m.length){m[0].type==='port'?gpPort(m[0]):gpPoint(m[0].c,m[0].n,m[0].code);}else gpGeocode(q);}}).catch(()=>{$('#gpOut').innerHTML='<div class="card"><p class="small muted">Base de portos indisponível.</p></div>';});}
+$('#gpQ').addEventListener('focus',()=>gpLoad().then(gpSuggest));$('#gpQ').addEventListener('input',()=>gpLoad().then(gpSuggest));
+$('#gpForm').addEventListener('submit',e=>{e.preventDefault();$('#gpSug').hidden=true;gpInit($('#gpQ').value);});
+document.addEventListener('click',e=>{if(!e.target.closest('#gpForm'))$('#gpSug').hidden=true;});
+
 $('#gsearch').addEventListener('submit',e=>{e.preventDefault();go($('#gq').value);});
 chips($('#invChips'),go);
 $('#homeF').addEventListener('submit',e=>{e.preventDefault();go($('#homeQ').value);});
