@@ -164,6 +164,7 @@ label.f{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-fa
 .cmd input::placeholder{text-transform:none;letter-spacing:0;font-family:Archivo;color:var(--dim)}
 .cmd button{border:0;background:var(--y);color:#03101f;font-weight:600;padding:0 20px}
 .recent tr{cursor:pointer}.recent td{font-size:12.5px}.recent td:first-child{font-family:var(--mono)}
+.alerts{margin-top:14px;border:1px solid var(--line);background:var(--panel);padding:16px 18px}.alh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.alg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.al{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border:1px solid var(--line2);padding:14px;transition:border-color .15s}.al:hover{border-color:var(--y)}.al .sev{align-self:flex-start}.al p{margin:0}.alc{margin-top:auto;font-size:13px;color:var(--yt)}@media(max-width:900px){.alg{grid-template-columns:1fr}}body[data-view=home] #gsearch{visibility:hidden}
 .mods{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:14px;border:1px solid var(--line);background:var(--panel)}
 .mod{display:block;text-decoration:none;padding:14px;border-right:1px solid var(--line);min-height:112px;transition:background .15s}
 .mod:last-child{border-right:0}.mod:hover{background:var(--panel2)}
@@ -366,7 +367,7 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
         <div class="legend"><span><i style="border-color:#5f8fd6;border-top-style:dashed"></i>Planejado</span><span><i style="border-color:#fff"></i>Realizado</span><span><i style="border-color:#ffcc00"></i>Etapa com atraso</span></div>
         </div>
     </div>
-    <div class="mods" id="mods"></div>
+    <div class="alerts" id="homeAlerts" aria-label="Alertas que pedem decisão"></div>
   </section>
 
   <section class="view" id="v-investigacao">
@@ -1211,12 +1212,16 @@ const clock=()=>{$('#sbTime').textContent=new Date().toISOString().slice(11,16)+
 
 /* ---------- home ---------- */
 const MODS=[['investigacao','Shipment Investigation','Jornada por MBL ou HBL'],['atraso','Delay Analysis','Desvio por etapa e causas'],['roteamento','Predictive Routing','Rota recomendada e riscos'],['simulador','Scenario Simulator','Comparação de cenários'],['performance','Customer Performance','On-time e transit time'],['porto','Port Intelligence','Fila e berços'],['integracoes','Data Sources','Status das fontes']];
-$('#mods').innerHTML=MODS.map(m=>`<a class="mod" href="#${m[0]}"><h3>${m[1]}</h3><p class="muted small">${m[2]}</p></a>`).join('');
+const ALERTS=[
+ {sev:'medio',k:'FILA EM SANTOS',t:'Espera no fundeadouro acima do normal',d:'Afeta 2 embarques com chegada prevista em dezembro.',act:'Ver fila e berços',to:'porto'},
+ {sev:'alto',k:'RISCO DE ROLL-OVER',t:'Conexão em Valência com folga curta',d:'Rota La Spezia via Valência: Plano B disponível até 04/12.',act:'Ver alternativas',to:'roteamento'},
+ {sev:'baixo',k:'CUT-OFF',t:'Gênova fecha em 09/12',d:'Coleta em Milão precisa sair até 07/12 para manter a rota recomendada.',act:'Ver cronograma',to:'roteamento'}];
+$('#homeAlerts').innerHTML=`<div class="alh"><h3>Alertas que pedem decisão</h3><span class="small muted">priorizados por impacto no prazo</span></div><div class="alg">`+ALERTS.map(a=>`<a class="al" href="#${a.to}"><span class="sev ${a.sev}">${a.k}</span><b>${a.t}</b><p class="small muted">${a.d}</p><span class="alc">${a.act} →</span></a>`).join('')+`</div>`;
 let homeGlobe=null;
 
 /* ---------- views ---------- */
 const VIEWS=['home','investigacao','atraso','porto','roteamento','simulador','performance','integracoes'];
-function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
+function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;
   VIEWS.forEach(k=>$('#v-'+k).classList.toggle('on',k===v));document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v)&&a.setAttribute('aria-current','page'));
   closeD();window.scrollTo(0,0);
   if(v==='home'){if(!homeGlobe){homeGlobe=Globe($('#homeGlobe'),{ships:S,spin:true,rot:[30,-12],time:new Date()});$('#homePause').addEventListener('click',()=>{const p=homeGlobe.toggle();$('#homePause').textContent=p?'▶':'❚❚';$('#homePause').setAttribute('aria-label',p?'Retomar animação do globo':'Pausar animação do globo');});}else homeGlobe.size();}
