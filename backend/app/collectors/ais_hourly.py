@@ -20,10 +20,26 @@ import time
 import psycopg
 import websockets
 
-from app.providers.aisstream import PortArea, PortCallDetector, haversine_km, normalize_message
+from app.providers.aisstream import PortArea, haversine_km, normalize_message
 
 # Areas covering terminals + anchorages (approximate circles; boxes derived for the subscription).
-AREAS = [PortArea("BRSSZ", -24.02, -46.30, 25.0), PortArea("ESVLC", 39.44, -0.31, 18.0)]
+# Lane ports of the platform: Brazilian gateways, Mediterranean origins and Asian hubs.
+AREAS = [
+    PortArea("BRSSZ", -24.02, -46.30, 25.0), PortArea("BRPNG", -25.50, -48.48, 25.0),
+    PortArea("BRITJ", -26.90, -48.64, 18.0), PortArea("BRIOA", -26.13, -48.58, 14.0),
+    PortArea("BRRIG", -32.12, -52.08, 22.0),
+    PortArea("ESVLC", 39.44, -0.31, 18.0), PortArea("ITGOA", 44.40, 8.90, 12.0),
+    PortArea("ITSPE", 44.09, 9.86, 10.0), PortArea("PTLIS", 38.69, -9.17, 15.0),
+    PortArea("CNSHA", 30.62, 122.06, 22.0), PortArea("CNNGB", 29.93, 121.88, 22.0),
+    PortArea("SGSIN", 1.25, 103.82, 30.0), PortArea("KRPUS", 35.07, 128.95, 25.0),
+]
+# Only ocean-going cargo ships are kept (AIS type 70-79, length >= 150 m): container ships fall here,
+# small craft and tugs do not. Keeps storage inside the free database tier.
+MIN_LENGTH_M = 150.0
+
+
+def keep_vessel(ship_type: int | None, length_m: float | None) -> bool:
+    return ship_type is not None and 70 <= ship_type <= 79 and length_m is not None and length_m >= MIN_LENGTH_M
 
 
 def _box(a: PortArea) -> list[list[float]]:
@@ -61,15 +77,17 @@ async def collect(seconds: int) -> dict:
     db = connect_db()
     run_id = db.execute("insert into dli.collector_runs(areas) values (%s) returning id",
                         ([a.unlocode for a in AREAS],)).fetchone()[0]
-    det = PortCallDetector(AREAS)
+    known = {m: (t, l) for m, t, l in db.execute("select mmsi, ship_type, length_m from dli.vessel_ids")}
     sub = {"APIKey": os.environ["AISSTREAM_API_KEY"], "BoundingBoxes": [_box(a) for a in AREAS],
            "FilterMessageTypes": ["PositionReport", "ShipStaticData"]}
-    n_pos, n_ev, ships, end = 0, 0, set(), time.time() + seconds
+    static: dict[str, tuple] = {}
+    latest: dict[str, object] = {}
+    n_msgs, end = 0, time.time() + seconds
     ws = None
     for attempt in range(3):
         try:
             ws = await websockets.connect(os.environ.get("AISSTREAM_URL", "wss://stream.aisstream.io/v0/stream"),
-                                          open_timeout=45, ping_interval=20)
+                                          open_timeout=45, ping_interval=20, max_size=2**22)
             break
         except Exception as e:  # noqa: BLE001
             print(json.dumps({"ais_tentativa": attempt + 1, "erro": type(e).__name__}))
@@ -85,34 +103,45 @@ async def collect(seconds: int) -> dict:
                 raw = await asyncio.wait_for(ws.recv(), timeout=max(0.1, end - time.time()))
             except asyncio.TimeoutError:
                 break
+            n_msgs += 1
             msg = json.loads(raw)
             mt = msg.get("MessageType")
             if mt == "ShipStaticData":
                 meta = msg.get("MetaData") or {}
                 sd = (msg.get("Message") or {}).get("ShipStaticData") or {}
+                dim = sd.get("Dimension") or {}
+                length = (dim.get("A") or 0) + (dim.get("B") or 0)
                 imo = sd.get("ImoNumber")
-                db.execute("""insert into dli.vessel_ids(mmsi, imo, name, ship_type, updated_at)
-                              values (%s,%s,%s,%s,now()) on conflict (mmsi) do update set
-                              imo=coalesce(nullif(excluded.imo,'0'), dli.vessel_ids.imo),
-                              name=coalesce(excluded.name, dli.vessel_ids.name),
-                              ship_type=coalesce(excluded.ship_type, dli.vessel_ids.ship_type), updated_at=now()""",
-                           (str(meta.get("MMSI")), str(imo) if imo else None,
-                            (meta.get("ShipName") or "").strip() or None, sd.get("Type")))
+                static[str(meta.get("MMSI"))] = (str(imo) if imo else None, (meta.get("ShipName") or "").strip() or None,
+                                                  sd.get("Type"), float(length) if length else None)
             elif mt == "PositionReport" and (p := normalize_message(msg)):
-                db.execute("""insert into dli.ais_positions(mmsi, observed_at, lat, lon, sog_kn, cog_deg, nav_status, area)
-                              values (%s,%s,%s,%s,%s,%s,%s,%s) on conflict do nothing""",
-                           (p.mmsi, p.observed_at, p.lat, p.lon, p.sog_kn, p.cog_deg, p.nav_status.value,
-                            _area_of(p.lat, p.lon)))
-                n_pos += 1
-                ships.add(p.mmsi)
-                for e in det.update(p):
-                    db.execute("insert into dli.port_events values (%s,%s,%s,%s,%s) on conflict do nothing",
-                               (e.mmsi, e.port, e.event, e.at, e.provenance.source))
-                    n_ev += 1
-    db.execute("update dli.collector_runs set finished_at=now(), seconds=%s, positions=%s, vessels=%s, events=%s where id=%s",
-               (seconds, n_pos, len(ships), n_ev, run_id))
+                latest[p.mmsi] = p   # one sample per vessel per run is enough for visit detection
+    # vessel identities (all cargo-type static data seen, so later runs can filter positions)
+    rows_v = [(m, imo, name, t, l) for m, (imo, name, t, l) in static.items() if t is not None and 70 <= t <= 79]
+    with db.cursor() as cur:
+        cur.executemany("""insert into dli.vessel_ids(mmsi, imo, name, ship_type, length_m, updated_at)
+                           values (%s,%s,%s,%s,%s,now()) on conflict (mmsi) do update set
+                           imo=coalesce(nullif(excluded.imo,'0'), dli.vessel_ids.imo),
+                           name=coalesce(excluded.name, dli.vessel_ids.name),
+                           ship_type=coalesce(excluded.ship_type, dli.vessel_ids.ship_type),
+                           length_m=coalesce(excluded.length_m, dli.vessel_ids.length_m), updated_at=now()""", rows_v)
+        rows_p = []
+        for m, p in latest.items():
+            t, l = (static[m][2], static[m][3]) if m in static else known.get(m, (None, None))
+            if keep_vessel(t, l):
+                rows_p.append((p.mmsi, p.observed_at, p.lat, p.lon, p.sog_kn, p.cog_deg, p.nav_status.value,
+                               _area_of(p.lat, p.lon)))
+        cur.executemany("""insert into dli.ais_positions(mmsi, observed_at, lat, lon, sog_kn, cog_deg, nav_status, area)
+                           values (%s,%s,%s,%s,%s,%s,%s,%s) on conflict do nothing""", rows_p)
+    by_area: dict[str, int] = {}
+    for r in rows_p:
+        if r[7]:
+            by_area[r[7]] = by_area.get(r[7], 0) + 1
+    db.execute("update dli.collector_runs set finished_at=now(), seconds=%s, positions=%s, vessels=%s, events=%s, notes=%s where id=%s",
+               (seconds, len(rows_p), len(latest), 0, json.dumps({"mensagens": n_msgs, "por_porto": by_area}), run_id))
     db.close()
-    return {"run_id": run_id, "segundos": seconds, "posicoes": n_pos, "navios": len(ships), "eventos": n_ev}
+    return {"run_id": run_id, "segundos": seconds, "mensagens": n_msgs, "navios_vistos": len(latest),
+            "navios_carga_gravados": len(rows_p), "por_porto": by_area}
 
 
 if __name__ == "__main__":

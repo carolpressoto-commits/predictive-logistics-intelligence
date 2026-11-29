@@ -1,0 +1,54 @@
+# IMF PortWatch (público, sem chave): atividade diária dos portos das rotas da plataforma.
+# Agendado: grava no Supabase (vale só quando este arquivo estiver no branch principal).
+# Teste: quando .github/portwatch-trigger muda, roda sem banco e grava o resultado em docs/portwatch/.
+name: PortWatch
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [prototipo-fase-3]
+    paths: ['.github/portwatch-trigger']
+permissions:
+  contents: write
+jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - name: Consultar sem gravar
+        working-directory: backend
+        run: |
+          mkdir -p ../docs/portwatch
+          python -m app.collectors.portwatch_daily --days 21 --dry-run > ../docs/portwatch/smoke-result.json 2> ../docs/portwatch/smoke-error.txt || true
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > ../docs/portwatch/smoke-ran-at.txt
+      - name: Gravar resultado no branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/portwatch
+          git commit -m "Resultado do teste PortWatch" || exit 0
+          git pull --rebase -q && git push
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - name: Coletar e gravar
+        working-directory: backend
+        env:
+          SUPABASE_INGEST_PASSWORD: ${{ secrets.SUPABASE_INGEST_PASSWORD }}
+          SUPABASE_PROJECT_REF: bsdaylsubzjidhjwsljs
+          SUPABASE_REGION: sa-east-1
+        run: python -m app.collectors.portwatch_daily --days 60

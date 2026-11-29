@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r backend/requirements.txt
-      - name: Coletar 10 minutos
+      - name: Coletar 10 minutos nos 13 portos das rotas
         working-directory: backend
         env:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
