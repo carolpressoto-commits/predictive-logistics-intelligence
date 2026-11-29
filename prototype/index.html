@@ -328,6 +328,16 @@ html[data-theme=light] .chain>div:not(:last-child)::after{background:var(--panel
 html[data-theme=light] svg text[fill="var(--red)"],html[data-theme=light] svg text[fill="var(--orange)"],html[data-theme=light] svg text[fill="var(--y)"]{fill:var(--yt)}
 .theme{width:40px;height:40px;display:inline-grid;place-items:center;padding:0}.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=light] .theme .moon{display:block}
+.pcform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end}select.inp{width:100%}
+.pchero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:center;margin-top:12px;border-left:3px solid var(--line2)}.pchero.pcg{border-left-color:var(--green)}.pchero.pca,.pchero.pcr{border-left-color:var(--y)}
+.pcdec{font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.1;margin:6px 0}.pchero.pcr .pcdec,.pchero.pca .pcdec{color:var(--yt)}
+.pckpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pckpis>div{display:flex;flex-direction:column;gap:2px}.pckpis b{font-size:18px;white-space:nowrap}
+.pctl{position:relative;height:180px;margin-top:8px}.pctl svg{position:absolute;inset:0;width:100%;height:100%}
+.pcacts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}.pcacts li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.pcmsg{width:100%;font-family:var(--mono);font-size:13px;line-height:1.5;margin-top:8px;resize:vertical}
+.pchz{display:grid;gap:8px;margin-top:8px}.pchz>div{display:grid;gap:2px;padding:8px 10px;border:1px solid var(--line2);border-radius:2px;font-size:13px;opacity:.6}.pchz>div.on{opacity:1;border-color:var(--y)}
+@media(max-width:600px){.pctab thead{display:none}.pctab tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line2)}.pctab td{display:flow-root;border:0;padding:3px 0 3px 7.5rem;text-align:left}.pctab td::before{content:attr(data-l);float:left;width:7rem;margin-left:-7.5rem;color:var(--mute);font-size:12px}}
+@media(max-width:700px){.pcform,.pchero{grid-template-columns:1fr}.pckpis{grid-template-columns:1fr 1fr}.pckpis>div:last-child{grid-column:1/-1}}
 </style>
 <script>try{const t=localStorage.getItem("dli-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -341,6 +351,7 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
     <a href="#atraso" data-v="atraso"><svg viewBox="0 0 24 24"><path d="M3 6h10M3 12h16M3 18h7"/><circle cx="19" cy="6" r="2"/></svg>Delay Analysis</a>
     <a href="#porto" data-v="porto"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 11h8"/></svg>Port Intelligence</a>
     <a href="#roteamento" data-v="roteamento"><svg viewBox="0 0 24 24"><path d="M4 19c4-10 12 0 16-12"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="7" r="2"/></svg>Predictive Routing</a>
+    <a href="#pre-embarque" data-v="pre-embarque"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>Pre-Shipment Check</a>
     <a href="#simulador" data-v="simulador"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Scenario Simulator</a>
     <a href="#performance" data-v="performance"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Customer Performance</a>
     <a href="#integracoes" data-v="integracoes"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 17h8M4 12h16"/><rect x="2" y="3" width="20" height="18" rx="3"/></svg>Data Sources</a>
@@ -460,6 +471,15 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
     </div>
   </section>
 
+  <section class="view" id="v-pre-embarque">
+    <div class="row" style="justify-content:space-between"><h2>Pre-Shipment Check</h2><span class="small muted">o risco do embarque na data em que a carga passa por cada porto</span></div>
+    <div class="card" style="margin-top:12px"><form class="pcform" id="pcForm" autocomplete="off">
+      <div><label class="f" for="pcRoute">Rota e serviço</label><select id="pcRoute" class="inp"></select></div>
+      <div><label class="f" for="pcEtd">ETD no porto de origem</label><input id="pcEtd" type="date" class="inp"></div>
+      <button class="btn y" type="submit">Checar embarque</button></form>
+      <div class="row" id="pcBk" style="margin-top:10px;flex-wrap:wrap;gap:8px"></div></div>
+    <div id="pcOut"></div>
+  </section>
   <section class="view" id="v-simulador">
     <div class="row" style="justify-content:space-between"><h2>Scenario Simulator</h2></div>
     <div class="grid2" style="margin-top:12px">
@@ -1308,7 +1328,90 @@ $('#homeAlerts').innerHTML=`<div class="alh"><h3>Alertas que pedem decisão</h3>
 let homeGlobe=null;
 
 /* ---------- views ---------- */
-const VIEWS=['home','investigacao','atraso','porto','roteamento','simulador','performance','integracoes'];
+/* ---------- Pre-Shipment Check ---------- */
+const PC_SEA={'GOA-SSZ':18,'SPZ-VLC':3,'VLC-SSZ':17,'SHA-SIN':7,'SIN-SSZ':27,'NGB-SSZ':33,'SHA-PUS':3,'PUS-SSZ':36,'LIS-SSZ':14};
+const PC_TRUCK={'MIL-GOA':1,'MIL-SPZ':1,'MIL-LIS':4,'SUZ-SHA':1,'SUZ-NGB':1};
+const PC_TSW={VLC:3,SIN:4,PUS:3};const PC_MTT=1;
+const GLP={MSC:[57.7,'MSCU'],Maersk:[64.8,'MAEU'],'Hapag-Lloyd':[60.4,'HLCU'],'CMA CGM':[51.8,'CMDU']};const GLP_G=50.6,GLP_LATE=6.06;
+const PC_PORT={SSZ:{lv:2,t:'Fila de espera acima da média, tendência de alta',en:'waiting times above average and rising',wait:2.5},VLC:{lv:1,t:'Ocupação de pátio subindo nas últimas semanas',en:'yard occupancy rising',wait:1},SIN:{lv:1,t:'Ocupação alta, estável',en:'high but stable occupancy',wait:1},
+ GOA:{lv:0,t:'Operação normal',wait:0},SPZ:{lv:0,t:'Operação normal',wait:0},SHA:{lv:0,t:'Operação normal',wait:0},NGB:{lv:0,t:'Operação normal',wait:0},PUS:{lv:0,t:'Operação normal',wait:0},LIS:{lv:0,t:'Operação normal',wait:0}};
+const PC_LV=['normal','atenção','congestionado'];
+const PC_BK=[{id:'DEMO-BKG-1041',cl:'Cliente A',k:'MIL',alt:'B',off:6},{id:'DEMO-BKG-1057',cl:'Cliente B',k:'SHA',alt:'A',off:13},{id:'DEMO-BKG-1063',cl:'Cliente C',k:'MIL',alt:'A',off:20}];
+let pcCur=null,pcMap=null,pcRO=null;
+const pcToday=()=>{const d=new Date();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),12));};
+const pcIso=d=>d.toISOString().slice(0,10);
+const pcDays=(a,b)=>Math.round((b-a)/DAY);
+const pcConf=h=>h<=7?['alta','g']:h<=21?['média','a']:['baixa','r'];
+function pcPlan(a,etd){const segs=[],ev=[];const tr=a.legs[0],td=PC_TRUCK[tr[0]+'-'+tr[1]]||1;
+  const cut=new Date(+etd-2*DAY),pick=new Date(+cut-td*DAY);segs.push({kind:'truck',s:pick,e:cut,lab:'Rodoviário'});
+  const sea=a.legs.filter(l=>l[2]==='sea');let cur=etd;ev.push({k:sea[0][0],role:'Origem',d:etd,what:'partida'});let ts=null;
+  sea.forEach((l,i)=>{const d=PC_SEA[l[0]+'-'+l[1]]||20,e=new Date(+cur+d*DAY);segs.push({kind:'sea',s:cur,e,lab:P[l[0]].n+' → '+P[l[1]].n});
+    if(i<sea.length-1){const w=PC_TSW[l[1]]||3;ts={k:l[1],w,arr:e,dep:new Date(+e+w*DAY)};ev.push({k:l[1],role:'Transbordo',d:e,what:'chegada do feeder'});segs.push({kind:'ts',s:e,e:ts.dep,lab:'Transbordo'});cur=ts.dep;}else{cur=e;ev.push({k:l[1],role:'Destino',d:e,what:'chegada'});}});
+  return {segs,ev,cut,pick,eta:cur,ts};}
+function pcAssess(k,a,etd){const today=pcToday(),pl=pcPlan(a,etd),h=pcDays(today,etd);const g=GLP[a.car],rel=(g?g[0]:GLP_G)/100;
+  const pod=pl.ev[pl.ev.length-1].k,pp=PC_PORT[pod]||{lv:0,wait:0};let pmiss=null,buf=null;
+  if(pl.ts){buf=pl.ts.w-PC_MTT;pmiss=(1-rel)*Math.exp(-buf/GLP_LATE);}
+  const acts=[];
+  if(a.stat.startsWith('Hipótese'))acts.push({l:2,t:'Rota não confirmada pelo armador. Validar o serviço antes de prometer prazo ao cliente.',en:'The routing is still being validated with the carrier, so we will confirm the transit time before committing.'});
+  if(h<0)acts.push({l:2,t:'ETD já passou. Use Shipment Investigation para acompanhar este embarque.',en:''});
+  if(h>=0&&h<=7)acts.push({l:h<=3?2:1,t:`Cut-off estimado em ${fd(pl.cut)}: confirmar coleta até ${fd(pl.pick)} e gate-in no prazo.`,en:`Cargo must be collected by ${fd(pl.pick)} to meet the cut-off on ${fd(pl.cut)}.`});
+  if(pmiss!=null){const pc=Math.round(pmiss*100);
+    if(pmiss>=.2)acts.push({l:2,t:`Folga de ${buf} d no transbordo em ${P[pl.ts.k].n}: ${pc}% de chance de perder a conexão. Avaliar rota direta ou reservar já o navio-mãe seguinte (mais folga, mais dias de trânsito).`,en:`The connection in ${P[pl.ts.k].n} has a short buffer (${buf} days). We are reviewing a direct service or a later connection with more buffer.`,go:'roteamento'});
+    else if(pmiss>=.1)acts.push({l:1,t:`Folga de ${buf} d no transbordo em ${P[pl.ts.k].n}: ${pc}% de chance de perder a conexão. Acompanhar a chegada do feeder.`,en:`We are monitoring the connection in ${P[pl.ts.k].n} closely.`});
+    const tp=PC_PORT[pl.ts.k];if(tp&&tp.lv>=1)acts.push({l:1,t:`${P[pl.ts.k].n}: ${tp.t.toLowerCase()}. Sinal de contexto: não muda a probabilidade, mas pede acompanhamento.`,en:`${P[pl.ts.k].n} shows ${tp.en}.`});}
+  if(pp.lv>=2)acts.push({l:1,t:`${P[pod].n}: ${pp.t.toLowerCase()}. Considerar até ${n1(pp.wait)} d de espera na chegada e avisar o cliente desde já.`,en:`${P[pod].n} currently shows ${pp.en}; we are allowing up to ${Math.ceil(pp.wait)} extra days at arrival.`});
+  if(h>21)acts.push({l:0,t:'Horizonte longo: agora a decisão é de rota e armador. Refazer esta checagem 7 dias antes do embarque.',en:''});
+  if(!acts.length)acts.push({l:0,t:'Manter o plano. Nenhum sinal relevante para esta janela.',en:'No relevant risk signals for this departure window.'});
+  const lvl=Math.max(...acts.map(x=>x.l));const exp=(1-rel)*GLP_LATE+pp.wait;
+  return {k,a,etd,h,pl,rel,g,pmiss,buf,pod,pp,acts,lvl,exp,etaHi:new Date(+pl.eta+Math.ceil(exp)*DAY),today};}
+const PC_DEC=[['MANTER O PLANO','g'],['MANTER COM ATENÇÃO','a'],['AGIR AGORA','r']];
+function pcFill(){const s=$('#pcRoute');if(s.options.length)return;
+  s.innerHTML=['MIL','SHA'].map(k=>`<optgroup label="${k==='MIL'?'Milão → Santos':'Suzhou → Santos'}">${ALT[k].map(a=>`<option value="${k}|${a.id}">${esc(a.n)} · ${esc(a.car)}</option>`).join('')}</optgroup>`).join('');
+  $('#pcBk').innerHTML='<span class="small muted" style="align-self:center">Reservas de exemplo:</span>'+PC_BK.map((b,i)=>`<button class="chip" type="button" data-i="${i}">${b.id} · ETD em ${b.off} d</button>`).join('');
+  $('#pcBk').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const x=PC_BK[+b.dataset.i];$('#pcRoute').value=x.k+'|'+x.alt;$('#pcEtd').value=pcIso(new Date(+pcToday()+x.off*DAY));pcRun(x);}));
+  $('#pcForm').addEventListener('submit',e=>{e.preventDefault();pcRun(null);});}
+function renderPC(){pcFill();if(!pcCur){const b=PC_BK[0];$('#pcRoute').value=b.k+'|'+b.alt;$('#pcEtd').value=pcIso(new Date(+pcToday()+b.off*DAY));pcRun(b);}else if(pcMap)pcMap.render();}
+function pcRun(bk){const [k,id]=$('#pcRoute').value.split('|'),a=ALT[k].find(x=>x.id===id);const v=$('#pcEtd').value;if(!a||!v)return;
+  const r=pcAssess(k,a,T(v));r.bk=bk;pcCur=r;const [dl,dc]=PC_DEC[r.lvl],[cf,cc]=pcConf(Math.max(r.h,0));
+  const hz=r.h<=7?0:r.h<=21?1:2;
+  const HZ=[['Até 7 dias','Previsão do tempo, fila nos portos (AIS) e cut-off.','Antecipar gate-in, confirmar ou trocar navio.'],['1 a 3 semanas','Tendência de escalas, pontualidade do armador, folga no transbordo.','Escolher armador, navio e transbordo.'],['Mais de 3 semanas','Histórico do serviço e padrão da época.','Definir rota, gateway e Plano B.']];
+  $('#pcOut').innerHTML=`
+  <div class="card pchero pc${dc}"><div class="pch1"><div class="eyebrow">DECISÃO PARA ESTA JANELA <span class="pill a" style="margin-left:6px">DADOS DE DEMONSTRAÇÃO</span></div>
+    <div class="pcdec">${dl}</div><div class="small muted">${bk?esc(bk.id)+' · '+esc(bk.cl)+' · ':''}${esc(a.n)} · ${esc(a.car)}</div></div>
+    <div class="pckpis"><div><span class="small muted">ETD</span><b>${fd(r.etd)}</b><span class="small">${r.h>=0?'em '+r.h+' dias':'já passou'}</span></div>
+    <div><span class="small muted">Chegada em ${esc(P[r.pod].n)}</span><b>${fd(r.pl.eta)} a ${fd(r.etaHi)}</b><span class="small">estimativa, não promessa</span></div>
+    <div><span class="small muted">Confiança</span><b>${cf}</b><span class="small">cai com a distância da data</span></div></div></div>
+  <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h3>Linha do tempo do embarque</h3><span class="small muted">faixa clara: janela em que a previsão do tempo é confiável (7 dias)</span></div><div class="pctl"><svg id="pcTl" role="img" aria-label="Linha do tempo do embarque"></svg></div></div>
+  <div class="grid2" style="margin-top:12px"><div class="card"><h3>O que fazer</h3><ol class="pcacts">${r.acts.map(x=>`<li class="pl${x.l}"><span class="pill ${['g','a','r'][x.l]}">${['OK','ATENÇÃO','AÇÃO'][x.l]}</span><span>${esc(x.t)}${x.go?` <a href="#${x.go}">Ver alternativas</a>`:''}</span></li>`).join('')}</ol>
+    <p class="small muted" style="margin-top:10px">Rolagem por overbooking não é previsível com dados públicos. Confirme a reserva com o armador.</p>
+    <h3 style="margin-top:16px">Mensagem para o cliente</h3><textarea id="pcMsg" class="inp pcmsg" rows="9" aria-label="Mensagem para o cliente">${esc(pcMsg(r))}</textarea><button class="btn" id="pcCopy" type="button" style="margin-top:8px">Copiar mensagem</button></div>
+   <div class="card"><h3>Rota</h3><div class="geo" style="height:240px;margin-top:8px"><svg id="pcMap" style="width:100%;height:100%"></svg></div>
+    <h3 style="margin-top:14px">O que pesa neste horizonte</h3><div class="pchz">${HZ.map((x,i)=>`<div class="${i===hz?'on':''}"><b>${x[0]}</b><span>${x[1]}</span><span class="muted">${x[2]}</span></div>`).join('')}</div></div></div>
+  <div class="card" style="margin-top:12px"><h3>Porto a porto, na data da carga</h3><div class="scroll"><table class="tbl pctab"><thead><tr><th>Porto</th><th>Papel</th><th>Data</th><th>Faltam</th><th>Fila e ocupação</th><th>Clima</th><th>Confiança</th></tr></thead><tbody>${r.pl.ev.map(e=>{const hp=pcDays(r.today,e.d),pp=PC_PORT[e.k]||{lv:0,t:'sem dado'},c=pcConf(Math.max(hp,0));
+    return `<tr><td data-l="Porto"><b>${esc(P[e.k].n)}</b></td><td data-l="Papel">${e.role}<div class="small muted">${e.what}</div></td><td class="n" data-l="Data">${fd(e.d)}</td><td class="n" data-l="Faltam">${hp} d</td><td data-l="Fila e ocupação"><span class="pill ${['g','a','r'][pp.lv]}">${PC_LV[pp.lv]}</span><div class="small muted">${esc(pp.t)}${hp>7?'. Projeção da tendência atual':''}</div></td><td class="small" data-l="Clima">${hp<=7?'Dentro da janela de previsão':'Fora da janela de previsão. Vale só o histórico da época'}</td><td data-l="Confiança"><span class="pill ${c[1]}">${c[0]}</span></td></tr>`;}).join('')}</tbody></table></div>
+   ${r.pl.ts?`<p class="small" style="margin-top:10px"><b>Conexão em ${esc(P[r.pl.ts.k].n)}:</b> folga = saída do navio-mãe (${fd(r.pl.ts.dep)}) − chegada do feeder (${fd(r.pl.ts.arr)}) − ${PC_MTT} d de transferência = <b>${r.buf} d</b>. Chance de perder a conexão = (1 − ${n1(r.rel*100)}%) × e<sup>−${r.buf}/${n1(GLP_LATE)}</sup> = <b>${Math.round(r.pmiss*100)}%</b>.</p>`:''}
+   <p class="small muted" style="margin-top:8px">Faixa de chegada: ETA planejado + atraso esperado = (1 − pontualidade) × ${n1(GLP_LATE)} d + espera no destino (${n1(r.pp.wait)} d).</p>
+   <p class="ev small" style="margin-top:10px">Pontualidade: ${r.g?esc(r.a.car)+' '+r.g[0]+'%':'média global '+GLP_G+'% (armador sem dado na referência)'}, Sea-Intelligence GLP, set/2026 (média global do armador, não desta rota). Atraso médio quando atrasa: ${n1(GLP_LATE)} d, global, jul/2026. Schedules, tempos de trânsito, filas e ocupação: dados de demonstração até integrar os schedules dos armadores (DCSA), IMF PortWatch e AIS.</p></div>`;
+  $('#pcCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#pcMsg').value);$('#pcCopy').textContent='Copiado';}catch(e){$('#pcMsg').select();$('#pcCopy').textContent='Selecionado: copie com Ctrl+C';}setTimeout(()=>$('#pcCopy').textContent='Copiar mensagem',2500);});
+  maps.splice(maps.indexOf(pcMap)>>>0,pcMap?1:0);pcMap=Map2D($('#pcMap'),()=>({lines:pcCur.a.path.map(c=>({c,col:'#ffcc00',w:2.6})),points:[...new Set(pcCur.a.legs.flatMap(l=>[l[0],l[1]]))].map(q=>({c:P[q].c,lab:P[q].n,r:4,pri:/fornecedor/.test(P[q].n)?0:1}))}));
+  const svg=$('#pcTl');if(pcRO)pcRO.disconnect();pcRO=new ResizeObserver(()=>pcTl(svg,pcCur));pcRO.observe(svg);pcTl(svg,r);}
+function pcTl(svg,r){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const t0=Math.min(+r.today,+r.pl.pick)-DAY,t1=+r.etaHi+2*DAY,pad=W<520?14:24;
+  const x=t=>pad+(t-t0)/(t1-t0)*(W-2*pad),y=70,sm=W<520;const col={truck:'#8fa0b8',sea:'#3f74c4',ts:'#ffcc00'};
+  let s=`<rect x="${x(+r.today)}" y="14" width="${Math.max(0,x(+r.today+7*DAY)-x(+r.today))}" height="${H-28}" fill="#8fb4e8" opacity=".12"/>`;
+  s+=`<line x1="${pad}" x2="${W-pad}" y1="${y}" y2="${y}" stroke="var(--line2)" stroke-width="1"/>`;
+  r.pl.segs.forEach(g=>{s+=`<rect x="${x(+g.s)}" y="${y-7}" width="${Math.max(3,x(+g.e)-x(+g.s))}" height="14" fill="${col[g.kind]}" rx="1"><title>${esc(g.lab)}: ${fd(g.s)} a ${fd(g.e)}</title></rect>`;});
+  s+=`<rect x="${x(+r.pl.eta)}" y="${y-3}" width="${Math.max(2,x(+r.etaHi)-x(+r.pl.eta))}" height="6" fill="#ffcc00" opacity=".45"><title>Faixa de chegada estimada</title></rect>`;
+  const rows={up:[],dn:[]},fs=sm?10:11,cw=fs*.62;
+  const mk=(t,lab,up,c)=>{const X=x(t),w=lab.length*cw+8,L=rows[up?'up':'dn'];let r=0;while(L.some(o=>o.r===r&&Math.abs(o.x-X)<(o.w+w)/2))r++;L.push({x:X,w,r});
+    const ty=up?18-0:H-34+r*14,tx=Math.min(Math.max(X,pad+w/2-4),W-pad-w/2+4);const ly=up?18+r*14:ty;
+    return `<line x1="${X}" x2="${X}" y1="${up?ly+4:y}" y2="${up?y:ly-10}" stroke="${c}" stroke-width="1" stroke-dasharray="2 3"/><text x="${tx}" y="${up?ly:ly}" text-anchor="middle" font-size="${fs}" fill="currentColor" font-family="var(--mono)">${lab}</text>`;};
+  s+=mk(+r.today,'hoje',true,'currentColor');if(r.h>=0)s+=mk(+r.pl.cut,sm?'cut-off':'cut-off '+fd(r.pl.cut),true,'#ffcc00');
+  r.pl.ev.forEach(e=>{s+=mk(+e.d,(sm?'':esc(P[e.k].n)+' ')+fd(e.d),false,'var(--mute)');});
+  svg.innerHTML=s;}
+function pcMsg(r){const ts=r.pl.ts?` via ${P[r.pl.ts.k].n}`:'',en=r.acts.filter(x=>x.en).map(x=>'• '+x.en).join('\n');
+  return `Subject: ${r.bk?r.bk.id+' · ':''}Pre-departure update\n\nDear ${r.bk?r.bk.cl:'customer'},\n\nAhead of the departure from ${P[r.pl.ev[0].k].n} on ${fd(r.etd)}, we reviewed the routing${ts} to ${P[r.pod].n} with ${r.a.car}.\n\nEstimated arrival in ${P[r.pod].n}: between ${fd(r.pl.eta)} and ${fd(r.etaHi)}.\n\n${en}\n\nWe will update you if any of these signals change.\n\nBest regards,`;}
+
+const VIEWS=['home','investigacao','atraso','porto','roteamento','pre-embarque','simulador','performance','integracoes'];
 function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;
   VIEWS.forEach(k=>$('#v-'+k).classList.toggle('on',k===v));document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v)&&a.setAttribute('aria-current','page'));
   closeD();window.scrollTo(0,0);
@@ -1318,6 +1421,7 @@ function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';docu
   if(v==='atraso'){syncDelaySel();renderDelay();}
   if(v==='porto')renderPort();
   if(v==='roteamento'){routeSearch();}
+  if(v==='pre-embarque')renderPC();
   if(v==='simulador'){if(!$('#sBase').innerHTML)fillSim();else renderSim();}
   if(v==='performance')renderPerf();}
 addEventListener('hashchange',show);show();
