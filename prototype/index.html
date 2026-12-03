@@ -5,24 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Predictive Logistics Intelligence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* VOICE: console de operações logísticas, frio, exato, sem enfeite
    IDEA: a tela de um centro de controle: carta náutica, telemetria e trilha de auditoria
    PICTURE: globo e mapa como instrumento central, com marcas de canto e leitura de coordenadas
-   COLOUR and TYPE: só azul, verde-água, branco e cinzas, branco e cinzas; Archivo para interface, IBM Plex Mono para dados
+   COLOUR and TYPE: só azul, verde-água, branco e cinzas, branco e cinzas; Calibri para interface e dados para dados
    LAYOUT: trilho lateral, barra de comando no topo, painéis separados por linhas finas, sem cards flutuantes */
 :root{color-scheme:dark;
 --y:#2fc6b4;--yt:#2fc6b4;--blue:#2d5fa8;--blue2:#3d7fe0;
 --bg:#030c1a;--bg2:#061427;--panel:#071a33;--panel2:#0b2241;--line:#16325a;--line2:#21477c;
 --ink:#eaf0f8;--mute:#8698b4;--dim:#5c6f8d;
 --red:#2fc6b4;--orange:#2fc6b4;--amber:#e8edf5;--green:#8fb4e8;--grey:#6f7f99;
---mono:"IBM Plex Mono",ui-monospace,monospace}
-*{box-sizing:border-box;min-width:0}
+--mono:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip;
 background-image:linear-gradient(var(--bg2) 1px,transparent 1px),linear-gradient(90deg,var(--bg2) 1px,transparent 1px);background-size:48px 48px}
-h1,h2,h3{font-family:Archivo,sans-serif;margin:0;line-height:1.1;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;margin:0;line-height:1.1;text-wrap:balance;letter-spacing:-.01em}
 h1{font-size:clamp(26px,2.6vw,36px);font-weight:600}h2{font-size:20px;font-weight:600}h3{font-size:14.5px;font-weight:600}
 p{margin:0 0 .6em}a{color:inherit}
 button,input,select{font:inherit;color:inherit}
@@ -33,7 +32,7 @@ button{cursor:pointer}
 .side{background:#020a16;border-right:1px solid var(--line);color:var(--ink);padding:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border-bottom:1px solid var(--line)}
 .logo-slot{display:inline-flex;align-items:center;height:22px}
-.logo-slot b{font-family:Archivo;font-weight:700;font-size:15px;letter-spacing:.12em;color:#fff}
+.logo-slot b{font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:.12em;color:#fff}
 .brand span{font-size:11.5px;color:var(--mute);line-height:1.2;border-left:1px solid var(--line2);padding-left:10px}
 .nav{padding:10px 8px;display:flex;flex-direction:column;gap:1px}
 .nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:3px;text-decoration:none;font-weight:500;font-size:13.5px;min-height:40px;color:#b8c6dc;position:relative;transition:background .15s,color .15s}
@@ -50,7 +49,7 @@ main{min-width:0}
 .search:focus-within{border-color:var(--y)}
 .search::before{content:"MBL / HBL";font-family:var(--mono);font-size:11px;color:var(--dim);align-self:center;padding:0 0 0 12px;white-space:nowrap}
 .search input{flex:1;border:0;background:transparent;padding:8px 12px;font-size:15px;min-height:40px;text-transform:uppercase;font-family:var(--mono);letter-spacing:.04em;outline:0}
-.search input::placeholder{text-transform:none;font-family:Archivo;letter-spacing:0;color:var(--dim)}
+.search input::placeholder{text-transform:none;font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;letter-spacing:0;color:var(--dim)}
 .search button{border:0;border-left:1px solid var(--line2);background:var(--y);color:#03101f;padding:0 16px;font-weight:600;transition:filter .15s,transform .1s}
 .search button:hover{filter:brightness(1.08)}.search button:active{transform:translateY(1px)}
 .mock{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--y);color:var(--yt);font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;padding:3px 8px;border-radius:2px;white-space:nowrap;background:#2fc6b40d}
@@ -146,7 +145,7 @@ tr.sel td{background:#2fc6b410;box-shadow:inset 0 1px 0 #2fc6b440,inset 0 -1px 0
 .comp i{display:block;height:100%}
 .inp{border:1px solid var(--line2);background:var(--bg2);border-radius:2px;padding:7px 10px;min-height:38px;font-size:14px;width:100%;font-family:var(--mono)}
 .inp:focus{border-color:var(--y);outline:0}
-select.inp{font-family:Archivo}
+select.inp{font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
 label.f,span.f,legend.f{display:block;padding:0;font-size:11px;color:var(--mute);margin-bottom:4px;font-family:var(--mono);letter-spacing:.03em}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--panel)}
 .kpis .card{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent}.kpis .card:last-child{border-right:0}
@@ -161,7 +160,7 @@ label.f,span.f,legend.f{display:block;padding:0;font-size:11px;color:var(--mute)
 .hero .card{display:flex;flex-direction:column;gap:16px}
 .cmd{display:flex;border:1px solid var(--y);background:var(--bg2)}
 .cmd input{flex:1;border:0;background:transparent;padding:14px;font-family:var(--mono);font-size:17px;letter-spacing:.05em;text-transform:uppercase;outline:0;min-height:52px}
-.cmd input::placeholder{text-transform:none;letter-spacing:0;font-family:Archivo;color:var(--dim)}
+.cmd input::placeholder{text-transform:none;letter-spacing:0;font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;color:var(--dim)}
 .cmd button{border:0;background:var(--y);color:#03101f;font-weight:600;padding:0 20px}
 .recent tr{cursor:pointer}.recent td{font-size:12.5px}.recent td:first-child{font-family:var(--mono)}
 .gpform{position:relative;display:grid;grid-template-columns:1fr auto;gap:0;margin-top:12px}.gpform .inp{min-height:48px;font-size:15px}.gpform .btn{min-height:48px}.gpsug{position:absolute;top:100%;left:0;right:0;z-index:30;background:var(--panel);border:1px solid var(--line2);box-shadow:0 18px 40px -20px #0008;max-height:360px;overflow:auto}.gpsug button{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;padding:10px 14px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}.gpsug button:hover,.gpsug button:focus{background:var(--panel2)}.gph{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}.gph h3{font-size:22px;margin:2px 0}#gpOut .grid2>*{min-width:0}#gpOut .geo{max-width:100%}.gph>div{min-width:0}.gph h3{overflow-wrap:anywhere}@media(max-width:600px){.gpsug button{grid-template-columns:56px 1fr}.gpsug button span:last-child{grid-column:2}.gph .btn{width:100%}}
@@ -349,7 +348,7 @@ html[data-theme=light] .pgn{background:#0d1b2e;color:#fff}
 .pgr1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pgt{margin-left:auto;font-size:15px;white-space:nowrap}.pgbar{display:flex;height:6px;gap:2px}.pgbar i{display:block;height:100%}.sg-rod{background:#8fb4e8}.sg-main{background:var(--y)}
 .pggw{display:grid;gap:2px;margin:8px 0 0 26px;color:var(--mute)}.legend i.lg-main{width:20px;height:0;border-top:2px solid #fff;border-radius:0}
 @media(max-width:700px){.pgform{grid-template-columns:1fr!important}.pggw{margin-left:0}}
-.pgform{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr)!important;grid-template-areas:'col dst etd' 'col mod btn';align-items:start!important;row-gap:14px!important;gap:12px;align-items:end;margin-top:8px}
+.pgform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.1fr) minmax(170px,auto)!important;grid-template-areas:'col col col col' 'dst etd mod btn';align-items:end!important;row-gap:16px!important;column-gap:14px!important;gap:12px;align-items:end;margin-top:8px}
 .pgrow{display:grid;grid-template-columns:22px minmax(0,1fr) 44px 44px;gap:6px 8px;align-items:center;margin-bottom:6px}.pgrow .pgchk{grid-column:2/-1}.pgdrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}.pgsrch{height:44px;border:1px solid var(--line2);background:transparent;color:var(--yt);border-radius:2px;cursor:pointer;display:grid;place-items:center}.pgsrch:hover{border-color:var(--y)}.pgchk:empty{display:none}.pgchk{margin-top:2px;line-height:1.4}.pgchk.ok{color:var(--green)}.pgchk.apx{color:var(--yt)}.pgchk.no{color:var(--red,#e5484d)}.pgdel{height:44px;border:1px solid var(--line2);background:transparent;color:var(--mute);font-size:20px;border-radius:2px;cursor:pointer}.pgdel:hover{color:inherit;border-color:var(--mute)}
 .pgaddbtn{background:transparent;border:1px dashed var(--line2);color:var(--yt);padding:10px 12px;border-radius:2px;cursor:pointer;font:inherit;width:100%;min-height:44px}.pgaddbtn:disabled{opacity:.4;cursor:default}
 .pgaddr.act{background:linear-gradient(90deg,rgba(47,198,180,.06),transparent)}
@@ -379,16 +378,18 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
 .replogos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.replogos>div{display:grid;gap:4px}.repup{display:grid;place-items:center;min-height:90px;border:1px dashed var(--line2);border-radius:2px;cursor:pointer;position:relative;padding:8px}.repup input{position:absolute;inset:0;opacity:0;cursor:pointer}.repup img{max-height:60px;max-width:100%}.repup img:not([hidden])+span{display:none}
 #report{display:none}
 @media print{@page{size:A4;margin:14mm}body.printing>*{display:none!important}body.printing>#report{display:block!important}
-#report{font:10.5pt/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0d1b2e;background:#fff}#report h1{font-size:22pt;margin:2px 0 4px}#report h2{font-size:13pt;margin:0 0 8px;border-bottom:1.5px solid #14a394;padding-bottom:3px}#report h3{font-size:10.5pt;margin:10px 0 4px}
+#report{font:10.5pt/1.45 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;color:#0d1b2e;background:#fff}#report h1{font-size:22pt;margin:2px 0 4px}#report h2{font-size:13pt;margin:0 0 8px;border-bottom:1.5px solid #14a394;padding-bottom:3px}#report h3{font-size:10.5pt;margin:10px 0 4px}
 #report section{margin-top:16px;break-inside:auto}.rp-d{break-before:page}.rp-h{display:flex;flex-direction:column;gap:10px;border-bottom:3px solid #0d1b2e;padding-bottom:10px}.rp-logos{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:10px}.rp-logos img{max-height:46px;max-width:45%}
 .rp-k{font-size:9pt;letter-spacing:.04em;color:#14a394;font-weight:700}.rp-s,#report td span{color:#5a6a82;font-size:9pt}.rp-t{width:100%;border-collapse:collapse;font-size:9.5pt}.rp-t th{text-align:left;background:#eef2f7;padding:5px 6px;font-size:8.5pt}.rp-t td:nth-last-child(-n+2){white-space:nowrap}.rp-t td{padding:5px 6px;border-bottom:1px solid #d5e0f0;vertical-align:top}.rp-t tr.on td{background:#e6f7f4;font-weight:600}
 .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rp-r{padding-left:0;list-style:none;margin:0;display:grid;gap:4px}.rp-r li{padding:4px 8px;border-left:3px solid #c9d6ea;font-size:9.5pt}.rp-r li span{display:block;color:#5a6a82;font-size:8.5pt}.rp-r li.l2{border-color:#e5484d}.rp-r li.l1{border-color:#e8a200}.rp-r li.l0{border-color:#14a394}.rp-r li.ln{border-color:#9aa7b8}
 .rp-keep{break-inside:avoid}.rp-map svg{width:100%;height:auto;border:1px solid #d5e0f0}.rp-m p{font-size:8.5pt;color:#3c4c63}}
 .pill.rec{background:var(--y);color:#030c1a;border-color:var(--y)}.pgr.isrec{border-color:var(--y);background:linear-gradient(90deg,rgba(47,198,180,.12),transparent 60%)}.pgr.isfast:not(.isrec){border-style:dashed}.pgevs{color:var(--yt)}.pgetd{margin:0 0 8px}
 [hidden]{display:none!important}
-.pgform>:nth-child(1){grid-area:col}.pgform>:nth-child(2){grid-area:dst}.pgform>:nth-child(3){grid-area:etd}.pgform>:nth-child(4){grid-area:mod}.pgform>:nth-child(5){grid-area:btn;align-self:end;justify-self:stretch;min-height:44px}
+.pgform>:nth-child(1){grid-area:col}.pgform>:nth-child(2){grid-area:dst}.pgform>:nth-child(3){grid-area:etd}.pgform>:nth-child(4){grid-area:mod}.pgform>:nth-child(5){grid-area:btn;align-self:start;justify-self:stretch;min-height:44px;margin-top:21px}
 .pgform .pgmode{flex-wrap:nowrap}.pgform .pgmode label{flex:1;justify-content:center}.pgform #pgEtd{width:100%}
 @media(max-width:900px){.pgform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:'col col' 'dst dst' 'etd mod' 'btn btn'}}
+.pgform>:nth-child(1){padding-bottom:14px;border-bottom:1px solid var(--line2)}.pgform>:nth-child(2),.pgform>:nth-child(3),.pgform>:nth-child(4){align-self:start}.pgform .inp{height:44px;box-sizing:border-box;padding-top:0;padding-bottom:0}.pgform label.f,.pgform span.f,.pgform legend.f{min-height:17px;margin-bottom:4px}.pgform .pgmode label{min-height:44px;box-sizing:border-box}
+.pgrow .pgchk,#pgDestC,#pgWhC{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.pgrow{margin-bottom:8px}.pgtog{padding:10px 12px;border:1px solid var(--line2);border-radius:2px;margin-top:12px}.pgtog:has(input:checked){border-color:var(--y)}#pgWhBox{margin-top:10px;padding-left:12px;border-left:2px solid var(--y)}
 @media(max-width:560px){.pgform{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:'col' 'dst' 'etd' 'mod' 'btn'}}
 .pgtog{display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;flex-wrap:wrap}.pgtog input{width:18px;height:18px;accent-color:var(--y)}#pgWhBox{margin-top:8px}
 .pgcons{border:1px solid var(--y);border-radius:2px;padding:10px 12px;margin-bottom:10px;background:linear-gradient(180deg,rgba(47,198,180,.06),transparent)}.sg-cons{background:#e8a200}
@@ -731,7 +732,7 @@ function Globe(cv,opt){
       const placed=[];[...pts].sort((p,q)=>(sh.segs.some(g=>g.a===q&&g.b===q)?1:0)-(sh.segs.some(g=>g.a===p&&g.b===p)?1:0)).forEach(k=>{const cc=P[k].c;if(!vis(cc))return;const [x,y]=proj(cc);const hot=sh.segs.some(g=>g.a===k&&g.b===k&&g.inc>1);
         if(hot&&flow){for(const ph of [0,.5]){const f=((tt*.5+ph)%1);ctx.beginPath();ctx.arc(x,y,6+f*16,0,7);ctx.strokeStyle=`rgba(47,198,180,${(1-f)*.7})`;ctx.lineWidth=1.2;ctx.stroke();}}
         ctx.beginPath();ctx.arc(x,y,hot?5.5:3.6,0,7);ctx.fillStyle=hot?'#2fc6b4':(lt?'#0d1b2e':'#eaf0f8');ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=lt?'#ffffff':'#020916';ctx.stroke();
-        if(opt.labels&&!placed.some(([px,py])=>Math.abs(px-x)<74&&Math.abs(py-y)<16)){placed.push([x,y]);ctx.font='500 11.5px IBM Plex Mono, monospace';ctx.lineWidth=3;ctx.strokeStyle=lt?'#ffffff':'#020916';ctx.strokeText(P[k].n.toUpperCase(),x+9,y-7);ctx.fillStyle=hot?(lt?'#8a6400':'#2fc6b4'):(lt?'#0d1b2e':'#eaf0f8');ctx.fillText(P[k].n.toUpperCase(),x+9,y-7);}});
+        if(opt.labels&&!placed.some(([px,py])=>Math.abs(px-x)<74&&Math.abs(py-y)<16)){placed.push([x,y]);ctx.font='500 11.5px Calibri, Carlito, sans-serif, monospace';ctx.lineWidth=3;ctx.strokeStyle=lt?'#ffffff':'#020916';ctx.strokeText(P[k].n.toUpperCase(),x+9,y-7);ctx.fillStyle=hot?(lt?'#8a6400':'#2fc6b4'):(lt?'#0d1b2e':'#eaf0f8');ctx.fillText(P[k].n.toUpperCase(),x+9,y-7);}});
       if(opt.events)sh.ev.forEach(e=>{if(e.k==='nr'||!vis(e.c))return;const [x,y]=proj(e.c);ctx.beginPath();if(e.k==='contrib'){ctx.moveTo(x,y-4.5);ctx.lineTo(x+4.5,y);ctx.lineTo(x,y+4.5);ctx.lineTo(x-4.5,y);ctx.closePath();ctx.fillStyle='#2fc6b4';ctx.fill();}else if(e.k==='hyp'){ctx.arc(x,y,3.6,0,7);ctx.strokeStyle=lt?'#0d1b2e':'#eaf0f8';ctx.lineWidth=1.4;ctx.stroke();}else{ctx.arc(x,y,3.4,0,7);ctx.fillStyle=e.k==='conf'?'#2fc6b4':'#8b98aa';ctx.fill();}});});
     if(vessel&&vis(vessel)){const [x,y]=proj(vessel);ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle='rgba(47,198,180,.18)';ctx.fill();ctx.beginPath();ctx.arc(x,y,4.8,0,7);ctx.fillStyle='#2fc6b4';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();}
     ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle=lt?'rgba(0,40,90,.18)':'rgba(143,180,232,.28)';ctx.lineWidth=1;ctx.stroke();}
@@ -1109,14 +1110,14 @@ function renderClient(){const key=$('#rOrig').value,alts=rAlts();if(!alts.length
   $('#rcHow').innerHTML=`<h3>Base da recomendação</h3><ul class="how"><li>Schedules dos armadores</li><li>${a.rel[1]} embarques comparáveis no corredor</li><li>AIS e fila em Santos</li><li>Alertas de clima e eventos portuários</li></ul><p class="small muted">Critérios e pesos na aba Comparativo</p><div class="notice small" style="margin-top:10px"><b>Assertividade no corredor:</b> 10 de 12 entregas dentro da janela informada</div>`;}
 function drawClientTl(a,risks,ready,due,e0,e1){const el=$('#rcTl'),W=el.clientWidth;if(!W)return;const l=16,r=16,H=230;
   const end=new Date(Math.max(+e1,due?+due:0)+4*DAY);const x=d3.scaleTime().domain([new Date(+ready-2*DAY),end]).range([l,W-r]);
-  let h=x.ticks(W<560?4:8).map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="${H-24}" stroke="var(--line)"/><text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">${fd(t)}</text>`).join('');
-  h+=`<text x="${l}" y="34" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">TRANSPORTE</text><rect x="${x(ready)}" y="42" width="${x(e0)-x(ready)}" height="14" fill="#3d7fe0"/><rect x="${x(e0)}" y="42" width="${Math.max(3,x(e1)-x(e0))}" height="14" fill="url(#rch)" stroke="#eaf0f8"/><text x="${x(e1)+6}" y="53" font-size="11.5" fill="var(--ink)" font-family="IBM Plex Mono, monospace">entrega ${fd(e0)} a ${fd(e1)}</text>`;
-  h+=`<text x="${l}" y="90" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">RISCOS</text>`;
+  let h=x.ticks(W<560?4:8).map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="${H-24}" stroke="var(--line)"/><text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">${fd(t)}</text>`).join('');
+  h+=`<text x="${l}" y="34" font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">TRANSPORTE</text><rect x="${x(ready)}" y="42" width="${x(e0)-x(ready)}" height="14" fill="#3d7fe0"/><rect x="${x(e0)}" y="42" width="${Math.max(3,x(e1)-x(e0))}" height="14" fill="url(#rch)" stroke="#eaf0f8"/><text x="${x(e1)+6}" y="53" font-size="11.5" fill="var(--ink)" font-family="Calibri, Carlito, sans-serif">entrega ${fd(e0)} a ${fd(e1)}</text>`;
+  h+=`<text x="${l}" y="90" font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">RISCOS</text>`;
   risks.forEach((rk,i)=>{const x0=x(new Date(+ready+rk.d[0]*DAY)),x1=x(new Date(+ready+rk.d[1]*DAY)),y=98+(i%2)*22;h+=`<g class="rtl" data-r="${rk.id}" style="cursor:pointer"><rect x="${x0}" y="${y}" width="${Math.max(4,x1-x0)}" height="14" fill="${rk.sev==='alto'?'#2fc6b4':'none'}" stroke="${rk.sev==='baixo'?'#8fb4e8':'#2fc6b4'}" ${rk.id===rcSel?'stroke-width="2"':''}/><text x="${x1+6}" y="${y+11}" font-size="11" fill="${rk.id===rcSel?'#2fc6b4':'#c9d6ea'}">${esc(rk.n)}</text><title>${esc(rk.n)}</title></g>`;});
   const cps=[[0,'Coleta'],[2,'Cut-off'],[a.tt[0]-5,'Pré-alerta terminal'],[a.tt[0]-3,'Registro antecipado']];
-  h+=`<text x="${l}" y="160" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">MARCOS DE CONTROLE</text>`;
-  cps.forEach((c,i)=>{const xx=x(new Date(+ready+c[0]*DAY));h+=`<path d="M${xx} 168l6 6-6 6-6-6z" fill="#eaf0f8"/><text x="${xx}" y="${i%2?196:194}" dy="${i%2?10:0}" text-anchor="${i===0?'start':'middle'}" font-size="10.5" fill="#c9d6ea" font-family="IBM Plex Mono, monospace">${c[1]}</text>`;});
-  if(due)h+=`<line x1="${x(due)}" x2="${x(due)}" y1="20" y2="${H-24}" stroke="#eaf0f8" stroke-dasharray="4 3"/><text x="${x(due)-5}" y="16" text-anchor="end" font-size="11" fill="var(--ink)" font-family="IBM Plex Mono, monospace">data exigida ${fd(due)}</text>`;
+  h+=`<text x="${l}" y="160" font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">MARCOS DE CONTROLE</text>`;
+  cps.forEach((c,i)=>{const xx=x(new Date(+ready+c[0]*DAY));h+=`<path d="M${xx} 168l6 6-6 6-6-6z" fill="#eaf0f8"/><text x="${xx}" y="${i%2?196:194}" dy="${i%2?10:0}" text-anchor="${i===0?'start':'middle'}" font-size="10.5" fill="#c9d6ea" font-family="Calibri, Carlito, sans-serif">${c[1]}</text>`;});
+  if(due)h+=`<line x1="${x(due)}" x2="${x(due)}" y1="20" y2="${H-24}" stroke="#eaf0f8" stroke-dasharray="4 3"/><text x="${x(due)-5}" y="16" text-anchor="end" font-size="11" fill="var(--ink)" font-family="Calibri, Carlito, sans-serif">data exigida ${fd(due)}</text>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Linha do tempo do embarque com riscos e marcos"><defs><pattern id="rch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#eaf0f8" stroke-width="1.4"/></pattern></defs>${h}</svg>`;
   el.querySelectorAll('.rtl').forEach(g=>g.addEventListener('click',()=>{rcSel=g.dataset.r;renderClient();}));}
 function setRView(c){if(!rAlts().length){$('#rvC').classList.toggle('on',c);$('#rvA').classList.toggle('on',!c);return;}$('#rClient').hidden=!c;$('#rAnalyst').hidden=c;$('#rvC').classList.toggle('on',c);$('#rvA').classList.toggle('on',!c);$('#rvC').setAttribute('aria-selected',c);$('#rvA').setAttribute('aria-selected',!c);if(c)renderClient();else{renderRouting();if(rMap)rMap.render();}}
@@ -1139,7 +1140,7 @@ function renderSim(){const al=ALT[$('#sOrig').value];const A=al.find(a=>a.id===$
   const row=(c,y,lab,col)=>`<text x="${l}" y="${y-12}" font-size="13" font-weight="600" fill="var(--ink)">${esc(lab)}</text><line x1="${x(c.ready)}" x2="${x(c.e0)}" y1="${y+8}" y2="${y+8}" stroke="var(--line)" stroke-width="2"/><rect x="${x(c.e0)}" y="${y}" width="${Math.max(4,x(c.e1)-x(c.e0))}" height="16" rx="4" fill="${col}"/><text x="${x(c.e1)+6}" y="${y+12}" font-size="12.5" fill="var(--ink)">${fd(c.e0)} a ${fd(c.e1)}</text><circle cx="${x(c.ready)}" cy="${y+8}" r="4" fill="var(--mute)"/>`;
   let h=x.ticks(W<500?3:6).map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="${H-30}" stroke="var(--line)"/><text x="${x(t)}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--mute)">${fd(t)}</text>`).join('');
   h+=row(ca,70,'Base · '+A.id+' '+A.n,'var(--blue2)')+row(cb,150,'Alternativo · '+(air?'Aéreo porta a porta':B.id+' '+B.n),'#2fc6b4');
-  if(due)h+=`<line x1="${x(due)}" x2="${x(due)}" y1="24" y2="${H-30}" stroke="var(--ink)" stroke-dasharray="4 3" stroke-width="1.4"/><text x="${x(due)-4}" y="20" text-anchor="end" font-size="11.5" font-family="IBM Plex Mono, monospace" fill="var(--ink)">Prazo ${fd(due)}</text>`;
+  if(due)h+=`<line x1="${x(due)}" x2="${x(due)}" y1="24" y2="${H-30}" stroke="var(--ink)" stroke-dasharray="4 3" stroke-width="1.4"/><text x="${x(due)-4}" y="20" text-anchor="end" font-size="11.5" font-family="Calibri, Carlito, sans-serif" fill="var(--ink)">Prazo ${fd(due)}</text>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Janela de entrega dos cenários">${h}</svg>`;
   const v=c=>!due?'':c.e1<=due?'<span class="pill g">dentro do prazo em todo o intervalo</span>':c.e0>due?'<span class="pill r">fora do prazo</span>':'<span class="pill a">em risco</span>';
   const dmid=((cb.r[0]+cb.r[1])-(ca.r[0]+ca.r[1]))/2;
@@ -1232,22 +1233,22 @@ function portStatic(){
   <path d="M0 0H1000V318C930 338 860 372 800 420C760 455 735 500 712 560C700 590 690 615 684 640H0Z" fill="#0f2b52" stroke="#2c5a96" stroke-width="1.2"/>
   <polyline points="${ch}" fill="none" stroke="#04122a" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
   <polyline points="${ch}" fill="none" stroke="#3d7fe0" stroke-width="1" stroke-dasharray="6 6" opacity=".7"/>
-  <text x="300" y="196" fill="#5d7496" font-size="11" font-family="IBM Plex Mono">CANAL DE ACESSO (esquema)</text>
-  <path d="M760 455L655 610" stroke="#2fc6b4" stroke-width="1" stroke-dasharray="3 5" opacity=".7"/><text x="768" y="452" fill="#c9d6ea" font-size="11" font-family="IBM Plex Mono">limite do porto</text>
-  <g transform="translate(770,612)"><circle r="5" fill="none" stroke="#2fc6b4" stroke-width="1.5"/><text x="9" y="4" fill="#c9d6ea" font-size="11" font-family="IBM Plex Mono">PP · embarque do prático</text></g>
-  <ellipse cx="845" cy="525" rx="78" ry="52" fill="#3d7fe010" stroke="#3d7fe0" stroke-dasharray="4 4"/><text x="790" y="466" fill="#8fb4e8" font-size="11" font-family="IBM Plex Mono">FUNDEADOURO 1</text>
-  <ellipse cx="930" cy="585" rx="66" ry="44" fill="#3d7fe010" stroke="#3d7fe0" stroke-dasharray="4 4"/><text x="880" y="632" fill="#8fb4e8" font-size="11" font-family="IBM Plex Mono">FUNDEADOURO 2</text>`;
+  <text x="300" y="196" fill="#5d7496" font-size="11" font-family="Calibri, Carlito, sans-serif">CANAL DE ACESSO (esquema)</text>
+  <path d="M760 455L655 610" stroke="#2fc6b4" stroke-width="1" stroke-dasharray="3 5" opacity=".7"/><text x="768" y="452" fill="#c9d6ea" font-size="11" font-family="Calibri, Carlito, sans-serif">limite do porto</text>
+  <g transform="translate(770,612)"><circle r="5" fill="none" stroke="#2fc6b4" stroke-width="1.5"/><text x="9" y="4" fill="#c9d6ea" font-size="11" font-family="Calibri, Carlito, sans-serif">PP · embarque do prático</text></g>
+  <ellipse cx="845" cy="525" rx="78" ry="52" fill="#3d7fe010" stroke="#3d7fe0" stroke-dasharray="4 4"/><text x="790" y="466" fill="#8fb4e8" font-size="11" font-family="Calibri, Carlito, sans-serif">FUNDEADOURO 1</text>
+  <ellipse cx="930" cy="585" rx="66" ry="44" fill="#3d7fe010" stroke="#3d7fe0" stroke-dasharray="4 4"/><text x="880" y="632" fill="#8fb4e8" font-size="11" font-family="Calibri, Carlito, sans-serif">FUNDEADOURO 2</text>`;
   [['Terminal A',[612,402],['A1','A2','A3']],['Terminal B',[528,300],['B1','B2']],['Terminal C',[442,200],['C1','C2']]].forEach(([n,lp,bs])=>{
-    bs.forEach(b=>{const [x,y]=BER[b].p;h+=`<g transform="translate(${x},${y}) rotate(-48)"><rect x="-17" y="-24" width="34" height="9" fill="url(#hatch)" stroke="#2c5a96"/><text x="0" y="-27" text-anchor="middle" fill="#8698b4" font-size="9.5" font-family="IBM Plex Mono">${b}</text></g>`;});
-    h+=`<text x="${lp[0]}" y="${lp[1]}" fill="#eaf0f8" font-size="12" font-family="Archivo" font-weight="600">${n}</text>`;});
-  h+=`<text x="16" y="626" fill="#5d7496" font-size="10.5" font-family="IBM Plex Mono">ESQUEMA ILUSTRATIVO</text><g id="pTrail"></g><g id="pShips"></g>`;
+    bs.forEach(b=>{const [x,y]=BER[b].p;h+=`<g transform="translate(${x},${y}) rotate(-48)"><rect x="-17" y="-24" width="34" height="9" fill="url(#hatch)" stroke="#2c5a96"/><text x="0" y="-27" text-anchor="middle" fill="#8698b4" font-size="9.5" font-family="Calibri, Carlito, sans-serif">${b}</text></g>`;});
+    h+=`<text x="${lp[0]}" y="${lp[1]}" fill="#eaf0f8" font-size="12" font-family="Calibri, Carlito, sans-serif" font-weight="600">${n}</text>`;});
+  h+=`<text x="16" y="626" fill="#5d7496" font-size="10.5" font-family="Calibri, Carlito, sans-serif">ESQUEMA ILUSTRATIVO</text><g id="pTrail"></g><g id="pShips"></g>`;
   $('#pMap').innerHTML=h;}
 function hull(v,st,hd){const L=v.own?1.25:1;const fill=v.own?'#2fc6b4':st.s==='atr'?'#eaf0f8':st.s==='fund'?'#3d7fe0':'#04122a';const stroke=v.own?'#2fc6b4':st.s==='saida'?'#6f7f99':st.s==='aprox'?'#eaf0f8':'#04122a';
   return `<g class="ship" data-v="${v.id}" transform="translate(${st.p[0].toFixed(1)},${st.p[1].toFixed(1)}) rotate(${hd.toFixed(0)}) scale(${L})" style="cursor:pointer"><circle r="13" fill="transparent"/>${v.id===pSel?'<circle r="13" fill="none" stroke="#2fc6b4" stroke-width="1.2" stroke-dasharray="3 3"/>':''}<path d="M-10 -3.6H6L11 0L6 3.6H-10Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/><title>${esc(v.n)} · ${SN[st.s]}</title></g>`;}
 function renderPortTime(){const h=pH;$('#pNow').textContent=fh(h)+' UTC';$('#pScrub').value=h;
   let ships='';const cur={};VS.forEach(v=>{const st=vstate(v,h);if(!st)return;cur[v.id]=st;if(!v.own)ships+=hull(v,st,heading(v,h));});
   const os=vstate(OWN,h);if(os)ships+=hull(OWN,os,heading(OWN,h));
-  if(os)ships+=`<text x="${os.p[0]+14}" y="${os.p[1]-10}" fill="#2fc6b4" font-size="11.5" font-family="IBM Plex Mono" paint-order="stroke" stroke="#04122a" stroke-width="3">${esc(OWN.n.replace('',''))}</text>`;
+  if(os)ships+=`<text x="${os.p[0]+14}" y="${os.p[1]-10}" fill="#2fc6b4" font-size="11.5" font-family="Calibri, Carlito, sans-serif" paint-order="stroke" stroke="#04122a" stroke-width="3">${esc(OWN.n.replace('',''))}</text>`;
   $('#pShips').innerHTML=ships;
   let tr='';if(h>OWN.tA-5){const pts=[];for(let t=OWN.tA-5;t<=Math.min(h,OWN.tD);t+=.25){const st=vstate(OWN,t);if(st)pts.push(st.p.map(n=>n.toFixed(1)).join(','));}tr=`<polyline points="${pts.join(' ')}" fill="none" stroke="#2fc6b4" stroke-width="1.2" stroke-dasharray="2 3" opacity=".8"/>`;}
   $('#pTrail').innerHTML=tr;
@@ -1275,23 +1276,23 @@ function cursorX(x){return `<line x1="${x}" x2="${x}" y1="10" y2="1000" stroke="
 function drawCong(){const el=$('#pCong'),W=el.clientWidth;if(!W)return;const H=240,l=34,r=14,t=12,b=26;
   const x=d3.scaleLinear().domain([0,PH]).range([l,W-r]);const ser=d3.range(0,PH+1,1).map(h=>VS.filter(v=>{const s=vstate(v,h);return s&&s.s==='fund';}).length);
   const y=d3.scaleLinear().domain([0,d3.max(ser)+1]).nice().range([H-b,t]);
-  let s=`<rect x="${x(SUSP[0])}" y="${t}" width="${x(SUSP[1])-x(SUSP[0])}" height="${H-b-t}" fill="#ffffff0c"/><text x="${x(SUSP[0])+4}" y="${t+12}" font-size="10.5" fill="var(--mute)" font-family="IBM Plex Mono">canal suspenso</text>`;
-  s+=`<rect x="${x(OWN.tA)}" y="${H-b-6}" width="${x(OWN.tB)-x(OWN.tA)}" height="6" fill="#2fc6b4"/><text x="${x(OWN.tA)}" y="${H-b-10}" font-size="10.5" fill="#2fc6b4" font-family="IBM Plex Mono">espera do navio do MBL</text>`;
-  s+=y.ticks(4).map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono">${v}</text>`).join('');
-  s+=d3.range(0,PH+1,24).map(h=>`<text x="${x(h)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono">${fd(ht(h))}</text>`).join('');
+  let s=`<rect x="${x(SUSP[0])}" y="${t}" width="${x(SUSP[1])-x(SUSP[0])}" height="${H-b-t}" fill="#ffffff0c"/><text x="${x(SUSP[0])+4}" y="${t+12}" font-size="10.5" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">canal suspenso</text>`;
+  s+=`<rect x="${x(OWN.tA)}" y="${H-b-6}" width="${x(OWN.tB)-x(OWN.tA)}" height="6" fill="#2fc6b4"/><text x="${x(OWN.tA)}" y="${H-b-10}" font-size="10.5" fill="#2fc6b4" font-family="Calibri, Carlito, sans-serif">espera do navio do MBL</text>`;
+  s+=y.ticks(4).map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">${v}</text>`).join('');
+  s+=d3.range(0,PH+1,24).map(h=>`<text x="${x(h)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">${fd(ht(h))}</text>`).join('');
   s+=`<path d="${d3.line().curve(d3.curveStepAfter).x((d,i)=>x(i)).y(d=>y(d))(ser)}" fill="none" stroke="#3d7fe0" stroke-width="1.8"/>`;
   s+=`<line x1="${x(pH)}" x2="${x(pH)}" y1="${t}" y2="${H-b}" stroke="#2fc6b4"/>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Navios fundeados por hora">${s}</svg>`;}
 function drawBerth(){const el=$('#pBerth'),W=el.clientWidth;if(!W)return;const l=46,r=14,t=24,rh=30,H=t+BKEYS.length*rh+30;el.style.minHeight=H+'px';
   const x=d3.scaleLinear().domain([0,PH]).range([l,W-r]).clamp(true);
   let s=`<rect x="${x(SUSP[0])}" y="${t-6}" width="${x(SUSP[1])-x(SUSP[0])}" height="${BKEYS.length*rh+6}" fill="#ffffff0c"/>`;
-  s+=d3.range(0,PH+1,24).map(h=>`<line x1="${x(h)}" x2="${x(h)}" y1="${t-6}" y2="${t+BKEYS.length*rh}" stroke="var(--line)"/><text x="${x(h)}" y="${t-10}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono">${fd(ht(h))}</text>`).join('');
-  BKEYS.forEach((b,i)=>{const y0=t+i*rh;s+=`<text x="${l-8}" y="${y0+18}" text-anchor="end" font-size="12" fill="var(--ink)" font-family="IBM Plex Mono">${b}</text>`;
-    VS.filter(v=>v.b===b&&v.tB!=null).forEach(v=>{const x0=x(v.tB),x1=x(v.tD);if(x1<=l)return;s+=`<g><rect x="${x0}" y="${y0+6}" width="${Math.max(2,x1-x0)}" height="16" fill="${v.own?'#2fc6b4':'#1d4f94'}" stroke="${v.own?'#2fc6b4':'#3d7fe0'}"/>${x1-x0>90?`<text x="${x0+6}" y="${y0+18}" font-size="10.5" fill="${v.own?'#03101f':'#eaf0f8'}" font-family="IBM Plex Mono">${esc(v.n.replace('','').replace('MV ',''))}</text>`:''}<title>${esc(v.n)} · ${fh(v.tB)} → ${fh(v.tD)}</title></g>`;});
-    if(b==='A2'){s+=`<rect x="${x(30)}" y="${y0+3}" width="${x(58)-x(30)}" height="22" fill="none" stroke="#2fc6b4" stroke-dasharray="4 3"/><text x="${x(30)+4}" y="${y0-1}" font-size="10" fill="#2fc6b4" font-family="IBM Plex Mono">janela programada</text>`;
+  s+=d3.range(0,PH+1,24).map(h=>`<line x1="${x(h)}" x2="${x(h)}" y1="${t-6}" y2="${t+BKEYS.length*rh}" stroke="var(--line)"/><text x="${x(h)}" y="${t-10}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">${fd(ht(h))}</text>`).join('');
+  BKEYS.forEach((b,i)=>{const y0=t+i*rh;s+=`<text x="${l-8}" y="${y0+18}" text-anchor="end" font-size="12" fill="var(--ink)" font-family="Calibri, Carlito, sans-serif">${b}</text>`;
+    VS.filter(v=>v.b===b&&v.tB!=null).forEach(v=>{const x0=x(v.tB),x1=x(v.tD);if(x1<=l)return;s+=`<g><rect x="${x0}" y="${y0+6}" width="${Math.max(2,x1-x0)}" height="16" fill="${v.own?'#2fc6b4':'#1d4f94'}" stroke="${v.own?'#2fc6b4':'#3d7fe0'}"/>${x1-x0>90?`<text x="${x0+6}" y="${y0+18}" font-size="10.5" fill="${v.own?'#03101f':'#eaf0f8'}" font-family="Calibri, Carlito, sans-serif">${esc(v.n.replace('','').replace('MV ',''))}</text>`:''}<title>${esc(v.n)} · ${fh(v.tB)} → ${fh(v.tD)}</title></g>`;});
+    if(b==='A2'){s+=`<rect x="${x(30)}" y="${y0+3}" width="${x(58)-x(30)}" height="22" fill="none" stroke="#2fc6b4" stroke-dasharray="4 3"/><text x="${x(30)+4}" y="${y0-1}" font-size="10" fill="#2fc6b4" font-family="Calibri, Carlito, sans-serif">janela programada</text>`;
       s+=`<rect class="gap" x="${x(152)}" y="${y0+6}" width="${x(170)-x(152)}" height="16" fill="url(#hatch2)" stroke="#6f7f99" stroke-dasharray="2 2" style="cursor:pointer"><title>Berço ocioso por 18 h antes da atracação</title></rect>`;}});
   s+=`<line x1="${x(pH)}" x2="${x(pH)}" y1="${t-6}" y2="${t+BKEYS.length*rh}" stroke="#2fc6b4"/>`;
-  s+=`<g font-size="11" fill="var(--mute)" font-family="IBM Plex Mono" transform="translate(${l},${H-8})"><rect y="-9" width="14" height="9" fill="#1d4f94" stroke="#3d7fe0"/><text x="20">atracado (AIS)</text><rect x="130" y="-9" width="14" height="9" fill="#2fc6b4"/><text x="150">embarque</text><rect x="250" y="-9" width="14" height="9" fill="url(#hatch2)" stroke="#6f7f99"/><text x="270">berço ocioso</text><rect x="460" y="-9" width="14" height="9" fill="#ffffff18"/><text x="480">canal suspenso</text></g>`;
+  s+=`<g font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif" transform="translate(${l},${H-8})"><rect y="-9" width="14" height="9" fill="#1d4f94" stroke="#3d7fe0"/><text x="20">atracado (AIS)</text><rect x="130" y="-9" width="14" height="9" fill="#2fc6b4"/><text x="150">embarque</text><rect x="250" y="-9" width="14" height="9" fill="url(#hatch2)" stroke="#6f7f99"/><text x="270">berço ocioso</text><rect x="460" y="-9" width="14" height="9" fill="#ffffff18"/><text x="480">canal suspenso</text></g>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ocupação dos berços"><defs><pattern id="hatch2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#6f7f99" stroke-width="1.2"/></pattern></defs>${s}</svg>`;
   el.querySelector('.gap')?.addEventListener('click',()=>openEv(PORTS,'p4'));}
 const PORTS={segs:S[0].segs,ev:[
@@ -1306,14 +1307,14 @@ PORTS.ev.forEach(e=>e.when=T(e.when));
 function drawTl(){const el=$('#pTl'),W=el.clientWidth;if(!W)return;const l=150,r=20,H=232;const x=d3.scaleLinear().domain([0,PH]).range([l,W-r]);
   const MB=[[6,'ETA programado (armador)','plan'],[30,'ETB programado','plan'],[102,'Arrival (armador)','m'],[170.5,'Berthed (armador)','m'],[178,'Discharge (armador)','m']];
   const PE=[[100,'Entrada no fundeadouro (AIS)','p2',128],[105,'Aviso meteorológico','p7',178],[126,'Canal suspenso','p3',128],[152,'A2 liberado (AIS)','p5',178],[167,'Prático a bordo',null,108],[170,'Atracação efetiva (AIS)','p2',196]];
-  let s=d3.range(0,PH+1,24).map(h=>`<line x1="${x(h)}" x2="${x(h)}" y1="20" y2="${H-24}" stroke="var(--line)"/><text x="${x(h)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono">${fd(ht(h))}</text>`).join('');
+  let s=d3.range(0,PH+1,24).map(h=>`<line x1="${x(h)}" x2="${x(h)}" y1="20" y2="${H-24}" stroke="var(--line)"/><text x="${x(h)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">${fd(ht(h))}</text>`).join('');
   s+=`<rect x="${x(SUSP[0])}" y="20" width="${x(SUSP[1])-x(SUSP[0])}" height="${H-44}" fill="#ffffff0c"/>`;
-  s+=`<text x="10" y="64" font-size="12" fill="var(--ink)">MBL · milestones</text><text x="10" y="78" font-size="10.5" fill="var(--mute)" font-family="IBM Plex Mono">fonte: armador</text><line x1="${l}" x2="${W-r}" y1="70" y2="70" stroke="var(--line2)"/>`;
-  s+=`<text x="10" y="144" font-size="12" fill="var(--ink)">Porto · eventos</text><text x="10" y="158" font-size="10.5" fill="var(--mute)" font-family="IBM Plex Mono">AIS, autoridade, clima</text><line x1="${l}" x2="${W-r}" y1="150" y2="150" stroke="var(--line2)"/>`;
-  MB.forEach((m,i)=>{const xx=x(m[0]);s+=`<g><path d="M${xx} 63l7 7-7 7-7-7z" fill="${m[2]==='plan'?'none':'#eaf0f8'}" stroke="#eaf0f8" stroke-width="1.4" ${m[2]==='plan'?'stroke-dasharray="2 2"':''}/><text x="${xx}" y="${i%2?96:50}" text-anchor="middle" font-size="10.5" fill="var(--mute)" font-family="IBM Plex Mono">${m[1]}</text><title>${m[1]} · ${fh(m[0])}</title></g>`;});
-  PE.forEach((m,i)=>{const xx=x(m[0]);s+=`<g class="tle" ${m[2]?`data-e="${m[2]}" style="cursor:pointer"`:''}><rect x="${xx-12}" y="138" width="24" height="24" fill="transparent"/><circle cx="${xx}" cy="150" r="6" fill="${m[2]?'#2fc6b4':'none'}" stroke="#2fc6b4" stroke-width="1.5"/><text x="${xx}" y="${m[3]}" text-anchor="middle" font-size="10.5" fill="#c9d6ea" font-family="IBM Plex Mono">${m[1]}</text><title>${m[1]} · ${fh(m[0])}</title></g>`;});
+  s+=`<text x="10" y="64" font-size="12" fill="var(--ink)">MBL · milestones</text><text x="10" y="78" font-size="10.5" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">fonte: armador</text><line x1="${l}" x2="${W-r}" y1="70" y2="70" stroke="var(--line2)"/>`;
+  s+=`<text x="10" y="144" font-size="12" fill="var(--ink)">Porto · eventos</text><text x="10" y="158" font-size="10.5" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">AIS, autoridade, clima</text><line x1="${l}" x2="${W-r}" y1="150" y2="150" stroke="var(--line2)"/>`;
+  MB.forEach((m,i)=>{const xx=x(m[0]);s+=`<g><path d="M${xx} 63l7 7-7 7-7-7z" fill="${m[2]==='plan'?'none':'#eaf0f8'}" stroke="#eaf0f8" stroke-width="1.4" ${m[2]==='plan'?'stroke-dasharray="2 2"':''}/><text x="${xx}" y="${i%2?96:50}" text-anchor="middle" font-size="10.5" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">${m[1]}</text><title>${m[1]} · ${fh(m[0])}</title></g>`;});
+  PE.forEach((m,i)=>{const xx=x(m[0]);s+=`<g class="tle" ${m[2]?`data-e="${m[2]}" style="cursor:pointer"`:''}><rect x="${xx-12}" y="138" width="24" height="24" fill="transparent"/><circle cx="${xx}" cy="150" r="6" fill="${m[2]?'#2fc6b4':'none'}" stroke="#2fc6b4" stroke-width="1.5"/><text x="${xx}" y="${m[3]}" text-anchor="middle" font-size="10.5" fill="#c9d6ea" font-family="Calibri, Carlito, sans-serif">${m[1]}</text><title>${m[1]} · ${fh(m[0])}</title></g>`;});
   s+=`<line x1="${x(102)}" x2="${x(100)}" y1="77" y2="143" stroke="#2fc6b4" stroke-dasharray="2 3"/><line x1="${x(170.5)}" x2="${x(170)}" y1="77" y2="143" stroke="#2fc6b4" stroke-dasharray="2 3"/>`;
-  s+=`<text x="${(x(100)+x(102))/2+6}" y="112" font-size="10" fill="#2fc6b4" font-family="IBM Plex Mono">Δ 2 h armador x AIS</text>`;
+  s+=`<text x="${(x(100)+x(102))/2+6}" y="112" font-size="10" fill="#2fc6b4" font-family="Calibri, Carlito, sans-serif">Δ 2 h armador x AIS</text>`;
   s+=`<line x1="${x(pH)}" x2="${x(pH)}" y1="20" y2="${H-24}" stroke="#2fc6b4" opacity=".6"/>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline de eventos portuários e milestones">${s}</svg>`;
   el.querySelectorAll('.tle[data-e]').forEach(g=>g.addEventListener('click',()=>openEv(PORTS,g.dataset.e)));}
@@ -1353,11 +1354,11 @@ function statusLine(s){const d=s.delay;if(d<=0.5)return `Entregue no prazo (${sg
 function waterfall(el,s,big){const W=el.clientWidth;if(!W)return;const H=big?Math.min(440,Math.max(300,innerHeight*.5)):260,l=big?56:40,r=16,t=26,b=big?70:62;
   const items=[{n:'Plano',v:0,base:0,kind:'end'}];let acc=0;s.segs.forEach(g=>{items.push({n:g.n,v:g.inc,base:acc,kind:'step'});acc+=g.inc;});items.push({n:'Atraso total',v:acc,base:0,kind:'total'});
   const x=d3.scaleBand().domain(items.map((d,i)=>i)).range([l,W-r]).padding(.28),y=d3.scaleLinear().domain([Math.min(0,d3.min(items,d=>d.base+Math.min(0,d.v))),Math.max(1,acc)*1.15]).nice().range([H-b,t]);
-  const fs=big?14:11.5;let h=y.ticks(5).map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="${fs-1}" fill="var(--mute)" font-family="IBM Plex Mono, monospace">${v} d</text>`).join('');
+  const fs=big?14:11.5;let h=y.ticks(5).map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="${fs-1}" fill="var(--mute)" font-family="Calibri, Carlito, sans-serif">${v} d</text>`).join('');
   items.forEach((d,i)=>{const x0=x(i),bw=x.bandwidth();if(d.kind==='end'){h+=`<line x1="${x0}" x2="${x0+bw}" y1="${y(0)}" y2="${y(0)}" stroke="#eaf0f8" stroke-width="2"/>`;}
     else{const y1=y(d.base+Math.max(0,d.v)),y2=y(d.base+Math.min(0,d.v));const col=d.kind==='total'?'#2fc6b4':d.v>0.5?'#2fc6b4':'#3d7fe0';
       h+=`<rect x="${x0}" y="${y1}" width="${bw}" height="${Math.max(1.5,y2-y1)}" fill="${col}" ${d.kind==='step'&&d.v>0.5?'fill-opacity=".85"':''}/>`;
-      h+=`<text x="${x0+bw/2}" y="${y1-6}" text-anchor="middle" font-size="${fs}" font-weight="500" fill="${d.v>0.5||d.kind==='total'?'#2fc6b4':'var(--mute)'}" font-family="IBM Plex Mono, monospace">${sgn(d.v)}</text>`;
+      h+=`<text x="${x0+bw/2}" y="${y1-6}" text-anchor="middle" font-size="${fs}" font-weight="500" fill="${d.v>0.5||d.kind==='total'?'#2fc6b4':'var(--mute)'}" font-family="Calibri, Carlito, sans-serif">${sgn(d.v)}</text>`;
       if(i<items.length-1&&d.kind==='step')h+=`<line x1="${x0+bw}" x2="${x(i+1)}" y1="${y(d.base+d.v)}" y2="${y(d.base+d.v)}" stroke="var(--line2)" stroke-dasharray="2 2"/>`;}
     const lab=d.n.replace('Mar · ','').replace(' (feeder)','');const words=lab.split(' ');let l1='',l2='';words.forEach(w=>{(l1.length+w.length<(big?16:13)||!l1)&&!l2?l1+=(l1?' ':'')+w:l2+=(l2?' ':'')+w;});
     h+=`<text x="${x0+bw/2}" y="${H-b+18}" text-anchor="middle" font-size="${fs-1.5}" fill="var(--ink)">${esc(l1)}</text>${l2?`<text x="${x0+bw/2}" y="${H-b+32}" text-anchor="middle" font-size="${fs-1.5}" fill="var(--ink)">${esc(l2.length>18?l2.slice(0,17)+'…':l2)}</text>`:''}`;});
@@ -1523,11 +1524,13 @@ function pgNear(c,mode){if(mode==='air'){const all=GPA.map(a=>({...a,d:km(c,a.c)
   return GPP.filter(p=>MAJOR.has(p.code)).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:km(c,p.c),tag:'porto de contêiner'})).sort((x,y)=>x.d-y.d).slice(0,3);}
 const roadDays=k=>Math.max(.3,k*PRM.roadF/PRM.roadKmD);
 function pgSeaLeg(a,b){const r=SEA[a+'-'+b]||SEA[b+'-'+a];if(!r)return null;return {nm:r[0],g:SEA[a+'-'+b]?r[1]:r[1].slice().reverse()};}
+function pgCalls(x){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code];return F&&F.pw?F.pw.calls_wk:null;}
+function pgWait(x){const c=pgCalls(x);return c==null?0:3.5*Math.max(0,1-c/20);}
 function pgBR(mode){return mode==='air'?GPA.filter(a=>a.cc==='BR'&&a.big).map(a=>({...a,d:0,tag:'internacional'})):GPP.filter(p=>MAJOR.has(p.code)&&p.code.startsWith('BR')).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:0,tag:'porto de contêiner'}));}
 function pgCombos(o,d,mode){const OG=pgNear(o.c,mode),DG=d.any?pgBR(mode):pgNear(d.c,mode),out=[];
   for(const a of OG)for(const b of DG){if(a.code===b.code)continue;let main,geo,dist;
     if(mode==='air'){dist=km(a.c,b.c);main=dist/PRM.airKmh/24+2*PRM.airD;const it=d3.geoInterpolate(a.c,b.c);geo=d3.range(0,1.0001,.04).map(it);}
-    else{const s=pgSeaLeg(a.code,b.code);if(!s)continue;dist=s.nm*1.852;main=s.nm/PRM.seaKn/24+2*PRM.portD;geo=[a.c,...s.g.slice(1,-1),b.c];}
+    else{const s=pgSeaLeg(a.code,b.code);if(!s)continue;dist=s.nm*1.852;main=s.nm/PRM.seaKn/24+2*PRM.portD+pgWait(a)+pgWait(b);geo=[a.c,...s.g.slice(1,-1),b.c];}
     const r1=roadDays(a.d),r2=d.any?0:roadDays(b.d);out.push({a,b,r1,r2,main,dist,geo,tot:r1+main+r2});}
   const direct=d.any?1e9:km(o.c,d.c);if(direct<2500)out.push({road:true,dist:direct*PRM.roadF,r1:roadDays(direct),r2:0,main:0,tot:roadDays(direct),geo:[o.c,d.c]});
   return {OG,DG,list:out.sort((x,y)=>x.tot-y.tot).slice(0,6)};}
@@ -1536,7 +1539,7 @@ const PG_ICO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke
 async function pgCheck(inp,out){const q=inp.value.trim();out.className='pgchk small';if(!q){out.textContent='';return;}out.textContent='Procurando…';
   try{await gpLoad();await pgLoadAir();}catch(e){}const g=await pgGeocode(q);
   if(!g){out.classList.add('no');out.textContent='Não encontrado. Tente cidade e país, CEP ou coordenadas.';return;}
-  out.classList.add(g.exact?'ok':'apx');out.innerHTML=`${g.exact?'✓':'≈'} ${esc(g.lab)} <span class="muted">· ${esc(g.src)}${g.exact?'':' · posição aproximada'} · ${g.c[1].toFixed(3)}, ${g.c[0].toFixed(3)}</span>`;}
+  out.classList.add(g.exact?'ok':'apx');out.title=g.lab;out.innerHTML=`${g.exact?'✓':'≈'} ${esc(g.lab)} <span class="muted">· ${esc(g.src)}${g.exact?'':' · posição aproximada'} · ${g.c[1].toFixed(3)}, ${g.c[0].toFixed(3)}</span>`;}
 function pgRow(v=''){const d=document.createElement('div');d.className='pgrow';d.innerHTML=`<span class="pgn"></span><input class="inp pgin" placeholder="Rua, cidade e país, CEP ou coordenadas" value="${esc(v)}" aria-label="Endereço de coleta"><button type="button" class="pgsrch" aria-label="Conferir endereço">${PG_ICO}</button><button type="button" class="pgdel" aria-label="Remover endereço">×</button><div class="pgchk small"></div>`;
   const inp=d.querySelector('input'),out=d.querySelector('.pgchk');d.querySelector('.pgsrch').addEventListener('click',()=>pgCheck(inp,out));
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pgCheck(inp,out);}});inp.addEventListener('input',()=>{out.textContent='';out.className='pgchk small';});
@@ -1545,7 +1548,7 @@ function pgNum(){[...$('#pgList').children].forEach((r,i)=>{r.querySelector('.pg
 async function pgRun(){const lines=[...document.querySelectorAll('#pgList .pgin')].map(i=>i.value.trim()).filter(Boolean),dq=$('#pgDest').value.trim();const out=$('#pgOut');
   if(!lines.length){out.innerHTML='<p class="small" style="margin-top:12px">Informe ao menos um endereço de coleta.</p>';return;}
   out.innerHTML='<p class="small muted" style="margin-top:12px">Localizando endereços e calculando combinações…</p>';
-  try{await gpLoad();await pgLoadAir();await pgLoadSea();}catch(e){out.innerHTML='<p class="small" style="margin-top:12px">Bases de portos, aeroportos ou rotas indisponíveis.</p>';return;}
+  try{await gpLoad();await pgLoadAir();await pgLoadSea();await pgRiskFeed();}catch(e){out.innerHTML='<p class="small" style="margin-top:12px">Bases de portos, aeroportos ou rotas indisponíveis.</p>';return;}
   pgLoadCtry();pgDest=dq?{q:dq,g:await pgGeocode(dq)}:{q:'Brasil (porto mais rápido)',g:{c:[-46.33,-23.96],lab:'Brasil',exact:true},any:true};pgRes=[];pgAct=0;
   for(const q of lines){const g=await pgGeocode(q);pgRes.push({q,g,cb:g&&pgDest.g?pgCombos(g,pgDest.g,pgMode):null,sel:0});}
   const ev=$('#pgEtd').value;pgEtd=ev&&D(ev)>=addD(new Date(),-1)?D(ev):null;await pgConsBuild();
@@ -1558,7 +1561,7 @@ function pgRender(keep){const air=pgMode==='air',G=air?'aeroporto':'porto';
     return `<button type="button" class="pgr${j===r.sel?' on':''}${isRec?' isrec':''}${j===0?' isfast':''}" data-a="${i}" data-c="${j}" aria-pressed="${j===r.sel}">
       <span class="pgr1"><b>${c.road?'Rodoviário direto':esc(pgLab(c.a))+' → '+esc(pgLab(c.b))}</b>${j===0?'<span class="pill g">mais rápida</span>':''}${j===r.rec?'<span class="pill rec">recomendada</span>':''}<span class="mono pgt">${n1(c.tot)} d</span></span>${c.ev&&c.ev.some(o=>o.lv>0)?`<span class="small pgevs">${c.ev.filter(o=>o.lv>0).slice(0,2).map(o=>esc(o.t)).join(' · ')}</span>`:''}
       <span class="pgbar">${segs.map(([k,v])=>`<i class="sg-${k}" style="width:${(v/c.tot*100).toFixed(1)}%"></i>`).join('')}</span>
-      <span class="small muted">${c.road?Math.round(c.dist).toLocaleString('pt-BR')+' km de estrada (estimado)':`coleta ${dd(c.r1)} · ${air?'voo':'navegação'} + operação ${dd(c.main)} · entrega ${dd(c.r2)}`}</span></button>`;};
+      <span class="small muted">${c.road?Math.round(c.dist).toLocaleString('pt-BR')+' km de estrada (estimado)':`coleta ${dd(c.r1)} · ${air?'voo':'navegação'} + operação ${dd(c.main)}${!air&&(pgWait(c.a)+pgWait(c.b))>=.1?` (inclui ${dd(pgWait(c.a)+pgWait(c.b))} de espera por navio)`:''} · entrega ${dd(c.r2)}`}</span></button>`;};
   pgRes.forEach(r=>{if(r.cb&&r.cb.list.length)r.rec=pgBestScenario(r);});
   const card=(r,i)=>{if(!r.g)return `<div class="pgaddr"><div class="row" style="gap:8px"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div><p class="small" style="margin:4px 0 0 26px">Endereço não encontrado. Tente cidade e país, CEP ou coordenadas.</p></div>`;
     return `<div class="pgaddr${i===pgAct?' act':''}"><div class="row" style="gap:8px;align-items:baseline"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div>
@@ -1702,7 +1705,7 @@ function pgRecRender(){const el=$('#pgRec');const r=pgConsR()||pgRes[pgAct];if(!
       <div class="small muted">${esc(r.q)} → ${esc(pgDest.q)} · ${air?'aéreo':c.road?'rodoviário':'marítimo'}</div>
       <div class="small" id="pgScen" style="margin-top:6px"></div>
       <div class="pgkpi"><div><span class="small muted">Porta a porta</span><b>${n1(c.tot)} d</b><span class="small">estimativa</span></div><div><span class="small muted">Coleta</span><b>${dd(c.r1)}</b></div>${c.road?'':`<div><span class="small muted">${air?'Voo':'Navegação'} + operação</span><b>${dd(c.main)}</b></div><div><span class="small muted">Entrega</span><b>${dd(c.r2)}</b></div>`}</div>
-      <p class="ev small" style="margin-top:10px">Estimativa para comparar opções, não é schedule. Estrada: linha reta × ${PRM.roadF}, ${PRM.roadKmD} km/dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} d de handling por aeroporto.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta (searoute) + ${PRM.portD} d de operação por porto.`}</p>
+      <p class="ev small" style="margin-top:10px">Estimativa para comparar opções, não é schedule. Estrada: linha reta × ${PRM.roadF}, ${PRM.roadKmD} km/dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} d de handling por aeroporto.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta (searoute) + ${PRM.portD} d de operação por porto + espera por navio conforme a frequência do porto (3,5 d × (1 − escalas semanais/20), escalas do IMF PortWatch).`}</p>
       <h3 style="margin-top:16px">Checklist da rota</h3><ul class="pgrisk">${chk.map(item).join('')}</ul></div>
     <div class="card"><div class="row" style="justify-content:space-between"><h3>Riscos monitorados</h3><span class="small muted" id="pgFeedAt">carregando sinais ao vivo…</span></div>
       <div id="pgPwBox"></div><div id="pgLive"><p class="small muted">Consultando clima, operação, notícias e alertas…</p></div></div></div>`;
@@ -1848,7 +1851,7 @@ async function pgReportBuild(){const cli=$('#repClient').value.trim()||'Cliente'
     <div><h3>Por cenário</h3><p>Recomendada: <b>${esc(lab(x.bs))}</b>, ${n1(x.bs.tot)} d estimados${x.sc.why.length?', com penalidades: '+x.sc.why.map(esc).join('; '):', sem penalidades de risco no momento'}.</p></div></div>
     <h3>Opções avaliadas</h3><table class="rp-t"><thead><tr><th>Rota</th><th>Coleta</th><th>${air?'Voo':'Navegação'} + operação</th><th>Entrega</th><th>Total</th><th>Cenário</th></tr></thead><tbody>${x.r.cb.list.map(c=>{const s=pgScore(c);return `<tr${c===x.bs?' class="on"':''}><td>${esc(lab(c))}</td><td>${dd(c.r1)}</td><td>${c.road?'–':dd(c.main)}</td><td>${c.road?'–':dd(c.r2)}</td><td>${n1(c.tot)} d</td><td>${n1(s.s)}</td></tr>`;}).join('')}</tbody></table>
     <h3>Riscos da rota recomendada</h3><ul class="rp-r">${sigHtml(x.sig.filter(s=>s.lv>=0).sort((a,b)=>b.lv-a.lv))}${sigHtml(x.sig.filter(s=>s.lv<0))}</ul></section>`).join('')}
-  <section class="rp-m"><h2>Metodologia e fontes</h2><p>Tempos estimados para comparar opções; não são schedule nem promessa de prazo. Estrada: distância em linha reta × ${PRM.roadF}, ${PRM.roadKmD} km por dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} dia de handling em cada aeroporto.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta + ${PRM.portD} dia de operação em cada porto; não inclui escalas nem transbordo.`}</p>
+  <section class="rp-m"><h2>Metodologia e fontes</h2><p>Tempos estimados para comparar opções; não são schedule nem promessa de prazo. Estrada: distância em linha reta × ${PRM.roadF}, ${PRM.roadKmD} km por dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} dia de handling em cada aeroporto.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta + ${PRM.portD} dia de operação em cada porto + espera por navio conforme a frequência de escalas do porto: 3,5 d × (1 − escalas semanais de porta-contêineres/20), sem espera a partir de 20 escalas por semana; não inclui escalas intermediárias nem transbordo.`}</p>
     <p>Ideal por cenário = dias estimados + penalidades: clima severo previsto (+2 d) ou moderado (+0,5 d); METAR crítico (+2 d) ou IFR (+1 d); notícias de interrupção nas últimas 72 h (+1 d); alerta GDACS laranja ou vermelho (+2 d); queda de 25% ou mais nas escalas do porto (+2 d); ponto de estrangulamento na rota (+0,5 d).</p>
     <p>Fontes: portos UN/LOCODE; aeroportos OurAirports; rotas marítimas searoute (Eurostat); clima Open-Meteo; METAR aviationweather.gov (NOAA); notícias GDELT; alertas GDACS; atividade portuária IMF PortWatch; geocodificação OpenStreetMap (Nominatim) e ViaCEP. ${RISKF?'Sinais coletados em '+fdt2(RISKF.generated_at)+'.':''}</p></section>`;
   // map
