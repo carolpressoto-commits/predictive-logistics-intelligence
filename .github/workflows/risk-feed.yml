@@ -26,7 +26,7 @@ jobs:
       - run: pip install httpx
       - name: Coletar riscos
         working-directory: backend
-        run: python -m app.collectors.risk_feed --out ../prototype/data/live-risk.json
+        run: python -m app.collectors.risk_feed --out ../prototype/data/live-risk.json --no-news
       - name: Gravar e republicar
         env:
           GH_TOKEN: ${{ github.token }}

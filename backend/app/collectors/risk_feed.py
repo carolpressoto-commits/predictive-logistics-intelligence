@@ -185,6 +185,50 @@ def gdacs(client: httpx.Client, gws: list[dict]) -> dict:
     return out
 
 
+ISO3 = {"BR": "BRA", "ES": "ESP", "IT": "ITA", "CN": "CHN", "NL": "NLD", "DE": "DEU", "SG": "SGP", "KR": "KOR", "US": "USA", "PT": "PRT",
+        "FR": "FRA", "BE": "BEL", "AR": "ARG", "UY": "URY", "MA": "MAR", "AE": "ARE", "GB": "GBR", "PA": "PAN", "CO": "COL", "IN": "IND",
+        "JP": "JPN", "TW": "TWN", "MY": "MYS", "VN": "VNM", "TH": "THA", "GR": "GRC", "TR": "TUR", "EG": "EGY", "CL": "CHL", "PE": "PER",
+        "MX": "MEX", "HK": "HKG", "LK": "LKA", "ZA": "ZAF", "AU": "AUS", "ID": "IDN", "PH": "PHL", "CA": "CAN", "NG": "NGA", "KE": "KEN",
+        "PL": "POL", "EC": "ECU"}
+PW_ALIAS = {"BRSPB": ["itaguai", "sepetiba"], "BRIOA": ["itapoa"], "BRITJ": ["itajai"], "BRNVT": ["navegantes"], "BRPNG": ["paranagua"],
+            "BRRIG": ["rio grande"], "BRSUA": ["suape"], "BRPEC": ["pecem"], "BRVDC": ["vila do conde"], "BRMAO": ["manaus"],
+            "ITGOA": ["genova", "genoa"], "ITSPE": ["spezia"], "PTLIS": ["lisboa", "lisbon"], "CNNGB": ["ningbo"], "ESVLC": ["valencia"]}
+
+
+def _strip(t: str) -> str:
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFD", t) if unicodedata.category(ch) != "Mn").lower()
+
+
+def port_calls(client: httpx.Client, ports: list[dict]) -> dict:
+    """Average weekly container-ship calls over the last 28 published days (IMF PortWatch)."""
+    layer = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query"
+    out = {}
+    for p in ports:
+        iso = ISO3.get(p["code"][:2])
+        if not iso:
+            continue
+        names = PW_ALIAS.get(p["code"], [_strip(p["name"]).split(" ")[0]])
+        like = " OR ".join(f"LOWER(portname) LIKE '%{n}%'" for n in names)
+        try:
+            r = client.get(layer, params={"where": f"ISO3='{iso}' AND ({like})", "outFields": "portid,portname,date,portcalls_container",
+                                          "orderByFields": "date DESC", "resultRecordCount": 400, "returnGeometry": "false", "f": "json"}, timeout=30)
+            feats = [f["attributes"] for f in r.json().get("features", [])]
+            if not feats:
+                continue
+            by = {}
+            for a in feats:
+                by.setdefault(a["portid"], []).append(a)
+            pid = max(by, key=lambda k: sum((x.get("portcalls_container") or 0) for x in by[k][:28]))
+            rows = by[pid][:28]
+            out[p["code"]] = {"name": rows[0]["portname"], "calls_wk": round(sum((x.get("portcalls_container") or 0) for x in rows) / max(1, len(rows)) * 7, 1),
+                              "days": len(rows)}
+        except Exception:  # noqa: BLE001
+            continue
+        time.sleep(0.3)
+    return out
+
+
 def main(out_path: str, with_news: bool) -> dict:
     gw = json.loads((HERE / "risk_gateways.json").read_text())
     gws = [{**a, "kind": "airport"} for a in gw["airports"]] + [{**p, "kind": "port"} for p in gw["ports"]]
@@ -192,13 +236,14 @@ def main(out_path: str, with_news: bool) -> dict:
         "weather": {"name": "Open-Meteo", "url": "https://open-meteo.com", "note": "previsão; uso comercial exige plano pago"},
         "metar": {"name": "aviationweather.gov (NOAA)", "url": "https://aviationweather.gov"},
         "news": {"name": "GDELT DOC 2.0", "url": "https://www.gdeltproject.org", "note": "menções em notícias; não confirma ocorrência"},
-        "gdacs": {"name": "GDACS (UE/ONU)", "url": "https://www.gdacs.org"}}, "gateways": {}}
+        "gdacs": {"name": "GDACS (UE/ONU)", "url": "https://www.gdacs.org"},
+        "pw": {"name": "IMF PortWatch", "url": "https://portwatch.imf.org", "note": "escalas semanais de porta-contêineres, média de 28 dias publicados"}}, "gateways": {}}
     G = res["gateways"]
     for g in gws:
         G[g["code"]] = {"kind": g["kind"], "name": g.get("city") or g["name"], "icao": g.get("icao")}
     with httpx.Client(headers=UA, follow_redirects=True) as c:
         for key, fn in (("weather", lambda: weather(c, gws)), ("metar", lambda: metar(c, [g for g in gws if g["kind"] == "airport"])),
-                        ("gdacs", lambda: gdacs(c, gws))):
+                        ("gdacs", lambda: gdacs(c, gws)), ("pw", lambda: port_calls(c, [g for g in gws if g["kind"] == "port"]))):
             try:
                 data = fn()
                 if key == "metar":
