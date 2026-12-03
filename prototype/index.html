@@ -484,7 +484,7 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
     <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>Porta a porta: coleta, destino e gateways</h3><button type="button" class="btn" id="repOpen">Gerar PDF para o cliente</button></div>
       <form class="pgform" id="pgForm" autocomplete="off">
         <div><span class="f">Coleta</span><div id="pgList"></div><button type="button" class="pgaddbtn" id="pgAdd">+ Adicionar endereço de coleta</button></div>
-        <div><label class="f" for="pgDest">Entrega (destino)</label><div class="pgdrow"><input id="pgDest" class="inp" value="Jundiaí, SP, Brasil" placeholder="Endereço, CEP ou cidade"><button type="button" class="pgsrch" id="pgDestS" aria-label="Conferir destino"></button></div><div class="pgchk small" id="pgDestC"></div></div>
+        <div><label class="f" for="pgDest">Entrega (destino)</label><div class="pgdrow"><input id="pgDest" class="inp" value="" placeholder="Endereço, CEP ou cidade"><button type="button" class="pgsrch" id="pgDestS" aria-label="Conferir destino"></button></div><div class="pgchk small" id="pgDestC"></div></div>
         <fieldset class="pgmode"><legend class="f">Modal</legend><label><input type="radio" name="pgm" value="sea" checked> Marítimo</label><label><input type="radio" name="pgm" value="air"> Aéreo</label></fieldset>
         <button class="btn y" type="submit">Comparar rotas</button>
       </form>
@@ -1703,14 +1703,14 @@ function pgSync(){const r=pgRes[pgAct],c=r&&r.cb&&r.cb.list[r.sel];const k=c&&!c
   if(!demo){$('#rClient').hidden=true;$('#rAnalyst').hidden=true;$('#rEmpty').hidden=true;$('#rvSeg').hidden=true;return;}
   $('#rvSeg').hidden=false;$('#rPick').value=r.q+(k==='SHA'||k==='NGB'?' · CN':' · IT');fillPol();$('#rPol').value=k;$('#rPod').value=pod;routeSearch();}
 function pgInit(){if($('#pgForm').dataset.ok){pgSync();return;}$('#pgForm').dataset.ok=1;
-  ['Via Tortona 25, Milano, Italia'].forEach(v=>pgRow(v));
+  pgRow('');
   $('#pgAdd').addEventListener('click',()=>{pgRow().querySelector('input').focus();});
   $('#repOpen').addEventListener('click',pgReportOpen);$('#repCancel').addEventListener('click',()=>{$('#repDlg').hidden=true;});$('#repGo').addEventListener('click',pgReportBuild);pgLogoInput('#repOwn',LOGO_KEY);pgLogoInput('#repCli',null);try{$('#repBy').value=localStorage.getItem('pli-rep-by')||'';}catch(e){}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#repDlg').hidden)$('#repDlg').hidden=true;});
   $('#pgDestS').innerHTML=PG_ICO;$('#pgDestS').addEventListener('click',()=>pgCheck($('#pgDest'),$('#pgDestC')));$('#pgDest').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pgCheck($('#pgDest'),$('#pgDestC'));}});$('#pgDest').addEventListener('input',()=>{$('#pgDestC').textContent='';});
   $('#pgForm').addEventListener('submit',e=>{e.preventDefault();pgRun();});
   $('#pgForm').querySelectorAll('[name=pgm]').forEach(r=>r.addEventListener('change',()=>{pgMode=r.value;if(pgRes.length)pgRun();}));
-  new ResizeObserver(()=>pgDraw()).observe($('#pgOut'));pgRun();}
+  new ResizeObserver(()=>pgDraw()).observe($('#pgOut'));$('#pgOut').innerHTML='<p class="small muted" style="margin-top:12px">Adicione os endereços de coleta e o de entrega, confira com a lupa e toque em Comparar rotas.</p>';pgSync();}
 /* --- cenário: penalidades transparentes sobre o tempo estimado --- */
 function gwPenalty(x){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code];let p=0;const why=[];
   if(F){(F.weather&&F.weather.flags||[]).forEach(f=>{const v=f.lv>=2?2:.5;p+=v;why.push(`${f.t} (+${v} d)`);});
