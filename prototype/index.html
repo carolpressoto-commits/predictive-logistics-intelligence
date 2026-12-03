@@ -147,7 +147,7 @@ tr.sel td{background:#2fc6b410;box-shadow:inset 0 1px 0 #2fc6b440,inset 0 -1px 0
 .inp{border:1px solid var(--line2);background:var(--bg2);border-radius:2px;padding:7px 10px;min-height:38px;font-size:14px;width:100%;font-family:var(--mono)}
 .inp:focus{border-color:var(--y);outline:0}
 select.inp{font-family:Archivo}
-label.f{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-family:var(--mono);letter-spacing:.03em}
+label.f,span.f,legend.f{display:block;padding:0;font-size:11px;color:var(--mute);margin-bottom:4px;font-family:var(--mono);letter-spacing:.03em}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--panel)}
 .kpis .card{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent}.kpis .card:last-child{border-right:0}
 .kpi b{display:block;font-size:30px;line-height:1.1;font-weight:500;margin:4px 0}
@@ -349,7 +349,7 @@ html[data-theme=light] .pgn{background:#0d1b2e;color:#fff}
 .pgr1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pgt{margin-left:auto;font-size:15px;white-space:nowrap}.pgbar{display:flex;height:6px;gap:2px}.pgbar i{display:block;height:100%}.sg-rod{background:#8fb4e8}.sg-main{background:var(--y)}
 .pggw{display:grid;gap:2px;margin:8px 0 0 26px;color:var(--mute)}.legend i.lg-main{width:20px;height:0;border-top:2px solid #fff;border-radius:0}
 @media(max-width:700px){.pgform{grid-template-columns:1fr!important}.pggw{margin-left:0}}
-.pgform{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(150px,.6fr) auto auto!important;gap:12px;align-items:end;margin-top:8px}
+.pgform{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr)!important;grid-template-areas:'col dst etd' 'col mod btn';align-items:start!important;row-gap:14px!important;gap:12px;align-items:end;margin-top:8px}
 .pgrow{display:grid;grid-template-columns:22px minmax(0,1fr) 44px 44px;gap:6px 8px;align-items:center;margin-bottom:6px}.pgrow .pgchk{grid-column:2/-1}.pgdrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}.pgsrch{height:44px;border:1px solid var(--line2);background:transparent;color:var(--yt);border-radius:2px;cursor:pointer;display:grid;place-items:center}.pgsrch:hover{border-color:var(--y)}.pgchk:empty{display:none}.pgchk{margin-top:2px;line-height:1.4}.pgchk.ok{color:var(--green)}.pgchk.apx{color:var(--yt)}.pgchk.no{color:var(--red,#e5484d)}.pgdel{height:44px;border:1px solid var(--line2);background:transparent;color:var(--mute);font-size:20px;border-radius:2px;cursor:pointer}.pgdel:hover{color:inherit;border-color:var(--mute)}
 .pgaddbtn{background:transparent;border:1px dashed var(--line2);color:var(--yt);padding:10px 12px;border-radius:2px;cursor:pointer;font:inherit;width:100%;min-height:44px}.pgaddbtn:disabled{opacity:.4;cursor:default}
 .pgaddr.act{background:linear-gradient(90deg,rgba(47,198,180,.06),transparent)}
@@ -385,6 +385,11 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
 .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rp-r{padding-left:0;list-style:none;margin:0;display:grid;gap:4px}.rp-r li{padding:4px 8px;border-left:3px solid #c9d6ea;font-size:9.5pt}.rp-r li span{display:block;color:#5a6a82;font-size:8.5pt}.rp-r li.l2{border-color:#e5484d}.rp-r li.l1{border-color:#e8a200}.rp-r li.l0{border-color:#14a394}.rp-r li.ln{border-color:#9aa7b8}
 .rp-map svg{width:100%;height:auto;border:1px solid #d5e0f0}.rp-m p{font-size:8.5pt;color:#3c4c63}}
 .pill.rec{background:var(--y);color:#030c1a;border-color:var(--y)}.pgr.isrec{border-color:var(--y);background:linear-gradient(90deg,rgba(47,198,180,.12),transparent 60%)}.pgr.isfast:not(.isrec){border-style:dashed}.pgevs{color:var(--yt)}.pgetd{margin:0 0 8px}
+[hidden]{display:none!important}
+.pgform>:nth-child(1){grid-area:col}.pgform>:nth-child(2){grid-area:dst}.pgform>:nth-child(3){grid-area:etd}.pgform>:nth-child(4){grid-area:mod}.pgform>:nth-child(5){grid-area:btn;align-self:end;justify-self:stretch;min-height:44px}
+.pgform .pgmode{flex-wrap:nowrap}.pgform .pgmode label{flex:1;justify-content:center}.pgform #pgEtd{width:100%}
+@media(max-width:900px){.pgform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:'col col' 'dst dst' 'etd mod' 'btn btn'}}
+@media(max-width:560px){.pgform{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:'col' 'dst' 'etd' 'mod' 'btn'}}
 </style>
 <script>try{const t=localStorage.getItem("dli-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
