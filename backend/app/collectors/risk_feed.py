@@ -204,15 +204,20 @@ def port_calls(client: httpx.Client, ports: list[dict]) -> dict:
     """Average weekly container-ship calls over the last 28 published days (IMF PortWatch)."""
     layer = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query"
     out = {}
+    from datetime import timedelta
+    since = (datetime.now(timezone.utc) - timedelta(days=60)).strftime("%Y-%m-%d")
+    t0 = time.time()
     for p in ports:
+        if time.time() - t0 > 360:
+            break
         iso = ISO3.get(p["code"][:2])
         if not iso:
             continue
         names = PW_ALIAS.get(p["code"], [_strip(p["name"]).split(" ")[0]])
         like = " OR ".join(f"LOWER(portname) LIKE '%{n}%'" for n in names)
         try:
-            r = client.get(layer, params={"where": f"ISO3='{iso}' AND ({like})", "outFields": "portid,portname,date,portcalls_container",
-                                          "orderByFields": "date DESC", "resultRecordCount": 400, "returnGeometry": "false", "f": "json"}, timeout=30)
+            r = client.get(layer, params={"where": f"ISO3='{iso}' AND ({like}) AND date >= DATE '{since}'", "outFields": "portid,portname,date,portcalls_container",
+                                          "orderByFields": "date DESC", "resultRecordCount": 300, "returnGeometry": "false", "f": "json"}, timeout=15)
             feats = [f["attributes"] for f in r.json().get("features", [])]
             if not feats:
                 continue

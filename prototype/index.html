@@ -1519,14 +1519,14 @@ async function pgGeocode(q){const k=norm(q);if(pgGeo[k])return pgGeo[k];let r=nu
     if(cep){try{const v=await (await fetch(`https://viacep.com.br/ws/${cep[1]}${cep[2]}/json/`)).json();if(!v.erro)qq=[q.replace(cep[0],'').replace(/[,\s]+$/,'').trim(),v.logradouro,v.localidade,v.uf,'Brasil'].filter(Boolean).join(', ');}catch(e){}}
     try{r=await pgNominatim(qq);if(!r&&qq!==q)r=await pgNominatim(q);}catch(e){r=null;}}
   if(!r)r=pgLocal(q);if(r)pgGeo[k]=r;return r;}
-function pgNear(c,mode){if(mode==='air'){const all=GPA.map(a=>({...a,d:km(c,a.c)})).sort((x,y)=>x.d-y.d);const big=all.filter(a=>a.big).slice(0,3).map(a=>({...a,tag:'internacional'}));
-    const reg=all.find(a=>!a.big);if(reg&&reg.d<big[0].d)big.unshift({...reg,tag:'regional · confirmar carga'});return big.slice(0,4);}
+const INTL_AIR=new Set('HKG MEM PVG ANC ICN SDF TPE LAX NRT DOH MIA ORD DXB FRA CAN LEJ CDG SIN AMS IST LHR JFK LGG CVG ATL DFW BKK KUL SZX DEL BOM MXP MAD BRU LUX CGN ZRH VIE CPH HEL ARN OSL WAW BUD PRG FCO BCN LIS OPO DUB MAN EMA AUH DWC JED RUH KWI BAH MCT CAI ADD NBO JNB LOS ACC CMN PEK PKX CTU CKG XIY HGH NKG TAO XMN WUH CGO KIX NGO HND MNL CGK SGN HAN MAA BLR HYD CCU CMB DAC KHI SYD MEL BNE AKL PER YYZ YUL YVR YYC MEX GDL QRO BOG UIO GYE LIM SCL EZE MVD ASU VVI PTY SJO SAL GUA SDQ IAH SEA SFO ONT PHL EWR IAD BOS CLT DTW MSP DEN PHX SLC ILN RFD AFW IND OAK SAW TLV ATH MRS NCE STR MUC HAM DUS BER GVA BSL LYS TLS LIN BGY VCE BLQ NAP OTP SOF ZAG BEG KBP RIX TLL VNO GRU VCP GIG CNF POA CWB REC SSA FOR MAO BSB VIX NVT FLN BEL'.split(' '));
+function pgNear(c,mode){if(mode==='air'){return GPA.filter(a=>INTL_AIR.has(a.code)).map(a=>({...a,d:km(c,a.c),tag:'aeroporto internacional de carga'})).sort((x,y)=>x.d-y.d).slice(0,3);}
   return GPP.filter(p=>MAJOR.has(p.code)).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:km(c,p.c),tag:'porto de contêiner'})).sort((x,y)=>x.d-y.d).slice(0,3);}
 const roadDays=k=>Math.max(.3,k*PRM.roadF/PRM.roadKmD);
 function pgSeaLeg(a,b){const r=SEA[a+'-'+b]||SEA[b+'-'+a];if(!r)return null;return {nm:r[0],g:SEA[a+'-'+b]?r[1]:r[1].slice().reverse()};}
 function pgCalls(x){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code];return F&&F.pw?F.pw.calls_wk:null;}
 function pgWait(x){const c=pgCalls(x);return c==null?0:3.5*Math.max(0,1-c/20);}
-function pgBR(mode){return mode==='air'?GPA.filter(a=>a.cc==='BR'&&a.big).map(a=>({...a,d:0,tag:'internacional'})):GPP.filter(p=>MAJOR.has(p.code)&&p.code.startsWith('BR')).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:0,tag:'porto de contêiner'}));}
+function pgBR(mode){return mode==='air'?GPA.filter(a=>a.cc==='BR'&&INTL_AIR.has(a.code)).map(a=>({...a,d:0,tag:'internacional'})):GPP.filter(p=>MAJOR.has(p.code)&&p.code.startsWith('BR')).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:0,tag:'porto de contêiner'}));}
 function pgCombos(o,d,mode){const OG=pgNear(o.c,mode),DG=d.any?pgBR(mode):pgNear(d.c,mode),out=[];
   for(const a of OG)for(const b of DG){if(a.code===b.code)continue;let main,geo,dist;
     if(mode==='air'){dist=km(a.c,b.c);main=dist/PRM.airKmh/24+2*PRM.airD;const it=d3.geoInterpolate(a.c,b.c);geo=d3.range(0,1.0001,.04).map(it);}
