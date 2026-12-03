@@ -1,0 +1,2102 @@
+{
+"airports": [
+{
+"code": "VDC",
+"icao": "SBVC",
+"name": "Glauber de Andrade Rocha Airport",
+"city": "Vitória da Conquista",
+"cc": "BR",
+"lat": -14.908,
+"lon": -40.915,
+"news": false
+},
+{
+"code": "BRU",
+"icao": "EBBR",
+"name": "Brussels Airport",
+"city": "Zaventem",
+"cc": "BE",
+"lat": 50.901,
+"lon": 4.484,
+"news": true
+},
+{
+"code": "LGG",
+"icao": "EBLG",
+"name": "Liège Airport",
+"city": "Grâce-Hollogne",
+"cc": "BE",
+"lat": 50.639,
+"lon": 5.444,
+"news": true
+},
+{
+"code": "FRA",
+"icao": "EDDF",
+"name": "Frankfurt Main Airport",
+"city": "Frankfurt am Main",
+"cc": "DE",
+"lat": 50.027,
+"lon": 8.558,
+"news": true
+},
+{
+"code": "CGN",
+"icao": "EDDK",
+"name": "Cologne Bonn Airport",
+"city": "Köln (Cologne)",
+"cc": "DE",
+"lat": 50.866,
+"lon": 7.143,
+"news": true
+},
+{
+"code": "LEJ",
+"icao": "EDDP",
+"name": "Leipzig/Halle Airport",
+"city": "Schkeuditz",
+"cc": "DE",
+"lat": 51.421,
+"lon": 12.233,
+"news": true
+},
+{
+"code": "LHR",
+"icao": "EGLL",
+"name": "London Heathrow Airport",
+"city": "London",
+"cc": "GB",
+"lat": 51.471,
+"lon": -0.46,
+"news": true
+},
+{
+"code": "AMS",
+"icao": "EHAM",
+"name": "Amsterdam Airport Schiphol",
+"city": "Amsterdam",
+"cc": "NL",
+"lat": 52.309,
+"lon": 4.764,
+"news": true
+},
+{
+"code": "ATL",
+"icao": "KATL",
+"name": "Hartsfield Jackson Atlanta International Airport",
+"city": "Atlanta",
+"cc": "US",
+"lat": 33.637,
+"lon": -84.428,
+"news": true
+},
+{
+"code": "DFW",
+"icao": "KDFW",
+"name": "Dallas Fort Worth International Airport",
+"city": "Dallas-Fort Worth",
+"cc": "US",
+"lat": 32.897,
+"lon": -97.038,
+"news": true
+},
+{
+"code": "IAH",
+"icao": "KIAH",
+"name": "George Bush Intercontinental Airport",
+"city": "Houston",
+"cc": "US",
+"lat": 29.984,
+"lon": -95.341,
+"news": true
+},
+{
+"code": "JFK",
+"icao": "KJFK",
+"name": "John F. Kennedy International Airport",
+"city": "New York",
+"cc": "US",
+"lat": 40.639,
+"lon": -73.779,
+"news": true
+},
+{
+"code": "LAX",
+"icao": "KLAX",
+"name": "Los Angeles International Airport",
+"city": "Los Angeles",
+"cc": "US",
+"lat": 33.943,
+"lon": -118.408,
+"news": true
+},
+{
+"code": "MIA",
+"icao": "KMIA",
+"name": "Miami International Airport",
+"city": "Miami",
+"cc": "US",
+"lat": 25.796,
+"lon": -80.29,
+"news": true
+},
+{
+"code": "ORD",
+"icao": "KORD",
+"name": "Chicago O'Hare International Airport",
+"city": "Chicago",
+"cc": "US",
+"lat": 41.979,
+"lon": -87.905,
+"news": true
+},
+{
+"code": "BCN",
+"icao": "LEBL",
+"name": "Josep Tarradellas Barcelona-El Prat Airport",
+"city": "Barcelona",
+"cc": "ES",
+"lat": 41.297,
+"lon": 2.078,
+"news": true
+},
+{
+"code": "MAD",
+"icao": "LEMD",
+"name": "Adolfo Suárez Madrid–Barajas Airport",
+"city": "Madrid",
+"cc": "ES",
+"lat": 40.493,
+"lon": -3.572,
+"news": true
+},
+{
+"code": "CDG",
+"icao": "LFPG",
+"name": "Charles de Gaulle International Airport",
+"city": "Paris (Roissy-en-France, Val-d'Oise)",
+"cc": "FR",
+"lat": 49.009,
+"lon": 2.554,
+"news": true
+},
+{
+"code": "MXP",
+"icao": "LIMC",
+"name": "Milan Malpensa International Airport",
+"city": "Ferno (VA)",
+"cc": "IT",
+"lat": 45.631,
+"lon": 8.728,
+"news": true
+},
+{
+"code": "FCO",
+"icao": "LIRF",
+"name": "Rome–Fiumicino Leonardo da Vinci International Airport",
+"city": "Rome",
+"cc": "IT",
+"lat": 41.805,
+"lon": 12.252,
+"news": true
+},
+{
+"code": "LIS",
+"icao": "LPPT",
+"name": "Lisbon Humberto Delgado Airport",
+"city": "Lisbon",
+"cc": "PT",
+"lat": 38.781,
+"lon": -9.136,
+"news": true
+},
+{
+"code": "SAW",
+"icao": "LTFJ",
+"name": "Istanbul Sabiha Gökçen International Airport",
+"city": "Pendik, Istanbul",
+"cc": "TR",
+"lat": 40.899,
+"lon": 29.309,
+"news": true
+},
+{
+"code": "IST",
+"icao": "LTFM",
+"name": "İstanbul Airport",
+"city": "Istanbul",
+"cc": "TR",
+"lat": 41.275,
+"lon": 28.732,
+"news": true
+},
+{
+"code": "MEX",
+"icao": "MMMX",
+"name": "Mexico City Benito Juárez International Airport",
+"city": "Mexico City",
+"cc": "MX",
+"lat": 19.436,
+"lon": -99.07,
+"news": true
+},
+{
+"code": "PTY",
+"icao": "MPTO",
+"name": "Tocumen International Airport",
+"city": "Tocumen",
+"cc": "PA",
+"lat": 9.071,
+"lon": -79.383,
+"news": true
+},
+{
+"code": "AUH",
+"icao": "OMAA",
+"name": "Zayed International Airport",
+"city": "Abu Dhabi",
+"cc": "AE",
+"lat": 24.441,
+"lon": 54.649,
+"news": true
+},
+{
+"code": "DXB",
+"icao": "OMDB",
+"name": "Dubai International Airport",
+"city": "Dubai",
+"cc": "AE",
+"lat": 25.25,
+"lon": 55.371,
+"news": true
+},
+{
+"code": "DWC",
+"icao": "OMDW",
+"name": "Al Maktoum International Airport",
+"city": "Dubai(Jebel Ali)",
+"cc": "AE",
+"lat": 24.896,
+"lon": 55.162,
+"news": true
+},
+{
+"code": "DOH",
+"icao": "OTHH",
+"name": "Hamad International Airport",
+"city": "Doha",
+"cc": "QA",
+"lat": 25.273,
+"lon": 51.608,
+"news": true
+},
+{
+"code": "TPE",
+"icao": "RCTP",
+"name": "Taiwan Taoyuan International Airport",
+"city": "Taoyuan",
+"cc": "TW",
+"lat": 25.078,
+"lon": 121.233,
+"news": true
+},
+{
+"code": "NRT",
+"icao": "RJAA",
+"name": "Narita International Airport",
+"city": "Narita",
+"cc": "JP",
+"lat": 35.769,
+"lon": 140.389,
+"news": true
+},
+{
+"code": "KIX",
+"icao": "RJBB",
+"name": "Kansai International Airport",
+"city": "Osaka",
+"cc": "JP",
+"lat": 34.427,
+"lon": 135.244,
+"news": true
+},
+{
+"code": "ICN",
+"icao": "RKSI",
+"name": "Incheon International Airport",
+"city": "Seoul",
+"cc": "KR",
+"lat": 37.469,
+"lon": 126.451,
+"news": true
+},
+{
+"code": "EZE",
+"icao": "SAEZ",
+"name": "Ezeiza International Airport - Ministro Pistarini",
+"city": "Buenos Aires (Ezeiza)",
+"cc": "AR",
+"lat": -34.822,
+"lon": -58.536,
+"news": true
+},
+{
+"code": "JTC",
+"icao": "SBAE",
+"name": "Bauru/Arealva–Moussa Nakhal Tobias State Airport",
+"city": "Bauru",
+"cc": "BR",
+"lat": -22.161,
+"lon": -49.07,
+"news": false
+},
+{
+"code": "AQA",
+"icao": "SBAQ",
+"name": "Araraquara Airport",
+"city": "Araraquara",
+"cc": "BR",
+"lat": -21.812,
+"lon": -48.133,
+"news": false
+},
+{
+"code": "AJU",
+"icao": "SBAR",
+"name": "Aracaju - Santa Maria Airport",
+"city": "Aracaju",
+"cc": "BR",
+"lat": -10.984,
+"lon": -37.073,
+"news": false
+},
+{
+"code": "AFL",
+"icao": "SBAT",
+"name": "Piloto Osvaldo Marques Dias Airport",
+"city": "Alta Floresta",
+"cc": "BR",
+"lat": -9.866,
+"lon": -56.106,
+"news": false
+},
+{
+"code": "ARU",
+"icao": "SBAU",
+"name": "Araçatuba Airport",
+"city": "Araçatuba",
+"cc": "BR",
+"lat": -21.141,
+"lon": -50.425,
+"news": false
+},
+{
+"code": "AAX",
+"icao": "SBAX",
+"name": "Romeu Zema Airport",
+"city": "Araxá",
+"cc": "BR",
+"lat": -19.563,
+"lon": -46.96,
+"news": false
+},
+{
+"code": "BEL",
+"icao": "SBBE",
+"name": "Val de Cans/Júlio Cezar Ribeiro International Airport",
+"city": "Belém",
+"cc": "BR",
+"lat": -1.379,
+"lon": -48.476,
+"news": true
+},
+{
+"code": "BSB",
+"icao": "SBBR",
+"name": "Presidente Juscelino Kubitschek International Airport",
+"city": "Brasília",
+"cc": "BR",
+"lat": -15.869,
+"lon": -47.921,
+"news": true
+},
+{
+"code": "BVB",
+"icao": "SBBV",
+"name": "Atlas Brasil Cantanhede International Airport",
+"city": "Boa Vista",
+"cc": "BR",
+"lat": 2.846,
+"lon": -60.691,
+"news": true
+},
+{
+"code": "CAC",
+"icao": "SBCA",
+"name": "Coronel Adalberto Mendes da Silva Airport",
+"city": "Cascavel",
+"cc": "BR",
+"lat": -25.0,
+"lon": -53.501,
+"news": false
+},
+{
+"code": "CNF",
+"icao": "SBCF",
+"name": "Tancredo Neves International Airport",
+"city": "Belo Horizonte",
+"cc": "BR",
+"lat": -19.636,
+"lon": -43.967,
+"news": true
+},
+{
+"code": "CGR",
+"icao": "SBCG",
+"name": "Campo Grande Airport",
+"city": "Campo Grande",
+"cc": "BR",
+"lat": -20.47,
+"lon": -54.674,
+"news": false
+},
+{
+"code": "XAP",
+"icao": "SBCH",
+"name": "Serafin Enoss Bertaso Airport",
+"city": "Chapecó",
+"cc": "BR",
+"lat": -27.134,
+"lon": -52.657,
+"news": false
+},
+{
+"code": "CKS",
+"icao": "SBCJ",
+"name": "Carajás Airport",
+"city": "Parauapebas",
+"cc": "BR",
+"lat": -6.118,
+"lon": -50.003,
+"news": false
+},
+{
+"code": "CAW",
+"icao": "SBCP",
+"name": "Bartolomeu Lisandro Airport",
+"city": "Campos dos Goytacazes",
+"cc": "BR",
+"lat": -21.698,
+"lon": -41.302,
+"news": false
+},
+{
+"code": "CMG",
+"icao": "SBCR",
+"name": "Corumbá International Airport",
+"city": "Corumbá",
+"cc": "BR",
+"lat": -19.012,
+"lon": -57.673,
+"news": false
+},
+{
+"code": "CWB",
+"icao": "SBCT",
+"name": "Curitiba-Afonso Pena International Airport",
+"city": "Curitiba",
+"cc": "BR",
+"lat": -25.529,
+"lon": -49.176,
+"news": true
+},
+{
+"code": "CXJ",
+"icao": "SBCX",
+"name": "Hugo Cantergiani Regional Airport",
+"city": "Caxias Do Sul",
+"cc": "BR",
+"lat": -29.197,
+"lon": -51.188,
+"news": false
+},
+{
+"code": "CGB",
+"icao": "SBCY",
+"name": "Várzea Grande–Marechal Rondon International Airport",
+"city": "Cuiabá",
+"cc": "BR",
+"lat": -15.653,
+"lon": -56.117,
+"news": true
+},
+{
+"code": "CZS",
+"icao": "SBCZ",
+"name": "Cruzeiro do Sul Airport",
+"city": "Cruzeiro Do Sul",
+"cc": "BR",
+"lat": -7.6,
+"lon": -72.77,
+"news": false
+},
+{
+"code": "PPB",
+"icao": "SBDN",
+"name": "Presidente Prudente Airport",
+"city": "Presidente Prudente",
+"cc": "BR",
+"lat": -22.175,
+"lon": -51.425,
+"news": false
+},
+{
+"code": "MAO",
+"icao": "SBEG",
+"name": "Eduardo Gomes International Airport",
+"city": "Manaus",
+"cc": "BR",
+"lat": -3.039,
+"lon": -60.05,
+"news": true
+},
+{
+"code": "IGU",
+"icao": "SBFI",
+"name": "Cataratas International Airport",
+"city": "Foz do Iguaçu",
+"cc": "BR",
+"lat": -25.594,
+"lon": -54.489,
+"news": true
+},
+{
+"code": "FLN",
+"icao": "SBFL",
+"name": "Hercílio Luz International Airport",
+"city": "Florianópolis",
+"cc": "BR",
+"lat": -27.67,
+"lon": -48.553,
+"news": true
+},
+{
+"code": "FEN",
+"icao": "SBFN",
+"name": "Fernando de Noronha Airport",
+"city": "Fernando de Noronha",
+"cc": "BR",
+"lat": -3.855,
+"lon": -32.423,
+"news": false
+},
+{
+"code": "FOR",
+"icao": "SBFZ",
+"name": "Pinto Martins International Airport",
+"city": "Fortaleza",
+"cc": "BR",
+"lat": -3.776,
+"lon": -38.532,
+"news": true
+},
+{
+"code": "GIG",
+"icao": "SBGL",
+"name": "Rio de Janeiro Galeão – Tom Jobim International Airport",
+"city": "Rio De Janeiro",
+"cc": "BR",
+"lat": -22.81,
+"lon": -43.251,
+"news": true
+},
+{
+"code": "GYN",
+"icao": "SBGO",
+"name": "Santa Genoveva International Airport",
+"city": "Goiânia",
+"cc": "BR",
+"lat": -16.632,
+"lon": -49.221,
+"news": true
+},
+{
+"code": "GRU",
+"icao": "SBGR",
+"name": "São Paulo/Guarulhos–Governor André Franco Montoro International Airport",
+"city": "São Paulo",
+"cc": "BR",
+"lat": -23.431,
+"lon": -46.47,
+"news": true
+},
+{
+"code": "GVR",
+"icao": "SBGV",
+"name": "Coronel Altino Machado Airport",
+"city": "Governador Valadares",
+"cc": "BR",
+"lat": -18.896,
+"lon": -41.983,
+"news": false
+},
+{
+"code": "ATM",
+"icao": "SBHT",
+"name": "Altamira Interstate Airport",
+"city": "Altamira",
+"cc": "BR",
+"lat": -3.253,
+"lon": -52.254,
+"news": false
+},
+{
+"code": "ITB",
+"icao": "SBIH",
+"name": "Itaituba Airport",
+"city": "Itaituba",
+"cc": "BR",
+"lat": -4.242,
+"lon": -56.001,
+"news": false
+},
+{
+"code": "IOS",
+"icao": "SBIL",
+"name": "Bahia - Jorge Amado Airport",
+"city": "Ilhéus",
+"cc": "BR",
+"lat": -14.816,
+"lon": -39.033,
+"news": false
+},
+{
+"code": "IPN",
+"icao": "SBIP",
+"name": "Usiminas Airport",
+"city": "Ipatinga",
+"cc": "BR",
+"lat": -19.471,
+"lon": -42.488,
+"news": false
+},
+{
+"code": "IMP",
+"icao": "SBIZ",
+"name": "Prefeito Renato Moreira Airport",
+"city": "Imperatriz",
+"cc": "BR",
+"lat": -5.531,
+"lon": -47.46,
+"news": false
+},
+{
+"code": "JJD",
+"icao": "SBJE",
+"name": "Comandante Ariston Pessoa Airport",
+"city": "Cruz",
+"cc": "BR",
+"lat": -2.906,
+"lon": -40.357,
+"news": false
+},
+{
+"code": "JDF",
+"icao": "SBJF",
+"name": "Francisco de Assis Airport",
+"city": "Juiz de Fora",
+"cc": "BR",
+"lat": -21.791,
+"lon": -43.386,
+"news": false
+},
+{
+"code": "JPA",
+"icao": "SBJP",
+"name": "Presidente Castro Pinto International Airport",
+"city": "João Pessoa",
+"cc": "BR",
+"lat": -7.149,
+"lon": -34.951,
+"news": true
+},
+{
+"code": "JOI",
+"icao": "SBJV",
+"name": "Lauro Carneiro de Loyola Airport",
+"city": "Joinville",
+"cc": "BR",
+"lat": -26.225,
+"lon": -48.797,
+"news": true
+},
+{
+"code": "CPV",
+"icao": "SBKG",
+"name": "Presidente João Suassuna Airport",
+"city": "Campina Grande",
+"cc": "BR",
+"lat": -7.27,
+"lon": -35.896,
+"news": false
+},
+{
+"code": "VCP",
+"icao": "SBKP",
+"name": "Viracopos International Airport",
+"city": "Campinas",
+"cc": "BR",
+"lat": -23.007,
+"lon": -47.135,
+"news": true
+},
+{
+"code": "LAJ",
+"icao": "SBLJ",
+"name": "Lages Airport",
+"city": "Lages",
+"cc": "BR",
+"lat": -27.782,
+"lon": -50.282,
+"news": false
+},
+{
+"code": "LDB",
+"icao": "SBLO",
+"name": "Governor José Richa Airport",
+"city": "Londrina",
+"cc": "BR",
+"lat": -23.334,
+"lon": -51.128,
+"news": false
+},
+{
+"code": "MAB",
+"icao": "SBMA",
+"name": "João Correa da Rocha Airport",
+"city": "Marabá",
+"cc": "BR",
+"lat": -5.369,
+"lon": -49.138,
+"news": false
+},
+{
+"code": "MGF",
+"icao": "SBMG",
+"name": "Regional de Maringá - Sílvio Name Júnior Airport",
+"city": "Maringá",
+"cc": "BR",
+"lat": -23.476,
+"lon": -52.016,
+"news": false
+},
+{
+"code": "MOC",
+"icao": "SBMK",
+"name": "Mário Ribeiro Airport",
+"city": "Montes Claros",
+"cc": "BR",
+"lat": -16.707,
+"lon": -43.819,
+"news": false
+},
+{
+"code": "MII",
+"icao": "SBML",
+"name": "Frank Miloye Milenkowichi–Marília State Airport",
+"city": "Marília",
+"cc": "BR",
+"lat": -22.197,
+"lon": -49.926,
+"news": false
+},
+{
+"code": "MCZ",
+"icao": "SBMO",
+"name": "Zumbi dos Palmares International Airport",
+"city": "Maceió",
+"cc": "BR",
+"lat": -9.513,
+"lon": -35.792,
+"news": true
+},
+{
+"code": "MCP",
+"icao": "SBMQ",
+"name": "Macapá - Alberto Alcolumbre International Airport",
+"city": "Macapá",
+"cc": "BR",
+"lat": 0.051,
+"lon": -51.072,
+"news": false
+},
+{
+"code": "MVF",
+"icao": "SBMS",
+"name": "Dix-Sept Rosado Airport",
+"city": "Mossoró",
+"cc": "BR",
+"lat": -5.202,
+"lon": -37.364,
+"news": false
+},
+{
+"code": "MNX",
+"icao": "SBMY",
+"name": "Manicoré Airport",
+"city": "Manicoré",
+"cc": "BR",
+"lat": -5.811,
+"lon": -61.278,
+"news": false
+},
+{
+"code": "NVT",
+"icao": "SBNF",
+"name": "Ministro Victor Konder International Airport",
+"city": "Navegantes",
+"cc": "BR",
+"lat": -26.879,
+"lon": -48.651,
+"news": true
+},
+{
+"code": "GEL",
+"icao": "SBNM",
+"name": "Santo Ângelo Airport",
+"city": "Santo Ângelo",
+"cc": "BR",
+"lat": -28.283,
+"lon": -54.17,
+"news": false
+},
+{
+"code": "POA",
+"icao": "SBPA",
+"name": "Porto Alegre-Salgado Filho International Airport",
+"city": "Porto Alegre",
+"cc": "BR",
+"lat": -29.994,
+"lon": -51.167,
+"news": true
+},
+{
+"code": "PHB",
+"icao": "SBPB",
+"name": "Parnaíba - Prefeito Doutor João Silva Filho International Airport",
+"city": "Parnaíba",
+"cc": "BR",
+"lat": -2.894,
+"lon": -41.732,
+"news": false
+},
+{
+"code": "PFB",
+"icao": "SBPF",
+"name": "Lauro Kurtz Airport",
+"city": "Passo Fundo",
+"cc": "BR",
+"lat": -28.244,
+"lon": -52.328,
+"news": false
+},
+{
+"code": "PGZ",
+"icao": "SBPG",
+"name": "Ponta Grossa Airport - Comandante Antonio Amilton Beraldo",
+"city": "Ponta Grossa",
+"cc": "BR",
+"lat": -25.184,
+"lon": -50.144,
+"news": false
+},
+{
+"code": "PMW",
+"icao": "SBPJ",
+"name": "Brigadeiro Lysias Rodrigues Airport",
+"city": "Palmas",
+"cc": "BR",
+"lat": -10.291,
+"lon": -48.357,
+"news": false
+},
+{
+"code": "PET",
+"icao": "SBPK",
+"name": "João Simões Lopes Neto International Airport",
+"city": "Pelotas",
+"cc": "BR",
+"lat": -31.717,
+"lon": -52.328,
+"news": false
+},
+{
+"code": "PNZ",
+"icao": "SBPL",
+"name": "Senador Nilo Coelho Airport",
+"city": "Petrolina",
+"cc": "BR",
+"lat": -9.362,
+"lon": -40.569,
+"news": false
+},
+{
+"code": "PMG",
+"icao": "SBPP",
+"name": "Ponta Porã Airport",
+"city": "Ponta Porã",
+"cc": "BR",
+"lat": -22.55,
+"lon": -55.703,
+"news": false
+},
+{
+"code": "BPS",
+"icao": "SBPS",
+"name": "Porto Seguro International Airport",
+"city": "Porto Seguro",
+"cc": "BR",
+"lat": -16.438,
+"lon": -39.081,
+"news": true
+},
+{
+"code": "PVH",
+"icao": "SBPV",
+"name": "Governador Jorge Teixeira de Oliveira International Airport",
+"city": "Porto Velho",
+"cc": "BR",
+"lat": -8.708,
+"lon": -63.902,
+"news": true
+},
+{
+"code": "RBR",
+"icao": "SBRB",
+"name": "Rio Branco-Plácido de Castro International Airport",
+"city": "Rio Branco",
+"cc": "BR",
+"lat": -9.869,
+"lon": -67.894,
+"news": true
+},
+{
+"code": "ROO",
+"icao": "SBRD",
+"name": "Maestro Marinho Franco Airport",
+"city": "Rondonópolis",
+"cc": "BR",
+"lat": -16.584,
+"lon": -54.725,
+"news": false
+},
+{
+"code": "REC",
+"icao": "SBRF",
+"name": "Recife/Guararapes - Gilberto Freyre International Airport",
+"city": "Recife",
+"cc": "BR",
+"lat": -8.127,
+"lon": -34.923,
+"news": true
+},
+{
+"code": "SDU",
+"icao": "SBRJ",
+"name": "Santos Dumont Airport",
+"city": "Rio de Janeiro",
+"cc": "BR",
+"lat": -22.91,
+"lon": -43.163,
+"news": true
+},
+{
+"code": "RAO",
+"icao": "SBRP",
+"name": "Leite Lopes Airport",
+"city": "Ribeirão Preto",
+"cc": "BR",
+"lat": -21.134,
+"lon": -47.774,
+"news": false
+},
+{
+"code": "NAT",
+"icao": "SBSG",
+"name": "Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves International Airport",
+"city": "Natal",
+"cc": "BR",
+"lat": -5.77,
+"lon": -35.367,
+"news": true
+},
+{
+"code": "SJK",
+"icao": "SBSJ",
+"name": "Professor Urbano Ernesto Stumpf Airport",
+"city": "São José Dos Campos",
+"cc": "BR",
+"lat": -23.229,
+"lon": -45.861,
+"news": false
+},
+{
+"code": "SLZ",
+"icao": "SBSL",
+"name": "Marechal Cunha Machado International Airport",
+"city": "São Luís",
+"cc": "BR",
+"lat": -2.586,
+"lon": -44.235,
+"news": true
+},
+{
+"code": "RIA",
+"icao": "SBSM",
+"name": "Santa Maria Airport",
+"city": "Santa Maria",
+"cc": "BR",
+"lat": -29.711,
+"lon": -53.688,
+"news": false
+},
+{
+"code": "STM",
+"icao": "SBSN",
+"name": "Santarém - Maestro Wilson Fonseca International Airport",
+"city": "Santarém",
+"cc": "BR",
+"lat": -2.422,
+"lon": -54.793,
+"news": false
+},
+{
+"code": "CGH",
+"icao": "SBSP",
+"name": "Congonhas–Deputado Freitas Nobre Airport",
+"city": "São Paulo",
+"cc": "BR",
+"lat": -23.628,
+"lon": -46.655,
+"news": true
+},
+{
+"code": "SJP",
+"icao": "SBSR",
+"name": "Prof. Eribelto Manoel Reino State Airport",
+"city": "São José do Rio Preto",
+"cc": "BR",
+"lat": -20.817,
+"lon": -49.407,
+"news": false
+},
+{
+"code": "SSA",
+"icao": "SBSV",
+"name": "Deputado Luiz Eduardo Magalhães International Airport",
+"city": "Salvador",
+"cc": "BR",
+"lat": -12.909,
+"lon": -38.322,
+"news": true
+},
+{
+"code": "TMT",
+"icao": "SBTB",
+"name": "Trombetas Airport",
+"city": "Oriximiná",
+"cc": "BR",
+"lat": -1.49,
+"lon": -56.397,
+"news": false
+},
+{
+"code": "THE",
+"icao": "SBTE",
+"name": "Senador Petrônio Portela Airport",
+"city": "Teresina",
+"cc": "BR",
+"lat": -5.06,
+"lon": -42.824,
+"news": false
+},
+{
+"code": "TFF",
+"icao": "SBTF",
+"name": "Tefé Airport",
+"city": "Tefé",
+"cc": "BR",
+"lat": -3.383,
+"lon": -64.724,
+"news": false
+},
+{
+"code": "TBT",
+"icao": "SBTT",
+"name": "Tabatinga International Airport",
+"city": "Tabatinga",
+"cc": "BR",
+"lat": -4.256,
+"lon": -69.936,
+"news": false
+},
+{
+"code": "TUR",
+"icao": "SBTU",
+"name": "Tucuruí Airport",
+"city": "Tucuruí",
+"cc": "BR",
+"lat": -3.786,
+"lon": -49.72,
+"news": false
+},
+{
+"code": "SJL",
+"icao": "SBUA",
+"name": "São Gabriel da Cachoeira Airport",
+"city": "São Gabriel da Cachoeira",
+"cc": "BR",
+"lat": -0.148,
+"lon": -66.986,
+"news": false
+},
+{
+"code": "PAV",
+"icao": "SBUF",
+"name": "Paulo Afonso Airport",
+"city": "Paulo Afonso",
+"cc": "BR",
+"lat": -9.401,
+"lon": -38.251,
+"news": false
+},
+{
+"code": "URG",
+"icao": "SBUG",
+"name": "Rubem Berta Airport",
+"city": "Uruguaiana",
+"cc": "BR",
+"lat": -29.782,
+"lon": -57.038,
+"news": false
+},
+{
+"code": "UDI",
+"icao": "SBUL",
+"name": "Ten. Cel. Aviador César Bombonato Airport",
+"city": "Uberlândia",
+"cc": "BR",
+"lat": -18.884,
+"lon": -48.226,
+"news": false
+},
+{
+"code": "UBA",
+"icao": "SBUR",
+"name": "Mário de Almeida Franco Airport",
+"city": "Uberaba",
+"cc": "BR",
+"lat": -19.765,
+"lon": -47.965,
+"news": false
+},
+{
+"code": "BVH",
+"icao": "SBVH",
+"name": "Brigadeiro Camarão Airport",
+"city": "Vilhena",
+"cc": "BR",
+"lat": -12.694,
+"lon": -60.098,
+"news": false
+},
+{
+"code": "VIX",
+"icao": "SBVT",
+"name": "Eurico de Aguiar Salles International Airport",
+"city": "Vitória",
+"cc": "BR",
+"lat": -20.258,
+"lon": -40.285,
+"news": true
+},
+{
+"code": "IZA",
+"icao": "SBZM",
+"name": "Presidente Itamar Franco Airport",
+"city": "Juiz de Fora",
+"cc": "BR",
+"lat": -21.513,
+"lon": -43.173,
+"news": false
+},
+{
+"code": "SCL",
+"icao": "SCEL",
+"name": "Comodoro Arturo Merino Benítez International Airport",
+"city": "Santiago",
+"cc": "CL",
+"lat": -33.39,
+"lon": -70.795,
+"news": true
+},
+{
+"code": "UIO",
+"icao": "SEQM",
+"name": "Mariscal Sucre International Airport",
+"city": "Quito",
+"cc": "EC",
+"lat": -0.125,
+"lon": -78.354,
+"news": true
+},
+{
+"code": "ASU",
+"icao": "SGAS",
+"name": "Silvio Pettirossi International Airport",
+"city": "Asunción",
+"cc": "PY",
+"lat": -25.24,
+"lon": -57.519,
+"news": true
+},
+{
+"code": "BOG",
+"icao": "SKBO",
+"name": "El Dorado International Airport",
+"city": "Bogota",
+"cc": "CO",
+"lat": 4.702,
+"lon": -74.147,
+"news": true
+},
+{
+"code": "LIM",
+"icao": "SPJC",
+"name": "Jorge Chávez International Airport",
+"city": "Lima",
+"cc": "PE",
+"lat": -12.022,
+"lon": -77.114,
+"news": true
+},
+{
+"code": "MVD",
+"icao": "SUMU",
+"name": "Carrasco General Cesáreo L. Berisso International Airport",
+"city": "Ciudad de la Costa",
+"cc": "UY",
+"lat": -34.836,
+"lon": -56.026,
+"news": true
+},
+{
+"code": "AUX",
+"icao": "SWGN",
+"name": "Araguaína Airport",
+"city": "Araguaína",
+"cc": "BR",
+"lat": -7.228,
+"lon": -48.241,
+"news": false
+},
+{
+"code": "BOM",
+"icao": "VABB",
+"name": "Chhatrapati Shivaji Maharaj International Airport",
+"city": "Mumbai",
+"cc": "IN",
+"lat": 19.089,
+"lon": 72.868,
+"news": true
+},
+{
+"code": "HKG",
+"icao": "VHHH",
+"name": "Hong Kong International Airport",
+"city": "Hong Kong",
+"cc": "HK",
+"lat": 22.312,
+"lon": 113.915,
+"news": true
+},
+{
+"code": "DEL",
+"icao": "VIDP",
+"name": "Indira Gandhi International Airport",
+"city": "New Delhi",
+"cc": "IN",
+"lat": 28.556,
+"lon": 77.095,
+"news": true
+},
+{
+"code": "BKK",
+"icao": "VTBS",
+"name": "Suvarnabhumi Airport",
+"city": "Bangkok",
+"cc": "TH",
+"lat": 13.681,
+"lon": 100.747,
+"news": true
+},
+{
+"code": "KUL",
+"icao": "WMKK",
+"name": "Kuala Lumpur International Airport",
+"city": "Sepang",
+"cc": "MY",
+"lat": 2.746,
+"lon": 101.71,
+"news": true
+},
+{
+"code": "SIN",
+"icao": "WSSS",
+"name": "Singapore Changi Airport",
+"city": "Singapore",
+"cc": "SG",
+"lat": 1.35,
+"lon": 103.994,
+"news": true
+},
+{
+"code": "PEK",
+"icao": "ZBAA",
+"name": "Beijing Capital International Airport",
+"city": "Beijing",
+"cc": "CN",
+"lat": 40.077,
+"lon": 116.597,
+"news": true
+},
+{
+"code": "CAN",
+"icao": "ZGGG",
+"name": "Guangzhou Baiyun International Airport",
+"city": "Guangzhou (Huadu)",
+"cc": "CN",
+"lat": 23.392,
+"lon": 113.299,
+"news": true
+},
+{
+"code": "SZX",
+"icao": "ZGSZ",
+"name": "Shenzhen Bao'an International Airport",
+"city": "Shenzhen",
+"cc": "CN",
+"lat": 22.639,
+"lon": 113.803,
+"news": true
+},
+{
+"code": "PVG",
+"icao": "ZSPD",
+"name": "Shanghai Pudong International Airport",
+"city": "Shanghai (Pudong)",
+"cc": "CN",
+"lat": 31.143,
+"lon": 121.805,
+"news": true
+}
+],
+"ports": [
+{
+"code": "CNSHA",
+"name": "Shanghai",
+"cc": "CN",
+"lat": 30.62,
+"lon": 122.06,
+"news": true
+},
+{
+"code": "CNNGB",
+"name": "Ningbo-Zhoushan",
+"cc": "CN",
+"lat": 29.93,
+"lon": 121.85,
+"news": true
+},
+{
+"code": "CNSZX",
+"name": "Shenzhen",
+"cc": "CN",
+"lat": 22.57,
+"lon": 114.27,
+"news": false
+},
+{
+"code": "SGSIN",
+"name": "Singapore",
+"cc": "SG",
+"lat": 1.28,
+"lon": 103.85,
+"news": true
+},
+{
+"code": "CNTAO",
+"name": "Qingdao",
+"cc": "CN",
+"lat": 36.0,
+"lon": 120.25,
+"news": false
+},
+{
+"code": "CNCAN",
+"name": "Guangzhou (Nansha)",
+"cc": "CN",
+"lat": 22.75,
+"lon": 113.62,
+"news": false
+},
+{
+"code": "KRPUS",
+"name": "Busan",
+"cc": "KR",
+"lat": 35.13,
+"lon": 129.05,
+"news": true
+},
+{
+"code": "CNTSN",
+"name": "Tianjin",
+"cc": "CN",
+"lat": 38.98,
+"lon": 117.75,
+"news": false
+},
+{
+"code": "HKHKG",
+"name": "Hong Kong",
+"cc": "HK",
+"lat": 22.32,
+"lon": 114.17,
+"news": false
+},
+{
+"code": "NLRTM",
+"name": "Rotterdam",
+"cc": "NL",
+"lat": 51.92,
+"lon": 4.5,
+"news": true
+},
+{
+"code": "AEJEA",
+"name": "Jebel Ali",
+"cc": "AE",
+"lat": 24.98,
+"lon": 55.06,
+"news": true
+},
+{
+"code": "MYPKG",
+"name": "Port Klang (Pelabuhan Klang)",
+"cc": "MY",
+"lat": 3.0,
+"lon": 101.4,
+"news": false
+},
+{
+"code": "BEANR",
+"name": "Antwerpen",
+"cc": "BE",
+"lat": 51.22,
+"lon": 4.42,
+"news": true
+},
+{
+"code": "CNXMN",
+"name": "Xiamen",
+"cc": "CN",
+"lat": 24.45,
+"lon": 118.07,
+"news": false
+},
+{
+"code": "MYTPP",
+"name": "Tanjung Pelepas",
+"cc": "MY",
+"lat": 1.37,
+"lon": 103.55,
+"news": false
+},
+{
+"code": "TWKHH",
+"name": "Kaohsiung",
+"cc": "TW",
+"lat": 22.6,
+"lon": 120.29,
+"news": false
+},
+{
+"code": "DEHAM",
+"name": "Hamburg",
+"cc": "DE",
+"lat": 53.52,
+"lon": 9.93,
+"news": true
+},
+{
+"code": "USLAX",
+"name": "Los Angeles",
+"cc": "US",
+"lat": 34.05,
+"lon": -118.25,
+"news": false
+},
+{
+"code": "USLGB",
+"name": "Long Beach",
+"cc": "US",
+"lat": 33.77,
+"lon": -118.18,
+"news": false
+},
+{
+"code": "USNYC",
+"name": "New York",
+"cc": "US",
+"lat": 40.7,
+"lon": -74.0,
+"news": false
+},
+{
+"code": "MAPTM",
+"name": "Tanger Med",
+"cc": "MA",
+"lat": 35.88,
+"lon": -5.5,
+"news": false
+},
+{
+"code": "ESVLC",
+"name": "Valencia",
+"cc": "ES",
+"lat": 39.44,
+"lon": -0.32,
+"news": true
+},
+{
+"code": "ESALG",
+"name": "Algeciras",
+"cc": "ES",
+"lat": 36.13,
+"lon": -5.43,
+"news": false
+},
+{
+"code": "LKCMB",
+"name": "Colombo",
+"cc": "LK",
+"lat": 6.92,
+"lon": 79.85,
+"news": false
+},
+{
+"code": "VNSGN",
+"name": "Ho Chi Minh City",
+"cc": "VN",
+"lat": 10.77,
+"lon": 106.67,
+"news": false
+},
+{
+"code": "THLCH",
+"name": "Laem Chabang",
+"cc": "TH",
+"lat": 13.08,
+"lon": 100.88,
+"news": false
+},
+{
+"code": "GRPIR",
+"name": "Piraeus",
+"cc": "GR",
+"lat": 37.93,
+"lon": 23.62,
+"news": false
+},
+{
+"code": "PAONX",
+"name": "Colón",
+"cc": "PA",
+"lat": 9.35,
+"lon": -79.87,
+"news": false
+},
+{
+"code": "PAMIT",
+"name": "Manzanillo (Panamá)",
+"cc": "PA",
+"lat": 9.37,
+"lon": -79.88,
+"news": false
+},
+{
+"code": "COCTG",
+"name": "Cartagena",
+"cc": "CO",
+"lat": 10.39,
+"lon": -75.53,
+"news": false
+},
+{
+"code": "JPTYO",
+"name": "Tokyo",
+"cc": "JP",
+"lat": 35.68,
+"lon": 139.75,
+"news": false
+},
+{
+"code": "JPYOK",
+"name": "Yokohama",
+"cc": "JP",
+"lat": 35.45,
+"lon": 139.65,
+"news": false
+},
+{
+"code": "INNSA",
+"name": "Nhava Sheva",
+"cc": "IN",
+"lat": 18.95,
+"lon": 72.95,
+"news": false
+},
+{
+"code": "EGPSD",
+"name": "Port Said",
+"cc": "EG",
+"lat": 31.26,
+"lon": 32.3,
+"news": false
+},
+{
+"code": "TRMER",
+"name": "Mersin",
+"cc": "TR",
+"lat": 36.72,
+"lon": 34.63,
+"news": false
+},
+{
+"code": "ITGOA",
+"name": "Genova",
+"cc": "IT",
+"lat": 44.42,
+"lon": 8.95,
+"news": true
+},
+{
+"code": "ITSPE",
+"name": "La Spezia",
+"cc": "IT",
+"lat": 44.12,
+"lon": 9.83,
+"news": true
+},
+{
+"code": "ITGIT",
+"name": "Gioia Tauro",
+"cc": "IT",
+"lat": 38.42,
+"lon": 15.9,
+"news": false
+},
+{
+"code": "ESBCN",
+"name": "Barcelona",
+"cc": "ES",
+"lat": 41.34,
+"lon": 2.16,
+"news": false
+},
+{
+"code": "PTLIS",
+"name": "Lisboa",
+"cc": "PT",
+"lat": 38.72,
+"lon": -9.13,
+"news": true
+},
+{
+"code": "PTSIE",
+"name": "Sines",
+"cc": "PT",
+"lat": 37.95,
+"lon": -8.87,
+"news": false
+},
+{
+"code": "PTLEI",
+"name": "Leixões",
+"cc": "PT",
+"lat": 41.18,
+"lon": -8.68,
+"news": false
+},
+{
+"code": "FRLEH",
+"name": "Le Havre",
+"cc": "FR",
+"lat": 49.5,
+"lon": 0.1,
+"news": false
+},
+{
+"code": "FRFOS",
+"name": "Fos-sur-Mer",
+"cc": "FR",
+"lat": 43.43,
+"lon": 4.93,
+"news": false
+},
+{
+"code": "GBFXT",
+"name": "Felixstowe",
+"cc": "GB",
+"lat": 51.95,
+"lon": 1.32,
+"news": false
+},
+{
+"code": "GBSOU",
+"name": "Southampton",
+"cc": "GB",
+"lat": 50.9,
+"lon": -1.43,
+"news": false
+},
+{
+"code": "DEBRV",
+"name": "Bremerhaven",
+"cc": "DE",
+"lat": 53.53,
+"lon": 8.6,
+"news": false
+},
+{
+"code": "PLGDN",
+"name": "Gdansk",
+"cc": "PL",
+"lat": 54.4,
+"lon": 18.67,
+"news": false
+},
+{
+"code": "BRSSZ",
+"name": "Santos",
+"cc": "BR",
+"lat": -23.93,
+"lon": -46.32,
+"news": true
+},
+{
+"code": "BRPNG",
+"name": "Paranaguá",
+"cc": "BR",
+"lat": -25.5,
+"lon": -48.52,
+"news": true
+},
+{
+"code": "BRITJ",
+"name": "Itajaí",
+"cc": "BR",
+"lat": -26.9,
+"lon": -48.65,
+"news": true
+},
+{
+"code": "BRNVT",
+"name": "Navegantes",
+"cc": "BR",
+"lat": -26.88,
+"lon": -48.63,
+"news": true
+},
+{
+"code": "BRIOA",
+"name": "Itapoá",
+"cc": "BR",
+"lat": -26.0,
+"lon": -48.6,
+"news": true
+},
+{
+"code": "BRRIG",
+"name": "Rio Grande",
+"cc": "BR",
+"lat": -32.05,
+"lon": -52.08,
+"news": true
+},
+{
+"code": "BRRIO",
+"name": "Rio de Janeiro",
+"cc": "BR",
+"lat": -22.87,
+"lon": -43.22,
+"news": true
+},
+{
+"code": "BRSPB",
+"name": "Itaguaí",
+"cc": "BR",
+"lat": -22.93,
+"lon": -43.83,
+"news": true
+},
+{
+"code": "BRSUA",
+"name": "Suape / Ipojuca",
+"cc": "BR",
+"lat": -8.4,
+"lon": -34.97,
+"news": true
+},
+{
+"code": "BRSSA",
+"name": "Salvador",
+"cc": "BR",
+"lat": -13.0,
+"lon": -38.48,
+"news": true
+},
+{
+"code": "BRPEC",
+"name": "Pecém / São Gonçalo do Amarante",
+"cc": "BR",
+"lat": -3.55,
+"lon": -38.82,
+"news": true
+},
+{
+"code": "BRVIX",
+"name": "Vitória",
+"cc": "BR",
+"lat": -20.32,
+"lon": -40.32,
+"news": true
+},
+{
+"code": "BRMAO",
+"name": "Manaus",
+"cc": "BR",
+"lat": -3.13,
+"lon": -60.02,
+"news": true
+},
+{
+"code": "BRVDC",
+"name": "Vila do Conde / Barcarena",
+"cc": "BR",
+"lat": -1.53,
+"lon": -48.75,
+"news": true
+},
+{
+"code": "UYMVD",
+"name": "Montevideo",
+"cc": "UY",
+"lat": -34.9,
+"lon": -56.21,
+"news": true
+},
+{
+"code": "ARBUE",
+"name": "Buenos Aires",
+"cc": "AR",
+"lat": -34.58,
+"lon": -58.67,
+"news": true
+},
+{
+"code": "CLSAI",
+"name": "San Antonio",
+"cc": "CL",
+"lat": -33.6,
+"lon": -71.6,
+"news": false
+},
+{
+"code": "CLVAP",
+"name": "Valparaiso",
+"cc": "CL",
+"lat": -33.03,
+"lon": -71.63,
+"news": false
+},
+{
+"code": "PECLL",
+"name": "Callao",
+"cc": "PE",
+"lat": -12.05,
+"lon": -77.13,
+"news": false
+},
+{
+"code": "ECGYE",
+"name": "Guayaquil",
+"cc": "EC",
+"lat": -2.17,
+"lon": -79.9,
+"news": false
+},
+{
+"code": "MXZLO",
+"name": "Manzanillo",
+"cc": "MX",
+"lat": 19.05,
+"lon": -104.3,
+"news": false
+},
+{
+"code": "MXVER",
+"name": "Veracruz",
+"cc": "MX",
+"lat": 19.2,
+"lon": -96.08,
+"news": false
+},
+{
+"code": "USSAV",
+"name": "Savannah",
+"cc": "US",
+"lat": 32.08,
+"lon": -81.09,
+"news": true
+},
+{
+"code": "USHOU",
+"name": "Houston",
+"cc": "US",
+"lat": 29.75,
+"lon": -95.35,
+"news": false
+},
+{
+"code": "USCHS",
+"name": "Charleston",
+"cc": "US",
+"lat": 32.78,
+"lon": -79.92,
+"news": false
+},
+{
+"code": "USORF",
+"name": "Norfolk",
+"cc": "US",
+"lat": 36.9,
+"lon": -76.31,
+"news": false
+},
+{
+"code": "USMIA",
+"name": "Miami",
+"cc": "US",
+"lat": 25.77,
+"lon": -80.16,
+"news": false
+},
+{
+"code": "USOAK",
+"name": "Oakland",
+"cc": "US",
+"lat": 37.8,
+"lon": -122.31,
+"news": false
+},
+{
+"code": "USSEA",
+"name": "Seattle",
+"cc": "US",
+"lat": 47.58,
+"lon": -122.35,
+"news": false
+},
+{
+"code": "CAVAN",
+"name": "Vancouver",
+"cc": "CA",
+"lat": 49.29,
+"lon": -123.09,
+"news": false
+},
+{
+"code": "CAMTR",
+"name": "Montreal",
+"cc": "CA",
+"lat": 45.56,
+"lon": -73.52,
+"news": false
+},
+{
+"code": "ZADUR",
+"name": "Durban",
+"cc": "ZA",
+"lat": -29.85,
+"lon": 31.02,
+"news": false
+},
+{
+"code": "ZACPT",
+"name": "Cape Town",
+"cc": "ZA",
+"lat": -33.92,
+"lon": 18.42,
+"news": false
+},
+{
+"code": "NGAPP",
+"name": "Apapa",
+"cc": "NG",
+"lat": 6.44,
+"lon": 3.37,
+"news": false
+},
+{
+"code": "KEMBA",
+"name": "Mombasa",
+"cc": "KE",
+"lat": -4.06,
+"lon": 39.66,
+"news": false
+},
+{
+"code": "AUMEL",
+"name": "Melbourne",
+"cc": "AU",
+"lat": -37.82,
+"lon": 144.97,
+"news": false
+},
+{
+"code": "AUSYD",
+"name": "Sydney",
+"cc": "AU",
+"lat": -33.85,
+"lon": 151.2,
+"news": false
+},
+{
+"code": "IDJKT",
+"name": "Jakarta, Java",
+"cc": "ID",
+"lat": -6.13,
+"lon": 106.83,
+"news": false
+},
+{
+"code": "PHMNL",
+"name": "Manila",
+"cc": "PH",
+"lat": 14.6,
+"lon": 120.95,
+"news": false
+}
+]
+}

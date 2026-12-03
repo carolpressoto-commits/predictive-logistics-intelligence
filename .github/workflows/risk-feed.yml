@@ -1,0 +1,39 @@
+# Feed de riscos ao vivo dos gateways (clima, METAR, notícias, alertas de desastre).
+# Roda a cada 3 horas, grava prototype/data/live-risk.json no main e republica o site.
+name: Risk feed
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/risk-trigger']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: risk-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install httpx
+      - name: Coletar riscos
+        working-directory: backend
+        run: python -m app.collectors.risk_feed --out ../prototype/data/live-risk.json
+      - name: Gravar e republicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototype/data/live-risk.json
+          git commit -m "Feed de riscos $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git pull --rebase -q && git push
+          gh workflow run pages.yml --ref main
