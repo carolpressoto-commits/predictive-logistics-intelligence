@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-03",
+  "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
+  "alerts": [
+    {
+      "code": "GRU",
+      "kind": "air",
+      "lv": 2,
+      "title": "Terminal de cargas com backlog após operação da Polícia Federal (18 a 22/11)",
+      "detail": "Em 30/11 ainda havia backlog substancial a processar; a GRU Airport recomendou desviar importações de carga seca quando possível. Carga geral é a mais afetada; perecíveis têm prioridade.",
+      "dwell_d": 3,
+      "dwell_basis": "premissa baseada em relatos de caminhões esperando dias para descarregar e de atraso na entrega de importações já liberadas",
+      "since": "2026-11-18",
+      "verified": "2026-12-03",
+      "review_by": "2026-12-10",
+      "sources": [
+        {
+          "name": "Kuehne+Nagel",
+          "date": "2026-11-30",
+          "url": "https://mykn.kuehne-nagel.com/news/article/airfreight-operations-disrupted-at-30-11-2026"
+        },
+        {
+          "name": "The Loadstar",
+          "date": "2026-11-25",
+          "url": "https://theloadstar.com/brazils-biggest-air-cargo-gateway-hit-by-backlog-as-trucks-wait-days-to-unload/"
+        },
+        {
+          "name": "Air Cargo News",
+          "date": "2026-11-25",
+          "url": "https://www.aircargonews.net/cargo-airport/2026/11/guarulhos-international-cargo-operations-disrupted-after-police-operation/"
+        }
+      ]
+    }
+  ]
+}

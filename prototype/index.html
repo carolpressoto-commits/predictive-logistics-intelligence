@@ -339,6 +339,7 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
 @media(max-width:700px){.pcform,.pchero{grid-template-columns:1fr}.pckpis{grid-template-columns:1fr 1fr}.pckpis>div:last-child{grid-column:1/-1}}
 .pgtabs{display:inline-flex;border:1px solid var(--line2);border-radius:2px;margin-bottom:10px}.pgtabs button{background:none;border:0;color:inherit;font:inherit;font-size:14px;padding:8px 14px;cursor:pointer}.pgtabs button.on{background:var(--y);color:#03211d;font-weight:700}html[data-theme=light] .pgtabs button.on{color:#fff}
 .pgclih{display:flex;align-items:center;gap:10px;margin-bottom:6px}.pgsaved{color:var(--y)}.pgnew{margin-left:auto;background:none;border:1px solid var(--line2);border-radius:2px;color:inherit;font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}.pgnew:hover{border-color:var(--y)}
+.pgbk{color:#e05a4f;font-weight:700}
 .pgcli{display:flex;flex-direction:column;gap:8px;margin-top:8px;margin-bottom:4px}.pgcli .inp{height:44px!important;min-height:0!important;box-sizing:border-box;font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;font-size:15px}.pghist{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pghist .hl{color:var(--mute);font-size:12.5px;margin-right:2px}.pghist button.hc{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 10px;border:1px solid var(--line);border-radius:2px;background:transparent;color:inherit;font:inherit;cursor:pointer;max-width:320px;text-align:left}.pghist button.hc:hover,.pghist button.hc:focus-visible{border-color:var(--y)}.pghist .hc b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}.pghist .hc span{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}.pghist .hx{border:0;background:none;color:var(--mute);cursor:pointer;font-size:12px;text-decoration:underline}
 .pgform{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:end;margin-top:8px}.pgform textarea{width:100%;resize:vertical;font:inherit;font-size:15px;line-height:1.45}
 .pgmode{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.pgmode legend{margin-bottom:6px}.pgmode label{display:flex;align-items:center;gap:6px;padding:0 12px;min-height:44px;border:1px solid var(--line2);border-radius:2px;cursor:pointer}.pgmode label:has(input:checked){border-color:var(--y);color:var(--yt)}
@@ -1541,17 +1542,18 @@ function pgWait(x){const c=pgCalls(x);return c==null?0:3.5*Math.max(0,1-c/20);}
 function pgBR(mode){return mode==='air'?GPA.filter(a=>a.cc==='BR'&&INTL_AIR.has(a.code)).map(a=>({...a,d:0,tag:'internacional'})):GPP.filter(p=>MAJOR.has(p.code)&&p.code.startsWith('BR')).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:0,tag:'porto de contêiner'}));}
 function pgCombos(o,d,mode,onlyH){const OG=pgNear(o.c,mode),DG=d.any?pgBR(mode):pgNear(d.c,mode),out=[];
   for(const a of OG)for(const b of DG){if(a.code===b.code)continue;let main,geo,dist;
-    if(mode==='air'){dist=km(a.c,b.c);main=dist/PRM.airKmh/24+2*PRM.airD;const it=d3.geoInterpolate(a.c,b.c);geo=d3.range(0,1.0001,.04).map(it);}
-    else{const s=pgSeaLeg(a.code,b.code);if(!s)continue;dist=s.nm*1.852;main=s.nm/PRM.seaKn/24+2*PRM.portD+pgWait(a)+pgWait(b);geo=[a.c,...s.g.slice(1,-1),b.c];}
+    if(mode==='air'){dist=km(a.c,b.c);main=dist/PRM.airKmh/24+2*PRM.airD+pgDwell(a)+pgDwell(b);const it=d3.geoInterpolate(a.c,b.c);geo=d3.range(0,1.0001,.04).map(it);}
+    else{const s=pgSeaLeg(a.code,b.code);if(!s)continue;dist=s.nm*1.852;main=s.nm/PRM.seaKn/24+2*PRM.portD+pgWait(a)+pgWait(b)+pgDwell(a)+pgDwell(b);geo=[a.c,...s.g.slice(1,-1),b.c];}
     const r1=roadDays(a.d),r2=d.any?0:roadDays(b.d);out.push({a,b,r1,r2,main,dist,geo,tot:r1+main+r2,rkm:a.d*PRM.roadF});}
   if(mode!=='air'){const rl=[];RAIL.map(H=>({H,k:km(o.c,H.c)})).filter(x=>onlyH?x.H===onlyH:x.k<=300).forEach(({H,k})=>H.ports.forEach(pc=>{const a0=GPP.find(p=>p.code===pc);if(!a0)return;const rk=km(H.c,a0.c);if(rk<400)return;
       const a={...a0,n:a0.n.split(' = ')[0].replace(/ Pt$/,''),d:km(o.c,a0.c),tag:'porto de contêiner'};
-      for(const b of DG){if(a.code===b.code)continue;const s=pgSeaLeg(a.code,b.code);if(!s)continue;const main=s.nm/PRM.seaKn/24+2*PRM.portD+pgWait(a)+pgWait(b),rr=roadDays(k),rd=railDays(rk),r1=rr+rd,r2=d.any?0:roadDays(b.d);
+      for(const b of DG){if(a.code===b.code)continue;const s=pgSeaLeg(a.code,b.code);if(!s)continue;const main=s.nm/PRM.seaKn/24+2*PRM.portD+pgWait(a)+pgWait(b)+pgDwell(a)+pgDwell(b),rr=roadDays(k),rd=railDays(rk),r1=rr+rd,r2=d.any?0:roadDays(b.d);
         rl.push({a,b,r1,rr,rd,rail:{H,km:rk*PRM.railF},r2,main,dist:s.nm*1.852,geo:[a.c,...s.g.slice(1,-1),b.c],tot:r1+main+r2,rkm:k*PRM.roadF});}}));
     rl.sort((x,y)=>x.tot-y.tot);if(onlyH)out.push(...rl);else{const seenR=new Set();rl.forEach(c=>{if(seenR.size<2&&!seenR.has(c.rail.H.n)){seenR.add(c.rail.H.n);out.push(c);}});}}
   const direct=d.any?1e9:km(o.c,d.c);if(direct<2500)out.push({road:true,dist:direct*PRM.roadF,r1:roadDays(direct),r2:0,main:0,tot:roadDays(direct),geo:[o.c,d.c]});
   if(onlyH)return {OG,DG,list:out.filter(c=>c.rail).sort((x,y)=>x.tot-y.tot).slice(0,6)};
   out.sort((x,y)=>x.tot-y.tot);const list=out.slice(0,6),br=out.find(c=>c.rail);if(br&&!list.includes(br))list[5]=br;
+  if(!d.any&&DG[0]){const nd=out.find(c=>!c.road&&c.b.code===DG[0].code);if(nd&&!list.includes(nd))list[list[5]===br&&br?4:5]=nd;}
   return {OG,DG,list:list.sort((x,y)=>x.tot-y.tot)};}
 const pgVia=c=>c.rail?' (trem via '+c.rail.H.n+')':'';
 /* --- address rows --- */
@@ -1596,7 +1598,7 @@ function pgRender(keep){const air=pgMode==='air',G=air?'aeroporto':'porto';
     return `<button type="button" class="pgr${j===r.sel?' on':''}${isRec?' isrec':''}${j===0?' isfast':''}" data-a="${i}" data-c="${j}" aria-pressed="${j===r.sel}">
       <span class="pgr1"><b>${c.road?'Rodoviário direto':esc(pgLab(c.a))+' → '+esc(pgLab(c.b))}</b>${c.rail?'<span class="pill rl">intermodal rail</span>':''}${j===0?'<span class="pill g">mais rápida</span>':''}${j===r.rec?'<span class="pill rec">recomendada</span>':''}<span class="mono pgt">${n1(c.tot)} d</span></span>${c.ev&&c.ev.some(o=>o.lv>0)?`<span class="small pgevs">${c.ev.filter(o=>o.lv>0).slice(0,2).map(o=>esc(o.t)).join(' · ')}</span>`:''}
       <span class="pgbar">${segs.map(([k,v])=>`<i class="sg-${k}" style="width:${(v/c.tot*100).toFixed(1)}%"></i>`).join('')}</span>
-      <span class="small muted">${c.road?Math.round(c.dist).toLocaleString('pt-BR')+' km de estrada (estimado)':`${c.rail?`caminhão até ${esc(c.rail.H.n)} ${dd(c.rr)} · trem até ${esc(pgLab(c.a))} ${dd(c.rd)}`:'coleta '+dd(c.r1)} · ${air?'voo':'navegação'} + operação ${dd(c.main)}${!air&&(pgWait(c.a)+pgWait(c.b))>=.1?` (inclui ${dd(pgWait(c.a)+pgWait(c.b))} de espera por navio)`:''} · entrega ${dd(c.r2)}`}</span></button>`;};
+      <span class="small muted">${c.road?Math.round(c.dist).toLocaleString('pt-BR')+' km de estrada (estimado)':`${c.rail?`caminhão até ${esc(c.rail.H.n)} ${dd(c.rr)} · trem até ${esc(pgLab(c.a))} ${dd(c.rd)}`:'coleta '+dd(c.r1)} · ${air?'voo':'navegação'} + operação ${dd(c.main)}${!air&&(pgWait(c.a)+pgWait(c.b))>=.1?` (inclui ${dd(pgWait(c.a)+pgWait(c.b))} de espera por navio)`:''}${[c.a,c.b].filter(x=>pgDwell(x)).map(x=>` <b class="pgbk">+${dd(pgDwell(x))} de backlog em ${esc(pgLab(x))}</b>`).join('')} · entrega ${dd(c.r2)}`}</span></button>`;};
   pgRes.forEach(r=>{if(r.cb&&r.cb.list.length)r.rec=pgBestScenario(r);});
   const card=(r,i)=>{if(!r.g)return `<div class="pgaddr"><div class="row" style="gap:8px"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div><p class="small" style="margin:4px 0 0 26px">Endereço não encontrado. Tente cidade e país, CEP ou coordenadas.</p></div>`;
     return `<div class="pgaddr${i===pgAct?' act':''}"><div class="row" style="gap:8px;align-items:baseline"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div>
@@ -1691,7 +1693,11 @@ async function pgPw(p){if(pwCache[p.code])return pwCache[p.code];const iso=PW_IS
   return pwCache[p.code]={name:f[0].portname,last,chg:base?Math.round((last/base-1)*100):null,asof:new Date(f[f.length-1].date)};}
 /* --- recommended route + ALL monitored risks for the active address --- */
 let RISKF=null,riskfP=null;
-function pgRiskFeed(){if(riskfP)return riskfP;riskfP=fetch('data/live-risk.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>RISKF=j).catch(()=>null);return riskfP;}
+let OPS={},OPSAT=null;
+function pgRiskFeed(){if(riskfP)return riskfP;riskfP=Promise.all([fetch('data/live-risk.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>RISKF=j).catch(()=>null),
+    fetch('data/ops-alerts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){OPSAT=j.updated;(j.alerts||[]).forEach(a=>{(OPS[a.code]=OPS[a.code]||[]).push(a);});}}).catch(()=>null)]).then(()=>RISKF);return riskfP;}
+const pgOpsOn=a=>{const t=new Date();t.setHours(0,0,0,0);return D(a.review_by)>=t;};
+function pgDwell(x){return (OPS[x.code]||[]).filter(pgOpsOn).reduce((m,a)=>Math.max(m,a.dwell_d||0),0);}
 const CHOKE=[{n:'Canal de Suez',c:[32.5,30.2]},{n:'Estreito de Bab-el-Mandeb (Mar Vermelho)',c:[43.4,12.6]},{n:'Canal do Panamá',c:[-79.7,9.1]},{n:'Estreito de Malaca',c:[100.5,3.0]},{n:'Estreito de Gibraltar',c:[-5.6,35.95]},{n:'Cabo da Boa Esperança',c:[18.5,-34.6]},{n:'Estreito de Ormuz',c:[56.4,26.5]}];
 function pgChoke(geo){return CHOKE.filter(k=>geo.some(p=>km(p,k.c)<350));}
 const fdt2=s=>{if(!s)return'';const d=new Date(/^\d{14}$/.test(s)?s.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/,'$1-$2-$3T$4:$5:$6Z'):(/Z$|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z'));return isNaN(d)?s:fd(d)+' '+String(d.getUTCHours()).padStart(2,'0')+'h UTC';};
@@ -1699,17 +1705,21 @@ async function pgLiveWx(x){try{const j=await fetch(`https://api.open-meteo.com/v
   const h=j.hourly||{},f=[];const i1=(h.weather_code||[]).findIndex(c=>c>=95);if(i1>=0)f.push({lv:2,t:'Trovoada prevista',when:h.time[i1]});const g=Math.max(...(h.wind_gusts_10m||[0]));if(g>=34)f.push({lv:2,t:`Rajadas até ${Math.round(g)} nós`});else if(g>=25)f.push({lv:1,t:`Rajadas até ${Math.round(g)} nós`});
   const p=Math.max(...(h.precipitation||[0]));if(p>=8)f.push({lv:1,t:`Chuva forte (até ${Math.round(p)} mm/h)`});return {flags:f,live:true};}catch(e){return null;}}
 const BR_AIR={GRU:'Guarulhos',VCP:'Viracopos',GIG:'Galeão',SDU:'Santos Dumont',CNF:'Confins',CGH:'Congonhas',POA:'Salgado Filho',CWB:'Afonso Pena',FLN:'Hercílio Luz',REC:'Guararapes',SSA:'aeroporto de Salvador',FOR:'aeroporto de Fortaleza',BSB:'aeroporto de Brasília',MAO:'aeroporto de Manaus',VIX:'aeroporto de Vitória',NVT:'aeroporto de Navegantes',JOI:'aeroporto de Joinville'};
-const N_PT='(fechado OR fechamento OR greve OR paralisação OR atrasos OR suspensos OR interditado OR congestionamento OR fila OR acidente OR apagão OR temporal)',N_EN='(closed OR closure OR strike OR delays OR suspended OR disruption OR shutdown OR congestion OR outage OR accident OR storm)';
+const N_PT='(fechado OR fechamento OR greve OR paralisação OR atrasos OR suspensos OR interditado OR congestionamento OR fila OR acidente OR apagão OR temporal OR backlog OR acúmulo OR embargo OR "operação padrão")',N_EN='(closed OR closure OR strike OR delays OR suspended OR disruption OR shutdown OR congestion OR outage OR accident OR storm OR backlog OR embargo)';
 function pgNewsQ(x,air){const br=(air?x.cc:x.code.slice(0,2))==='BR';if(air){if(BR_AIR[x.code])return BR_AIR[x.code].startsWith('aeroporto')?`"${BR_AIR[x.code]}" ${N_PT}`:`"${BR_AIR[x.code]}" (aeroporto OR voos OR cargas) ${N_PT}`;const c=(x.city||'').split('/')[0].trim();return br?`"aeroporto de ${c}" ${N_PT}`:`"${c} airport" ${N_EN}`;}
   return br?`"porto de ${x.n}" ${N_PT}`:`"port of ${x.n}" ${N_EN}`;}
 let gdeltQ=Promise.resolve(),gdeltLast=0;const gdeltCache={};
 function pgGdelt(x,air){const k=(air?'a':'p')+x.code;if(gdeltCache[k])return gdeltCache[k];
   const p=gdeltQ.then(async()=>{const w=6000-(Date.now()-gdeltLast);if(w>0)await pgSleep(w);gdeltLast=Date.now();
-    const u='https://api.gdeltproject.org/api/v2/doc/doc?'+new URLSearchParams({query:pgNewsQ(x,air),mode:'artlist',maxrecords:'5',format:'json',timespan:'72h',sort:'DateDesc'});
+    const u='https://api.gdeltproject.org/api/v2/doc/doc?'+new URLSearchParams({query:pgNewsQ(x,air),mode:'artlist',maxrecords:'5',format:'json',timespan:'14d',sort:'DateDesc'});
     const r=await fetch(u);const t=await r.text();if(!r.ok||t[0]!=='{')throw new Error('gdelt');const j=JSON.parse(t);return {items:(j.articles||[]).map(a=>({title:a.title,url:a.url,src:a.domain,date:a.seendate})),live:true};});
   gdeltQ=p.catch(()=>null);gdeltCache[k]=p.catch(()=>null);return gdeltCache[k];}
 async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code],out=[],name=pgLab(x),at=RISKF&&RISKF.generated_at,S=RISKF&&RISKF.sources||{};
   const src=(k,extra)=>`${S[k]?S[k].name:k}${extra?' · '+extra:''}${at?' · coletado '+fdt2(at):''}`;
+  // alertas operacionais curados (fonte, data e validade)
+  (OPS[x.code]||[]).forEach(a=>{const on=pgOpsOn(a),news=(a.sources||[]).map(z=>({url:z.url,title:z.name+(z.date?' · '+z.date.split('-').reverse().join('/'):''),src:'',date:''}));
+    out.push(on?{lv:a.lv,cat:'Operação',t:`${name}: ${a.title}`,d:`${a.detail}${a.dwell_d?` Impacto estimado na rota: +${a.dwell_d} d de carga parada no terminal (${a.dwell_basis||'premissa'}).`:''} Verificado em ${a.verified.split('-').reverse().join('/')}; reconfirmar até ${a.review_by.split('-').reverse().join('/')}.`,news,src:'alerta operacional curado'}
+      :{lv:-1,cat:'Operação',t:`${name}: alerta de ${a.since.split('-').reverse().join('/')} vencido, reconfirmar situação`,d:a.title,news,src:'alerta operacional curado'});});
   // clima
   let wx=F&&F.weather;if(!wx){const lw=await pgLiveWx(x);if(lw)wx=lw;}
   if(wx){if(wx.flags.length)wx.flags.forEach(f=>out.push({lv:f.lv,cat:'Clima',t:`${name}: ${f.t}`,d:f.when?'a partir de '+fdt2(f.when):'próximas 72 h',src:wx.live?'Open-Meteo · ao vivo':src('weather')}));
@@ -1722,8 +1732,8 @@ async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gate
     out.push({lv:-1,cat:'Operação',t:`${name}: NOTAMs e restrições operacionais`,d:'Ainda não monitorado: fechamento de pista, obras, restrição de horário. Integração com NOTAM exige chave (FAA ou DECEA).'});}
   // notícias
   let n=F&&F.news;if(!n||(!n.items.length&&RISKF&&RISKF.status&&RISKF.status.news&&(RISKF.status.news.errors||[]).some(e=>e.startsWith(x.code+':')))){const ln=await pgGdelt(x,air);if(ln)n=ln;}
-  if(n){if(n.items.length)out.push({lv:1,cat:'Notícias',t:`${name}: ${n.items.length} notícia${n.items.length>1?'s':''} sobre interrupção nas últimas 72 h`,d:'',news:n.items.slice(0,3),src:n.live?'GDELT · consulta ao vivo':src('news')});
-      else out.push({lv:0,cat:'Notícias',t:`${name}: nenhuma notícia de interrupção nas últimas 72 h`,d:'',src:n.live?'GDELT · consulta ao vivo':src('news')});}
+  if(n){if(n.items.length)out.push({lv:1,cat:'Notícias',t:`${name}: ${n.items.length} notícia${n.items.length>1?'s':''} sobre interrupção nos últimos 14 dias`,d:'',news:n.items.slice(0,3),src:n.live?'GDELT · consulta ao vivo':src('news')});
+      else out.push({lv:0,cat:'Notícias',t:`${name}: nenhuma notícia de interrupção nos últimos 14 dias`,d:'',src:n.live?'GDELT · consulta ao vivo':src('news')});}
   else out.push({lv:-1,cat:'Notícias',t:`${name}: notícias não monitoradas`,d:'Não foi possível consultar notícias agora; conferir greves, fechamentos e acidentes.'});
   // desastres naturais
   const g=F&&F.gdacs;if(g&&g.length)g.forEach(e=>out.push({lv:e.level==='red'?2:e.level==='orange'?1:0,cat:'Evento natural',t:`${name}: ${({TC:'ciclone',FL:'inundação',EQ:'terremoto',VO:'vulcão',DR:'seca',WF:'incêndio florestal'})[e.type]||e.type} ${e.name?esc(e.name):''} a ${e.km} km`,d:`alerta ${e.level==='red'?'vermelho':e.level==='orange'?'laranja':'verde'}`,src:src('gdacs')}));
@@ -1904,7 +1914,7 @@ async function pgReportBuild(){const cli=$('#repClient').value.trim()||'Cliente'
     <h3>Riscos da rota recomendada</h3><ul class="rp-r">${sigHtml(x.sig.filter(s=>s.lv>=0).sort((a,b)=>b.lv-a.lv))}${sigHtml(x.sig.filter(s=>s.lv<0))}</ul></section>`).join('')}
   <section class="rp-m"><h2>Metodologia e fontes</h2><p>Tempos estimados para comparar opções; não são schedule nem promessa de prazo. Estrada: distância em linha reta × ${PRM.roadF}, ${PRM.roadKmD} km por dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} dia de handling em cada aeroporto.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta + ${PRM.portD} dia de operação em cada porto + espera por navio conforme a frequência de escalas do porto: 3,5 d × (1 − escalas semanais de porta-contêineres/20), sem espera a partir de 20 escalas por semana; não inclui escalas intermediárias nem transbordo. Opção intermodal (trem) para terminais ferroviários com corredor regular até o porto: ferrovia em linha reta × ${PRM.railF}, ${PRM.railKmD} km por dia + ${PRM.railD} dia de terminal; serviço e cut-off a confirmar com o operador.`}</p>
     <p>Ideal por cenário = dias estimados + penalidades: clima severo previsto (+2 d) ou moderado (+0,5 d); METAR crítico (+2 d) ou IFR (+1 d); notícias de interrupção nas últimas 72 h (+1 d); alerta GDACS laranja ou vermelho (+2 d); queda de 25% ou mais nas escalas do porto (+2 d); ponto de estrangulamento na rota (+0,5 d).</p>
-    <p>Fontes: portos UN/LOCODE; aeroportos OurAirports; rotas marítimas searoute (Eurostat); clima Open-Meteo; METAR aviationweather.gov (NOAA); notícias GDELT; alertas GDACS; atividade portuária IMF PortWatch; geocodificação OpenStreetMap (Nominatim) e ViaCEP. ${RISKF?'Sinais coletados em '+fdt2(RISKF.generated_at)+'.':''}</p></section>`;
+    ${Object.keys(OPS).length?`<p>Alertas operacionais curados (atualizados em ${esc((OPSAT||'').split('-').reverse().join('/'))}): quando um porto ou aeroporto tem backlog documentado em fontes públicas, a estimativa soma os dias de carga parada indicados no alerta (premissa) e cita as fontes.</p>`:''}<p>Fontes: portos UN/LOCODE; aeroportos OurAirports; rotas marítimas searoute (Eurostat); clima Open-Meteo; METAR aviationweather.gov (NOAA); notícias GDELT; alertas GDACS; atividade portuária IMF PortWatch; geocodificação OpenStreetMap (Nominatim) e ViaCEP. ${RISKF?'Sinais coletados em '+fdt2(RISKF.generated_at)+'.':''}</p></section>`;
   // map
   const svg=$('#repMap'),svgF=$('#repMapF');pgDraw(svg);pgDraw(svgF,true);
   btn.disabled=false;btn.textContent='Gerar PDF';$('#repDlg').hidden=true;
