@@ -373,10 +373,30 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
 .pgpinI{background:none;border:0}.pgpinI span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #030c1a;box-shadow:0 2px 6px #0008;font:700 11px var(--mono);color:#030c1a}.pgpinI b{transform:rotate(45deg);font:700 11px var(--mono);color:#030c1a}html[data-theme=light] .pgpinI b{color:#fff}
 .pgdstI{background:none;border:0}.pgdstI span{display:block;width:16px;height:16px;transform:rotate(45deg);background:#2fc6b4;border:2px solid #fff;box-shadow:0 2px 6px #0008}
 .leaflet-container{font-family:var(--mono)}.leaflet-control-attribution{font-size:10px}html[data-theme=light] .leaflet-tooltip.pgtip{background:#ffffffee;color:#0d1b2e;border-color:#0000002a}html[data-theme=light] .leaflet-tooltip.pgtip.on{border-color:#14a394}html[data-theme=light] .pgpinI span{background:#0d1b2e;color:#fff;border-color:#fff}html[data-theme=light] #pgLeaf{background:#e8eef5}
+.pill.n{border-color:var(--line2);color:var(--mute);background:transparent}.pgnews{display:grid;gap:4px;margin:4px 0}.pgnews a{color:var(--yt);text-decoration:none}.pgnews a:hover{text-decoration:underline}.pgrisk li>span:last-child .ev{margin-top:2px}
+.lnk{background:none;border:0;color:var(--yt);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.repdlg{position:fixed;inset:0;z-index:60;background:#000a;display:grid;place-items:center;padding:16px}.repdlg[hidden]{display:none}.repbox{background:var(--panel);border:1px solid var(--line2);border-radius:2px;max-width:560px;width:100%;padding:20px;display:grid;gap:6px;max-height:92vh;overflow:auto}
+.replogos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.replogos>div{display:grid;gap:4px}.repup{display:grid;place-items:center;min-height:90px;border:1px dashed var(--line2);border-radius:2px;cursor:pointer;position:relative;padding:8px}.repup input{position:absolute;inset:0;opacity:0;cursor:pointer}.repup img{max-height:60px;max-width:100%}.repup img:not([hidden])+span{display:none}
+#report{display:none}
+@media print{@page{size:A4;margin:14mm}body.printing>*{display:none!important}body.printing>#report{display:block!important}
+#report{font:10.5pt/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0d1b2e;background:#fff}#report h1{font-size:22pt;margin:2px 0 4px}#report h2{font-size:13pt;margin:0 0 8px;border-bottom:1.5px solid #14a394;padding-bottom:3px}#report h3{font-size:10.5pt;margin:10px 0 4px}
+#report section{margin-top:16px;break-inside:auto}.rp-d{break-before:page}.rp-h{display:flex;flex-direction:column;gap:10px;border-bottom:3px solid #0d1b2e;padding-bottom:10px}.rp-logos{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:10px}.rp-logos img{max-height:46px;max-width:45%}
+.rp-k{font-size:9pt;letter-spacing:.04em;color:#14a394;font-weight:700}.rp-s,#report td span{color:#5a6a82;font-size:9pt}.rp-t{width:100%;border-collapse:collapse;font-size:9.5pt}.rp-t th{text-align:left;background:#eef2f7;padding:5px 6px;font-size:8.5pt}.rp-t td{padding:5px 6px;border-bottom:1px solid #d5e0f0;vertical-align:top}.rp-t tr.on td{background:#e6f7f4;font-weight:600}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rp-r{padding-left:0;list-style:none;margin:0;display:grid;gap:4px}.rp-r li{padding:4px 8px;border-left:3px solid #c9d6ea;font-size:9.5pt}.rp-r li span{display:block;color:#5a6a82;font-size:8.5pt}.rp-r li.l2{border-color:#e5484d}.rp-r li.l1{border-color:#e8a200}.rp-r li.l0{border-color:#14a394}.rp-r li.ln{border-color:#9aa7b8}
+.rp-map svg{width:100%;height:auto;border:1px solid #d5e0f0}.rp-m p{font-size:8.5pt;color:#3c4c63}}
 </style>
 <script>try{const t=localStorage.getItem("dli-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
+<div class="repdlg" id="repDlg" hidden role="dialog" aria-modal="true" aria-labelledby="repT"><div class="repbox"><h3 id="repT">Relatório em PDF para o cliente</h3>
+<label class="f" for="repClient">Cliente</label><input id="repClient" class="inp" placeholder="Nome do cliente">
+<label class="f" for="repBy">Preparado por</label><input id="repBy" class="inp" placeholder="Seu nome e cargo">
+<div class="replogos"><div><span class="f">Logo da sua empresa</span><label class="repup"><input type="file" id="repOwn" accept="image/png,image/jpeg,image/svg+xml,image/webp"><img id="repOwnP" alt="" hidden><span>Escolher imagem</span></label><span class="small muted">fica salvo neste navegador</span></div>
+<div><span class="f">Logo do cliente</span><label class="repup"><input type="file" id="repCli" accept="image/png,image/jpeg,image/svg+xml,image/webp"><img id="repCliP" alt="" hidden><span>Escolher imagem</span></label><span class="small muted">usado só neste relatório</span></div></div>
+<p class="small muted">Inclui todas as coletas comparadas, a opção mais próxima, a ideal por cenário, mapa, riscos, metodologia e fontes. Na janela de impressão, escolha "Salvar como PDF".</p>
+<div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" class="btn" id="repCancel">Cancelar</button><button type="button" class="btn y" id="repGo">Gerar PDF</button></div></div></div>
+<div id="report"></div>
+
 <div class="app">
 <aside class="side">
   <div class="brand"><!-- LOGO SLOT: substituir pelo arquivo oficial do logo da empresa (SVG) --><span class="logo-slot" data-logo-slot><b>Predictive</b></span><span>Logistics<br>Intelligence</span></div>
@@ -461,7 +481,7 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
 
   <section class="view" id="v-roteamento">
     <div class="row" style="justify-content:space-between"><h2>Predictive Routing</h2><div class="row"><div class="seg" role="tablist" aria-label="Visão" id="rvSeg"><button id="rvC" class="on" role="tab" aria-selected="true">Recomendação</button><button id="rvA" role="tab" aria-selected="false">Comparativo</button></div></div></div>
-    <div class="card" style="margin-top:12px"><h3>Porta a porta: coleta, destino e gateways</h3>
+    <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>Porta a porta: coleta, destino e gateways</h3><button type="button" class="btn" id="repOpen">Gerar PDF para o cliente</button></div>
       <form class="pgform" id="pgForm" autocomplete="off">
         <div><span class="f">Coleta</span><div id="pgList"></div><button type="button" class="pgaddbtn" id="pgAdd">+ Adicionar endereço de coleta</button></div>
         <div><label class="f" for="pgDest">Entrega (destino)</label><div class="pgdrow"><input id="pgDest" class="inp" value="Jundiaí, SP, Brasil" placeholder="Endereço, CEP ou cidade"><button type="button" class="pgsrch" id="pgDestS" aria-label="Conferir destino"></button></div><div class="pgchk small" id="pgDestC"></div></div>
@@ -1558,9 +1578,9 @@ function pgLeafDraw(){const el=$('#pgLeaf');if(!el)return false;el.hidden=false;
       [s.a,s.b].forEach(x=>{if(seen.has('S'+x.code))return;seen.add('S'+x.code);const m=LF.circleMarker(ll(x.c),{radius:9,color:light?'#fff':'#030c1a',weight:2,fillColor:roadC,fillOpacity:1}).addTo(PGLG);tip(m,(air?'✈ ':'⚓ ')+pgLab(x),true);});}
     const pin=LF.marker(ll(r.g.c),{icon:LF.divIcon({className:'pgpinI',html:`<span>${i+1}</span>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(PGLG);tip(pin,r.q.split(',')[0].slice(0,28),true,'left');pin.getTooltip().options.offset=[-14,0];});
   const dm=LF.marker(ll(pgDest.g.c),{icon:LF.divIcon({className:'pgdstI',html:'<span></span>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(PGLG);tip(dm,'Entrega · '+pgDest.q.split(',')[0].slice(0,24),true);
-  setTimeout(()=>{PGLM.invalidateSize();if(pgFit){PGLM.fitBounds(LF.latLngBounds(pts),{padding:[40,40],maxZoom:11});pgFit=false;}},0);return true;}
+  setTimeout(()=>{if(!PGLM||!PGLM._loaded&&!PGLM._container)return;try{PGLM.invalidateSize();}catch(e){return;}if(pgFit){PGLM.fitBounds(LF.latLngBounds(pts),{padding:[40,40],maxZoom:11});pgFit=false;}},0);return true;}
 new MutationObserver(()=>{if(PGLT&&PGLM)PGLT.getMaplibreMap().setStyle(pgStyle());if(PGLM)pgLeafDraw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function pgDraw(){if(window.LF&&!pgNoTiles&&pgDest&&pgDest.g&&$('#pgLeaf')){pgLeafDraw();return;}const svg=$('#pgMap');if(!svg||!pgDest||!pgDest.g)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const air=pgMode==='air';
+function pgDraw(tg){if(!tg&&window.LF&&!pgNoTiles&&pgDest&&pgDest.g&&$('#pgLeaf')){pgLeafDraw();return;}const svg=tg||$('#pgMap');if(!svg||!pgDest||!pgDest.g)return;const W=svg.clientWidth||+svg.getAttribute('width'),H=svg.clientHeight||+svg.getAttribute('height');if(!W)return;const air=pgMode==='air';
   const act=pgRes.filter(r=>r.g&&r.cb&&r.cb.list.length);const pts=[pgDest.g.c];act.forEach(r=>{pts.push(r.g.c);const s=r.cb.list[r.sel];pts.push(...s.geo);r.cb.OG.concat(r.cb.DG).forEach(x=>pts.push(x.c));});
   const span=d3.max(pts,p=>km(p,pgDest.g.c))||0;const proj=(span>3500?d3.geoNaturalEarth1():d3.geoMercator()).fitExtent([[40,40],[W-40,H-40]],{type:'MultiPoint',coordinates:pts});
   const P=d3.geoPath(proj),L=land50||land;let h=`<defs><radialGradient id="pgSea" cx="50%" cy="45%" r="75%"><stop offset="0" class="pg-sea1"/><stop offset="1" class="pg-sea2"/></radialGradient><filter id="pgGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
@@ -1594,30 +1614,78 @@ async function pgPw(p){if(pwCache[p.code])return pwCache[p.code];const iso=PW_IS
   const j=await fetch(url).then(r=>r.json());const f=(j.features||[]).map(x=>x.attributes).reverse();if(f.length<14)return null;
   const last=f.slice(-7).reduce((s,x)=>s+(x.portcalls_container||0),0),prev=f.slice(-35,-7),base=prev.reduce((s,x)=>s+(x.portcalls_container||0),0)/prev.length*7;
   return pwCache[p.code]={name:f[0].portname,last,chg:base?Math.round((last/base-1)*100):null,asof:new Date(f[f.length-1].date)};}
+/* --- recommended route + ALL monitored risks for the active address --- */
+let RISKF=null,riskfP=null;
+function pgRiskFeed(){if(riskfP)return riskfP;riskfP=fetch('data/live-risk.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>RISKF=j).catch(()=>null);return riskfP;}
+const CHOKE=[{n:'Canal de Suez',c:[32.5,30.2]},{n:'Estreito de Bab-el-Mandeb (Mar Vermelho)',c:[43.4,12.6]},{n:'Canal do Panamá',c:[-79.7,9.1]},{n:'Estreito de Malaca',c:[100.5,3.0]},{n:'Estreito de Gibraltar',c:[-5.6,35.95]},{n:'Cabo da Boa Esperança',c:[18.5,-34.6]},{n:'Estreito de Ormuz',c:[56.4,26.5]}];
+function pgChoke(geo){return CHOKE.filter(k=>geo.some(p=>km(p,k.c)<350));}
+const fdt2=s=>{if(!s)return'';const d=new Date(/^\d{14}$/.test(s)?s.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/,'$1-$2-$3T$4:$5:$6Z'):(/Z$|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z'));return isNaN(d)?s:fd(d)+' '+String(d.getUTCHours()).padStart(2,'0')+'h UTC';};
+async function pgLiveWx(x){try{const j=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${x.c[1]}&longitude=${x.c[0]}&hourly=weather_code,wind_gusts_10m,precipitation&forecast_days=3&wind_speed_unit=kn&timezone=UTC`).then(r=>r.json());
+  const h=j.hourly||{},f=[];const i1=(h.weather_code||[]).findIndex(c=>c>=95);if(i1>=0)f.push({lv:2,t:'Trovoada prevista',when:h.time[i1]});const g=Math.max(...(h.wind_gusts_10m||[0]));if(g>=34)f.push({lv:2,t:`Rajadas até ${Math.round(g)} nós`});else if(g>=25)f.push({lv:1,t:`Rajadas até ${Math.round(g)} nós`});
+  const p=Math.max(...(h.precipitation||[0]));if(p>=8)f.push({lv:1,t:`Chuva forte (até ${Math.round(p)} mm/h)`});return {flags:f,live:true};}catch(e){return null;}}
+async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code],out=[],name=pgLab(x),at=RISKF&&RISKF.generated_at,S=RISKF&&RISKF.sources||{};
+  const src=(k,extra)=>`${S[k]?S[k].name:k}${extra?' · '+extra:''}${at?' · coletado '+fdt2(at):''}`;
+  // clima
+  let wx=F&&F.weather;if(!wx){const lw=await pgLiveWx(x);if(lw)wx=lw;}
+  if(wx){if(wx.flags.length)wx.flags.forEach(f=>out.push({lv:f.lv,cat:'Clima',t:`${name}: ${f.t}`,d:f.when?'a partir de '+fdt2(f.when):'próximas 72 h',src:wx.live?'Open-Meteo · ao vivo':src('weather')}));
+    else out.push({lv:0,cat:'Clima',t:`${name}: sem alerta de clima nas próximas 72 h`,d:wx.now&&wx.now.wx?'agora: '+wx.now.wx:(wx.now?`agora: vento ${Math.round(wx.now.wind_kn||0)} nós`:''),src:wx.live?'Open-Meteo · ao vivo':src('weather')});}
+  else out.push({lv:-1,cat:'Clima',t:`${name}: clima não monitorado`,d:'Conferir previsão e alertas meteorológicos locais.'});
+  // operação do aeroporto (METAR)
+  if(air){const m=F&&F.metar;if(m){const ts=/TS/.test(m.wx||m.raw||''),lv=ts||m.cat==='LIFR'?2:m.cat==='IFR'?1:0;
+      out.push({lv,cat:'Operação',t:`${name}: ${m.cat==='VFR'?'operação visual normal (VFR)':m.cat==='MVFR'?'teto/visibilidade reduzidos (MVFR)':m.cat==='IFR'?'operando por instrumentos (IFR): atrasos prováveis':m.cat==='LIFR'?'condição crítica (LIFR): risco de fechamento e desvios':'METAR disponível'}${ts?' · trovoada reportada':''}`,d:m.raw||'',src:src('metar','obs. '+fdt2(m.obs))});}
+    else out.push({lv:-1,cat:'Operação',t:`${name}: METAR indisponível`,d:'Conferir status do aeroporto e NOTAMs (fechamento de pista, obras, restrições).'});
+    out.push({lv:-1,cat:'Operação',t:`${name}: NOTAMs e restrições operacionais`,d:'Ainda não monitorado: fechamento de pista, obras, restrição de horário. Integração com NOTAM exige chave (FAA ou DECEA).'});}
+  // notícias
+  const n=F&&F.news;if(n){if(n.items.length)out.push({lv:1,cat:'Notícias',t:`${name}: ${n.items.length} notícia${n.items.length>1?'s':''} sobre interrupção nas últimas 72 h`,d:'',news:n.items.slice(0,3),src:src('news')});
+      else out.push({lv:0,cat:'Notícias',t:`${name}: nenhuma notícia de interrupção nas últimas 72 h`,d:'',src:src('news')});}
+  else out.push({lv:-1,cat:'Notícias',t:`${name}: notícias não monitoradas`,d:RISKF?'Gateway fora da lista do feed de notícias; conferir greves, fechamentos e acidentes.':'Feed de riscos indisponível agora; conferir greves, fechamentos e acidentes.'});
+  // desastres naturais
+  const g=F&&F.gdacs;if(g&&g.length)g.forEach(e=>out.push({lv:e.level==='red'?2:e.level==='orange'?1:0,cat:'Evento natural',t:`${name}: ${({TC:'ciclone',FL:'inundação',EQ:'terremoto',VO:'vulcão',DR:'seca',WF:'incêndio florestal'})[e.type]||e.type} ${e.name?esc(e.name):''} a ${e.km} km`,d:`alerta ${e.level==='red'?'vermelho':e.level==='orange'?'laranja':'verde'}`,src:src('gdacs')}));
+  else if(F&&RISKF.status&&RISKF.status.gdacs&&RISKF.status.gdacs.ok)out.push({lv:0,cat:'Evento natural',t:`${name}: sem alerta de desastre natural próximo`,d:'',src:src('gdacs')});
+  return out.map(o=>({...o,role}));}
 function pgRecRender(){const el=$('#pgRec');const r=pgRes[pgAct];if(!el||!r||!r.g||!r.cb||!r.cb.list.length){if(el)el.innerHTML='';return;}
   const c=r.cb.list[r.sel],air=pgMode==='air',best=r.sel===0,fast=r.cb.list[0];
   const title=c.road?'Rodoviário direto':`${pgLab(c.a)} → ${pgLab(c.b)}`;
-  const risks=[];
+  // route checklist: always shown
+  const chk=[];
+  if(!best){const df=c.tot-fast.tot;chk.push(df<1?{lv:0,cat:'Rota',t:'Praticamente empatada com a mais rápida',d:`Diferença de ${dd(df)} na estimativa: decidir por frete, frequência e confiabilidade.`}:{lv:1,cat:'Rota',t:'Não é a opção mais rápida',d:`Cerca de ${n1(df)} d a mais que a opção mais rápida desta coleta.`});}
   if(!c.road){
-    if(!air)risks.push({l:1,t:'Transbordo e escalas intermediárias',d:'A estimativa considera navegação direta. Serviços com escala ou transbordo somam dias e risco de conexão; confirmar no schedule do armador.'});
-    if(c.r1>1)risks.push({l:1,t:'Coleta longa até '+pgLab(c.a),d:`${Math.round(c.a.d*PRM.roadF)} km de estrada estimados: confirmar janela de coleta e cut-off com folga.`});
-    if(c.r2>1)risks.push({l:1,t:'Entrega longa a partir de '+pgLab(c.b),d:`${Math.round(c.b.d*PRM.roadF)} km de estrada estimados até a entrega.`});
-    [c.a,c.b].forEach(x=>{if(/regional/.test(x.tag))risks.push({l:1,t:pgLab(x)+' é aeroporto regional',d:'Confirmar se opera carga internacional e a capacidade disponível.'});});
-    if(!air){risks.push({l:0,t:'Rolagem por overbooking',d:'Não é previsível com dados públicos; confirmar a reserva com o armador.'});}
-  }else risks.push({l:0,t:'Trecho rodoviário único',d:'Sem gateway: confirmar travessia de fronteira e documentação, se houver.'});
-  if(!best){const df=c.tot-fast.tot;risks.unshift(df<1?{l:0,t:'Praticamente empatada com a mais rápida',d:`Diferença de ${dd(df)} na estimativa: decidir por frete, frequência e confiabilidade do serviço.`}:{l:1,t:'Não é a opção mais rápida',d:`${title} leva cerca de ${n1(df)} d a mais que a opção mais rápida desta coleta.`});}
+    if(c.r1>1)chk.push({lv:1,cat:'Rodoviário',t:'Coleta longa até '+pgLab(c.a),d:`${Math.round(c.a.d*PRM.roadF)} km de estrada estimados: confirmar janela de coleta e cut-off.`});
+    if(c.r2>1)chk.push({lv:1,cat:'Rodoviário',t:'Entrega longa a partir de '+pgLab(c.b),d:`${Math.round(c.b.d*PRM.roadF)} km de estrada estimados.`});
+    [c.a,c.b].forEach(x=>{if(/regional/.test(x.tag))chk.push({lv:1,cat:'Operação',t:pgLab(x)+' é aeroporto regional',d:'Confirmar se opera carga internacional e a capacidade disponível.'});});
+    if(air){chk.push({lv:-1,cat:'Capacidade',t:'Espaço no voo e backlog no terminal de carga',d:'Não monitorado: confirmar booking, capacidade e backlog com a cia. aérea e o terminal (ex.: GRU Cargo, Viracopos).'});
+      chk.push({lv:-1,cat:'Rota',t:'Voo direto ou com conexão',d:'A estimativa supõe voo direto. Conexão em hub soma tempo e risco de carga ficar no transbordo.'});
+      chk.push({lv:-1,cat:'Aduana',t:'Desembaraço no destino',d:'Não monitorado: canal de parametrização, greves de auditores fiscais ou de anuentes (Anvisa, MAPA).'});}
+    else{chk.push({lv:-1,cat:'Rota',t:'Transbordo e escalas intermediárias',d:'A estimativa considera navegação direta. Escalas e transbordo somam dias e risco de conexão; confirmar no schedule do armador.'});
+      chk.push({lv:-1,cat:'Capacidade',t:'Rolagem por overbooking e blank sailings',d:'Não previsível com dados públicos: confirmar a reserva e o navio com o armador.'});
+      pgChoke(c.geo).forEach(k=>chk.push({lv:1,cat:'Rota',t:'A rota passa por '+k.n,d:'Ponto de estrangulamento: acompanhar restrições, desvios e clima nesse trecho.'}));
+      chk.push({lv:-1,cat:'Aduana',t:'Desembaraço no destino',d:'Não monitorado: canal de parametrização, greves de auditores fiscais ou de anuentes.'});}
+  }else chk.push({lv:-1,cat:'Rodoviário',t:'Trecho rodoviário único',d:'Confirmar travessia de fronteira, documentação e restrições de circulação.'});
   const lv=['g','a','r'],lt=['OK','ATENÇÃO','ALTO'];
-  el.innerHTML=`<div class="grid2" style="margin-top:14px"><div class="card pgrec"><div class="eyebrow">ROTA ${best?'RECOMENDADA':'ESCOLHIDA'} · COLETA ${pgAct+1}</div><div class="pgrech">${esc(title)}</div>
+  const item=x=>`<li><span class="pill ${x.lv<0?'n':lv[x.lv]}">${x.lv<0?'CONFERIR':lt[x.lv]}</span><span><b>${esc(x.t)}</b>${x.d?`<span class="small muted">${esc(x.d)}</span>`:''}${x.news?`<span class="pgnews">${x.news.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc((a.title||'').slice(0,110))}</a><span class="small muted">${esc(a.src||'')} · ${esc(fdt2(a.date))}</span>`).join('')}</span>`:''}${x.src?`<span class="ev small">fonte: ${esc(x.src)}</span>`:''}</span></li>`;
+  el.innerHTML=`<div class="grid2" style="margin-top:14px"><div class="card pgrec"><div class="eyebrow">ROTA ${best?'RECOMENDADA':'ESCOLHIDA'} · COLETA ${pgAct+1}</div><div class="pgrech">${esc(title)} <span id="pgLvl"></span></div>
       <div class="small muted">${esc(r.q)} → ${esc(pgDest.q)} · ${air?'aéreo':c.road?'rodoviário':'marítimo'}</div>
+      <div class="small" id="pgScen" style="margin-top:6px"></div>
       <div class="pgkpi"><div><span class="small muted">Porta a porta</span><b>${n1(c.tot)} d</b><span class="small">estimativa</span></div><div><span class="small muted">Coleta</span><b>${dd(c.r1)}</b></div>${c.road?'':`<div><span class="small muted">${air?'Voo':'Navegação'} + operação</span><b>${dd(c.main)}</b></div><div><span class="small muted">Entrega</span><b>${dd(c.r2)}</b></div>`}</div>
-      <p class="ev small" style="margin-top:10px">Estimativa para comparar opções, não é schedule. Estrada: linha reta × ${PRM.roadF}, ${PRM.roadKmD} km/dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} d de handling por aeroporto.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta (searoute) + ${PRM.portD} d de operação por porto.`}</p></div>
-    <div class="card"><div class="row" style="justify-content:space-between"><h3>Riscos monitorados</h3><span class="small muted">desta rota</span></div>
-      <div id="pgPwBox"></div><ul class="pgrisk">${risks.map(x=>`<li><span class="pill ${lv[x.l]}">${lt[x.l]}</span><span><b>${esc(x.t)}</b><span class="small muted">${esc(x.d)}</span></span></li>`).join('')}</ul></div></div>`;
+      <p class="ev small" style="margin-top:10px">Estimativa para comparar opções, não é schedule. Estrada: linha reta × ${PRM.roadF}, ${PRM.roadKmD} km/dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} d de handling por aeroporto.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta (searoute) + ${PRM.portD} d de operação por porto.`}</p>
+      <h3 style="margin-top:16px">Checklist da rota</h3><ul class="pgrisk">${chk.map(item).join('')}</ul></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Riscos monitorados</h3><span class="small muted" id="pgFeedAt">carregando sinais ao vivo…</span></div>
+      <div id="pgPwBox"></div><div id="pgLive"><p class="small muted">Consultando clima, operação, notícias e alertas…</p></div></div></div>`;
+  const tok=Symbol();pgRecRender.tok=tok;
+  (async()=>{await pgRiskFeed();if(pgRecRender.tok!==tok)return;
+    const gws=c.road?[]:[[c.a,'origem'],[c.b,'destino']];const sig=(await Promise.all(gws.map(([x,role])=>pgGwSignals(x,role,air)))).flat();
+    if(pgRecRender.tok!==tok||!$('#pgLive'))return;
+    {const bi=pgBestScenario(r),bc=r.cb.list[bi],near=r.cb.OG[0];$('#pgScen').innerHTML=`Mais próximo da coleta: <b>${esc(pgLab(near))}</b> (${Math.round(near.d)} km) · Ideal por cenário: <b>${esc(bc.road?'Rodoviário direto':pgLab(bc.a)+' → '+pgLab(bc.b))}</b>${bi===r.sel?'':` <button type="button" class="lnk" id="pgUseScen">usar esta</button>`}`;const u=$('#pgUseScen');if(u)u.addEventListener('click',()=>{r.sel=bi;pgRender();});}
+    $('#pgFeedAt').textContent=RISKF?`feed atualizado ${fdt2(RISKF.generated_at)}`:'feed ao vivo indisponível';
+    const live=sig.filter(x=>x.lv>=0).sort((p,q)=>q.lv-p.lv),todo=sig.filter(x=>x.lv<0),mx=Math.max(-1,...live.map(x=>x.lv),...chk.map(x=>x.lv));
+    $('#pgLvl').innerHTML=mx>=0?`<span class="pill ${lv[mx]}">${['risco baixo','atenção','risco alto'][mx]}</span>`:'';
+    $('#pgLive').innerHTML=(live.length?`<ul class="pgrisk">${live.map(item).join('')}</ul>`:'<p class="small muted">Nenhum sinal ao vivo para os gateways desta rota.</p>')+(todo.length?`<h3 style="margin-top:14px">Ainda não monitorado: conferir</h3><ul class="pgrisk">${todo.map(item).join('')}</ul>`:'')+
+      `<p class="ev small" style="margin-top:10px">Sinais são contexto, não previsão de atraso. Clima: Open-Meteo. Operação: METAR (NOAA). Notícias: GDELT, menções em notícias que não confirmam a ocorrência. Alertas naturais: GDACS.</p>`;})();
   if(!air&&!c.road){const box=$('#pgPwBox');box.innerHTML='<p class="small muted">Consultando atividade dos portos (IMF PortWatch)…</p>';
     Promise.all([c.a,c.b].map(x=>pgPw(x).catch(()=>null))).then(res=>{if(!$('#pgPwBox'))return;
       box.innerHTML=res.some(Boolean)?`<div class="pgpw">${res.map((p,k)=>{const x=k?c.b:c.a;if(!p)return `<div><b>${esc(x.n)}</b><span class="small muted">sem dado no PortWatch</span></div>`;
-        const cls=p.chg==null?'':p.chg<=-25?'r':p.chg<=-10?'a':'g';return `<div><b>${esc(x.n)}</b><span class="mono">${p.last} escalas · 7 d</span>${p.chg!=null?`<span class="pill ${cls}">${p.chg>0?'+':''}${p.chg}% vs 4 sem.</span>`:''}<span class="small muted">até ${fd(p.asof)}</span></div>`;}).join('')}</div><p class="ev small">Escalas de porta-contêineres, IMF PortWatch, com defasagem de alguns dias. Queda forte pode indicar interrupção; é sinal de contexto, não previsão.</p>`
-      :'<p class="small muted">Atividade dos portos (IMF PortWatch) indisponível neste ambiente; no site publicado ela carrega ao vivo.</p>';});}}
+        const cls=p.chg==null?'':p.chg<=-25?'r':p.chg<=-10?'a':'g';return `<div><b>${esc(x.n)}</b><span class="mono">${p.last} escalas · 7 d</span>${p.chg!=null?`<span class="pill ${cls}">${p.chg>0?'+':''}${p.chg}% vs 4 sem.</span>`:''}<span class="small muted">até ${fd(p.asof)}</span></div>`;}).join('')}</div><p class="ev small">Escalas de porta-contêineres, IMF PortWatch, com defasagem de alguns dias.</p>`
+      :'<p class="small muted">Atividade dos portos (IMF PortWatch) indisponível neste ambiente.</p>';});}}
 /* --- sync with detailed demo analysis --- */
 function pgSync(){const r=pgRes[pgAct],c=r&&r.cb&&r.cb.list[r.sel];const k=c&&!c.road&&pgMode==='sea'&&PG_POL[c.a.code],pod=c&&!c.road&&c.b.code;
   const demo=!!(k&&pod==='BRSSZ');$('#rDetailHead').hidden=!demo;
@@ -1626,10 +1694,58 @@ function pgSync(){const r=pgRes[pgAct],c=r&&r.cb&&r.cb.list[r.sel];const k=c&&!c
 function pgInit(){if($('#pgForm').dataset.ok){pgSync();return;}$('#pgForm').dataset.ok=1;
   ['Via Tortona 25, Milano, Italia'].forEach(v=>pgRow(v));
   $('#pgAdd').addEventListener('click',()=>{pgRow().querySelector('input').focus();});
+  $('#repOpen').addEventListener('click',pgReportOpen);$('#repCancel').addEventListener('click',()=>{$('#repDlg').hidden=true;});$('#repGo').addEventListener('click',pgReportBuild);pgLogoInput('#repOwn',LOGO_KEY);pgLogoInput('#repCli',null);try{$('#repBy').value=localStorage.getItem('pli-rep-by')||'';}catch(e){}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#repDlg').hidden)$('#repDlg').hidden=true;});
   $('#pgDestS').innerHTML=PG_ICO;$('#pgDestS').addEventListener('click',()=>pgCheck($('#pgDest'),$('#pgDestC')));$('#pgDest').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pgCheck($('#pgDest'),$('#pgDestC'));}});$('#pgDest').addEventListener('input',()=>{$('#pgDestC').textContent='';});
   $('#pgForm').addEventListener('submit',e=>{e.preventDefault();pgRun();});
   $('#pgForm').querySelectorAll('[name=pgm]').forEach(r=>r.addEventListener('change',()=>{pgMode=r.value;if(pgRes.length)pgRun();}));
   new ResizeObserver(()=>pgDraw()).observe($('#pgOut'));pgRun();}
+/* --- cenário: penalidades transparentes sobre o tempo estimado --- */
+function gwPenalty(x){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code];let p=0;const why=[];
+  if(F){(F.weather&&F.weather.flags||[]).forEach(f=>{const v=f.lv>=2?2:.5;p+=v;why.push(`${f.t} (+${v} d)`);});
+    const m=F.metar;if(m&&(m.cat==='LIFR'||/TS/.test(m.wx||''))){p+=2;why.push('METAR crítico (+2 d)');}else if(m&&m.cat==='IFR'){p+=1;why.push('METAR IFR (+1 d)');}
+    if(F.news&&F.news.items&&F.news.items.length){p+=1;why.push(`${F.news.items.length} notícia(s) de interrupção (+1 d)`);}
+    (F.gdacs||[]).forEach(e=>{if(e.level!=='green'){p+=2;why.push(`alerta GDACS ${e.level} (+2 d)`);}});}
+  const pw=pwCache[x.code];if(pw&&pw.chg!=null&&pw.chg<=-25){p+=2;why.push(`queda de ${pw.chg}% nas escalas (+2 d)`);}
+  return {p,why};}
+function pgScore(c){if(c.road)return {s:c.tot,why:[]};const a=gwPenalty(c.a),b=gwPenalty(c.b),ch=pgMode==='sea'?pgChoke(c.geo):[];
+  return {s:c.tot+a.p+b.p+ch.length*.5,why:[...a.why.map(w=>pgLab(c.a)+': '+w),...b.why.map(w=>pgLab(c.b)+': '+w),...ch.map(k=>k.n+' (+0,5 d)')]};}
+function pgBestScenario(r){let bi=0,bs=Infinity;r.cb.list.forEach((c,j)=>{const s=pgScore(c).s;if(s<bs){bs=s;bi=j;}});return bi;}
+/* --- relatório em PDF --- */
+const LOGO_KEY='pli-logo-own';
+function pgLogoInput(id,key){const inp=$(id),prev=$(id+'P');let v=null;try{v=key&&localStorage.getItem(key);}catch(e){}if(v){prev.src=v;prev.hidden=false;}
+  inp.addEventListener('change',()=>{const f=inp.files[0];if(!f)return;if(f.size>1.5e6){alert('Imagem acima de 1,5 MB: use um arquivo menor.');return;}const fr=new FileReader();fr.onload=()=>{prev.src=fr.result;prev.hidden=false;try{if(key)localStorage.setItem(key,fr.result);}catch(e){}};fr.readAsDataURL(f);});}
+function pgReportOpen(){if(!pgRes.length||!pgDest||!pgDest.g){$('#pgOut').insertAdjacentHTML('afterbegin','<p class="small" style="margin-top:12px">Compare as rotas antes de gerar o PDF.</p>');return;}$('#repDlg').hidden=false;$('#repClient').focus();}
+async function pgReportBuild(){const cli=$('#repClient').value.trim()||'Cliente',by=$('#repBy').value.trim(),own=$('#repOwnP').hidden?'':$('#repOwnP').src,cl=$('#repCliP').hidden?'':$('#repCliP').src;
+  try{localStorage.setItem('pli-rep-by',by);}catch(e){}
+  const btn=$('#repGo');btn.disabled=true;btn.textContent='Montando relatório…';await pgRiskFeed();const air=pgMode==='air';
+  await Promise.all(pgRes.filter(r=>r.cb).flatMap(r=>r.cb.list.filter(c=>!c.road&&!air).flatMap(c=>[c.a,c.b])).map(x=>pgPw(x).catch(()=>null)));
+  const ok=pgRes.filter(r=>r.g&&r.cb&&r.cb.list.length);const today=new Date();
+  const rows=[];for(const r of ok){const near=(air?r.cb.OG:r.cb.OG)[0],bt=r.cb.list[0],bsi=pgBestScenario(r),bs=r.cb.list[bsi],sc=pgScore(bs);
+    const sig=bs.road?[]:(await Promise.all([[bs.a,'origem'],[bs.b,'destino']].map(([x,ro])=>pgGwSignals(x,ro,air)))).flat();rows.push({r,near,bt,bs,sc,sig});}
+  const lvT=['OK','Atenção','Alto'],lvC=['g','a','r'];
+  const lab=c=>c.road?'Rodoviário direto':`${pgLab(c.a)} → ${pgLab(c.b)}`;
+  const sigHtml=s=>s.map(x=>`<li class="l${x.lv<0?'n':x.lv}"><b>${x.lv<0?'Conferir':lvT[x.lv]}</b> · ${esc(x.t)}${x.d?` <span>${esc(x.d)}</span>`:''}${x.news?'<span>'+x.news.map(a=>esc((a.title||'').slice(0,90))+' ('+esc(a.src||'')+')').join('; ')+'</span>':''}</li>`).join('');
+  const sv=pgRes.map((r,i)=>({r,i}));
+  $('#report').innerHTML=`<header class="rp-h"><div class="rp-logos">${own?`<img src="${own}" alt="Logo da empresa">`:''}${cl?`<img src="${cl}" alt="Logo do cliente">`:''}</div>
+    <div><div class="rp-k">Análise de gateways · ${air?'aéreo':'marítimo'}</div><h1>${esc(cli)}</h1><p>Coleta em ${ok.length} endereço${ok.length>1?'s':''} com entrega em ${esc(pgDest.q)} · ${fd(today)}/${today.getFullYear()}${by?' · preparado por '+esc(by):''}</p></div></header>
+  <section><h2>Resumo</h2><table class="rp-t"><thead><tr><th>#</th><th>Coleta</th><th>${air?'Aeroporto':'Porto'} mais próximo</th><th>Mais rápida (tempo)</th><th>Ideal por cenário</th><th>Porta a porta</th></tr></thead><tbody>
+    ${rows.map((x,i)=>`<tr><td>${pgRes.indexOf(x.r)+1}</td><td>${esc(x.r.q)}</td><td>${esc(pgLab(x.near))}<br><span>${Math.round(x.near.d)} km</span></td><td>${esc(lab(x.bt))}<br><span>${n1(x.bt.tot)} d</span></td><td><b>${esc(lab(x.bs))}</b>${x.bs===x.bt?'':'<br><span>muda pela análise de riscos</span>'}</td><td>${n1(x.bs.tot)} d<br><span>estimativa</span></td></tr>`).join('')}</tbody></table></section>
+  <section class="rp-map"><h2>Mapa das rotas recomendadas</h2><svg id="repMap" width="680" height="380"></svg><p class="rp-s">Linha tracejada: trecho rodoviário. Linha contínua: ${air?'voo':'navegação pela rota marítima mais curta'}. Pinos numerados: coletas. Losango: entrega.</p></section>
+  ${rows.map(x=>`<section class="rp-d"><h2>${pgRes.indexOf(x.r)+1}. ${esc(x.r.q)}</h2><p class="rp-s">${esc(x.r.g.lab)}</p>
+    <div class="rp-grid"><div><h3>Por distância</h3><p>${air?'Aeroportos':'Portos'} mais próximos: ${x.r.cb.OG.map(g=>esc(pgLab(g))+' ('+Math.round(g.d)+' km)').join(', ')}</p><p>Mais rápida: <b>${esc(lab(x.bt))}</b>, ${n1(x.bt.tot)} d porta a porta.</p></div>
+    <div><h3>Por cenário</h3><p>Recomendada: <b>${esc(lab(x.bs))}</b>, ${n1(x.bs.tot)} d estimados${x.sc.why.length?', com penalidades: '+x.sc.why.map(esc).join('; '):', sem penalidades de risco no momento'}.</p></div></div>
+    <h3>Opções avaliadas</h3><table class="rp-t"><thead><tr><th>Rota</th><th>Coleta</th><th>${air?'Voo':'Navegação'} + operação</th><th>Entrega</th><th>Total</th><th>Cenário</th></tr></thead><tbody>${x.r.cb.list.map(c=>{const s=pgScore(c);return `<tr${c===x.bs?' class="on"':''}><td>${esc(lab(c))}</td><td>${dd(c.r1)}</td><td>${c.road?'–':dd(c.main)}</td><td>${c.road?'–':dd(c.r2)}</td><td>${n1(c.tot)} d</td><td>${n1(s.s)}</td></tr>`;}).join('')}</tbody></table>
+    <h3>Riscos da rota recomendada</h3><ul class="rp-r">${sigHtml(x.sig.filter(s=>s.lv>=0).sort((a,b)=>b.lv-a.lv))}${sigHtml(x.sig.filter(s=>s.lv<0))}</ul></section>`).join('')}
+  <section class="rp-m"><h2>Metodologia e fontes</h2><p>Tempos estimados para comparar opções; não são schedule nem promessa de prazo. Estrada: distância em linha reta × ${PRM.roadF}, ${PRM.roadKmD} km por dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} dia de handling em cada aeroporto.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta + ${PRM.portD} dia de operação em cada porto; não inclui escalas nem transbordo.`}</p>
+    <p>Ideal por cenário = dias estimados + penalidades: clima severo previsto (+2 d) ou moderado (+0,5 d); METAR crítico (+2 d) ou IFR (+1 d); notícias de interrupção nas últimas 72 h (+1 d); alerta GDACS laranja ou vermelho (+2 d); queda de 25% ou mais nas escalas do porto (+2 d); ponto de estrangulamento na rota (+0,5 d).</p>
+    <p>Fontes: portos UN/LOCODE; aeroportos OurAirports; rotas marítimas searoute (Eurostat); clima Open-Meteo; METAR aviationweather.gov (NOAA); notícias GDELT; alertas GDACS; atividade portuária IMF PortWatch; geocodificação OpenStreetMap (Nominatim) e ViaCEP. ${RISKF?'Sinais coletados em '+fdt2(RISKF.generated_at)+'.':''}</p></section>`;
+  // map
+  const svg=$('#repMap');pgDraw(svg);
+  btn.disabled=false;btn.textContent='Gerar PDF';$('#repDlg').hidden=true;
+  const prevTheme=document.documentElement.dataset.theme;document.documentElement.dataset.theme='light';document.body.classList.add('printing');pgDraw(svg);
+  const done=()=>{document.body.classList.remove('printing');document.documentElement.dataset.theme=prevTheme||'';window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print();}catch(e){done();}},300);}
 
 const VIEWS=['home','investigacao','atraso','porto','roteamento','pre-embarque','simulador','performance','integracoes'];
 function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;
