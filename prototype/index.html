@@ -342,6 +342,7 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
 .pgnet{display:block;font-size:12.5px;color:var(--y);margin:2px 0 4px}.pgnet.n{color:var(--mute)}html[data-theme=light] .pgnet{color:#0b7d70}
 .pgbk{color:#e05a4f;font-weight:700}
 .pgchk.no{color:#e05a4f!important}.pggw2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pggw2 .inp{height:44px!important;min-height:0!important;box-sizing:border-box}@media(max-width:700px){.pggw2{grid-template-columns:1fr}}
+.pwb{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:2px}.pwb.r{background:#e05a4f;color:#fff}.pwb.a{background:#e8a200;color:#1a1200}.pgwarn{margin:-2px 0 8px;border:1px solid var(--line2);border-top:0;padding:6px 10px;font-size:13px}.pgwarn.bad{border-color:#e05a4f80;background:rgba(224,90,79,.06)}.pgwarn.att{border-color:#e8a20080;background:rgba(232,162,0,.05)}.pgwarn summary{cursor:pointer;list-style:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pgwarn summary::-webkit-details-marker{display:none}.pgwarn summary u{color:var(--y);margin-left:auto}.pgwarn ul{margin:8px 0 2px;padding-left:16px;display:grid;gap:8px}.pgwarn li span{display:block;color:var(--mute)}.pgwarn .lk a{display:block;color:var(--y);font-size:12.5px;margin-top:2px}html[data-theme=light] .pgwarn summary u,html[data-theme=light] .pgwarn .lk a{color:#0b7d70}
 .pgcli{display:flex;flex-direction:column;gap:8px;margin-top:8px;margin-bottom:4px}.pgcli .inp{height:44px!important;min-height:0!important;box-sizing:border-box;font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;font-size:15px}.pghist{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pghist .hl{color:var(--mute);font-size:12.5px;margin-right:2px}.pghist button.hc{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 10px;border:1px solid var(--line);border-radius:2px;background:transparent;color:inherit;font:inherit;cursor:pointer;max-width:320px;text-align:left}.pghist button.hc:hover,.pghist button.hc:focus-visible{border-color:var(--y)}.pghist .hc b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}.pghist .hc span{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}.pghist .hx{border:0;background:none;color:var(--mute);cursor:pointer;font-size:12px;text-decoration:underline}
 .pgform{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:end;margin-top:8px}.pgform textarea{width:100%;resize:vertical;font:inherit;font-size:15px;line-height:1.45}
 .pgmode{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.pgmode legend{margin-bottom:6px}.pgmode label{display:flex;align-items:center;gap:6px;padding:0 12px;min-height:44px;border:1px solid var(--line2);border-radius:2px;cursor:pointer}.pgmode label:has(input:checked){border-color:var(--y);color:var(--yt)}
@@ -1606,6 +1607,8 @@ async function pgRun(){pgHistSave();let lines=[...document.querySelectorAll('#pg
   for(const q0 of lines){const gwO=q0[0]==='§',q=gwO?q0.slice(1):q0;const g=gwO?{c:pgFO.c,lab:pgFO.lab,exact:true,src:'porto/aeroporto escolhido',gw:true}:await pgGeocode(q);pgRes.push({q,g,cb:g&&pgDest.g?pgCombos(g,pgDest.g,pgMode):null,sel:0});}
   const ev=$('#pgEtd').value;pgEtd=ev&&D(ev)>=addD(new Date(),-1)?D(ev):null;await pgConsBuild();
   if(pgMode==='air'){out.innerHTML='<p class="small muted" style="margin-top:12px">Consultando as rotas publicadas das cias aéreas (voo direto ou conexão)…</p>';await pgAirEnrich();}
+  out.innerHTML='<p class="small muted" style="margin-top:12px">Pesquisando backlog, congestionamento, greves e fechamentos em todos os portos e aeroportos da comparação…</p>';try{await Promise.race([pgNewsAll(),pgSleep(30000)]);}catch(e){}
+  [...pgRes,...(pgCons?pgCons.opts.map(o=>o.r):[])].filter(r=>r.cb&&r.cb.list.length).forEach(r=>{r.rec=pgBestScenario(r);if(r.isCons)r.sel=r.rec;});
   pgZ=null;pgFit=true;pgRender();if(pgEtd)pgScan();}
 /* --- serviços marítimos regulares (biblioteca curada com fonte) --- */
 let SVC=null,SVCAT=null;
@@ -1678,7 +1681,7 @@ function pgRender(keep){const air=pgMode==='air',G=air?'aeroporto':'porto';
     return `<button type="button" class="pgr${j===r.sel?' on':''}${isRec?' isrec':''}${j===0?' isfast':''}" data-a="${i}" data-c="${j}" aria-pressed="${j===r.sel}">
       <span class="pgr1"><b>${c.road?'Rodoviário direto':esc(pgLab(c.a))+' → '+esc(pgLab(c.b))}</b>${c.rail?'<span class="pill rl">intermodal rail</span>':''}${j===0?'<span class="pill g">mais rápida</span>':''}${j===r.rec?'<span class="pill rec">recomendada</span>':''}<span class="mono pgt">${n1(c.tot)} d</span></span>${c.ev&&c.ev.some(o=>o.lv>0)?`<span class="small pgevs">${c.ev.filter(o=>o.lv>0).slice(0,2).map(o=>esc(o.t)).join(' · ')}</span>`:''}
       ${pgNetTxt(c)}${pgSvcTxt(c)}<span class="pgbar">${segs.map(([k,v])=>`<i class="sg-${k}" style="width:${(v/c.tot*100).toFixed(1)}%"></i>`).join('')}</span>
-      <span class="small muted">${c.road?Math.round(c.dist).toLocaleString('pt-BR')+' km de estrada (estimado)':`${c.rail?`caminhão até ${esc(c.rail.H.n)} ${dd(c.rr)} · trem até ${esc(pgLab(c.a))} ${dd(c.rd)} · `:c.r1===0?'':'coleta '+dd(c.r1)+' · '}${air?'voo':'navegação'} + operação ${dd(c.main)}${!air&&(pgWait(c.a)+pgWait(c.b))>=.1?` (inclui ${dd(pgWait(c.a)+pgWait(c.b))} de espera por navio)`:''}${[c.a,c.b].filter(x=>pgDwell(x)).map(x=>` <b class="pgbk">+${dd(pgDwell(x))} de backlog em ${esc(pgLab(x))}</b>`).join('')}${c.r2===0&&!pgDest.any?'':' · entrega '+dd(c.r2)}`}</span></button>`;};
+      <span class="small muted">${c.road?Math.round(c.dist).toLocaleString('pt-BR')+' km de estrada (estimado)':`${c.rail?`caminhão até ${esc(c.rail.H.n)} ${dd(c.rr)} · trem até ${esc(pgLab(c.a))} ${dd(c.rd)} · `:c.r1===0?'':'coleta '+dd(c.r1)+' · '}${air?'voo':'navegação'} + operação ${dd(c.main)}${!air&&(pgWait(c.a)+pgWait(c.b))>=.1?` (inclui ${dd(pgWait(c.a)+pgWait(c.b))} de espera por navio)`:''}${[c.a,c.b].filter(x=>pgDwell(x)).map(x=>` <b class="pgbk">+${dd(pgDwell(x))} de backlog em ${esc(pgLab(x))}</b>`).join('')}${c.road?'':[c.a,c.b].filter(x=>!pgDwell(x)&&pgNewsHit[x.code]&&pgNewsHit[x.code].length).map(x=>` <b class="pgbk">⚠ notícias de interrupção em ${esc(pgLab(x))}</b>`).join('')}${c.r2===0&&!pgDest.any?'':' · entrega '+dd(c.r2)}`}</span></button>${pgWarnHtml(c)}`;};
   pgRes.forEach(r=>{if(r.cb&&r.cb.list.length)r.rec=pgBestScenario(r);});
   const card=(r,i)=>{if(!r.g)return `<div class="pgaddr"><div class="row" style="gap:8px"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div><p class="small" style="margin:4px 0 0 26px">Endereço não encontrado. Tente cidade e país, CEP ou coordenadas.</p></div>`;
     return `<div class="pgaddr${i===pgAct?' act':''}"><div class="row" style="gap:8px;align-items:baseline"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div>
@@ -1797,6 +1800,34 @@ function pgGdelt(x,air){const k=(air?'a':'p')+x.code;if(gdeltCache[k])return gde
     const u='https://api.gdeltproject.org/api/v2/doc/doc?'+new URLSearchParams({query:pgNewsQ(x,air),mode:'artlist',maxrecords:'5',format:'json',timespan:'14d',sort:'DateDesc'});
     const r=await fetch(u);const t=await r.text();if(!r.ok||t[0]!=='{')throw new Error('gdelt');const j=JSON.parse(t);return {items:(j.articles||[]).map(a=>({title:a.title,url:a.url,src:a.domain,date:a.seendate})),live:true};});
   gdeltQ=p.catch(()=>null);gdeltCache[k]=p.catch(()=>null);return gdeltCache[k];}
+/* --- notícias de congestionamento/backlog para TODOS os portos e aeroportos da comparação (uma consulta por grupo) --- */
+const pgNewsHit={};
+function pgNewsName(x,air){if(air){if(BR_AIR[x.code])return BR_AIR[x.code].replace(/^aeroporto de /,'');return (x.city||x.n||'').split('/')[0].trim();}return x.n;}
+async function pgNewsAll(){const air=pgMode==='air',G=new Map();[...pgRes,...(pgCons?pgCons.opts.map(o=>o.r):[])].filter(r=>r.cb).forEach(r=>r.cb.list.filter(c=>!c.road).forEach(c=>[c.a,c.b].forEach(x=>G.set(x.code,x))));
+  const gws=[...G.values()].filter(x=>!gdeltCache[(air?'a':'p')+x.code]);if(!gws.length)return;
+  const grp={br:gws.filter(x=>(air?x.cc:x.code.slice(0,2))==='BR'),xx:gws.filter(x=>(air?x.cc:x.code.slice(0,2))!=='BR')};
+  const jobs=[];Object.entries(grp).forEach(([k,L])=>{for(let i=0;i<L.length;i+=8){const part=L.slice(i,i+8);jobs.push(part.length?{part,br:k==='br'}:null);}});
+  for(const jb of jobs.filter(Boolean)){const names=jb.part.map(x=>pgNewsName(x,air)).filter(n=>n&&n.length>2);if(!names.length)continue;
+    const ctx=air?(jb.br?'(aeroporto OR cargas OR voos)':'(airport OR cargo OR flights)'):(jb.br?'(porto OR terminal OR navios)':'(port OR terminal OR vessels)');
+    const q=`(${names.map(n=>'"'+n+'"').join(' OR ')}) ${ctx} ${jb.br?N_PT:N_EN}`;
+    const p=gdeltQ.then(async()=>{const w=6000-(Date.now()-gdeltLast);if(w>0)await pgSleep(w);gdeltLast=Date.now();
+      const u='https://api.gdeltproject.org/api/v2/doc/doc?'+new URLSearchParams({query:q,mode:'artlist',maxrecords:'25',format:'json',timespan:'14d',sort:'DateDesc'});
+      const r=await fetch(u);const t=await r.text();if(!r.ok||t[0]!=='{')throw new Error('gdelt');return (JSON.parse(t).articles||[]).map(a=>({title:a.title,url:a.url,src:a.domain,date:a.seendate}));});
+    gdeltQ=p.catch(()=>null);
+    const res=p.then(arts=>{jb.part.forEach(x=>{const nm=norm(pgNewsName(x,air));const it=jb.part.length===1?arts:arts.filter(a=>norm(a.title||'').includes(nm));const v={items:it.slice(0,5),live:true};gdeltCache[(air?'a':'p')+x.code]=Promise.resolve(v);pgNewsHit[x.code]=v.items;});}).catch(()=>{});
+    await Promise.race([res,pgSleep(14000)]);}}
+/* --- aviso "não recomendado" / "atenção" com o detalhe do que está acontecendo --- */
+function pgIssues(x){const out=[],F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code],nm=pgLab(x),fdd=z=>z?z.split('-').reverse().join('/'):'';
+  (OPS[x.code]||[]).filter(pgOpsOn).forEach(a=>out.push({lv:a.lv,t:a.title,d:`${a.detail}${a.dwell_d?` A estimativa soma ${a.dwell_d} d de carga parada no terminal (premissa).`:''} Verificado em ${fdd(a.verified)}; reconfirmar até ${fdd(a.review_by)}.`,links:(a.sources||[]).map(z=>({url:z.url,t:z.name+(z.date?' · '+fdd(z.date):'')}))}));
+  (pgNewsHit[x.code]||[]).length&&out.push({lv:1,t:`${pgNewsHit[x.code].length} notícia(s) de interrupção nos últimos 14 dias`,d:'Notícias que citam o '+(pgMode==='air'?'aeroporto':'porto')+' junto de termos como atraso, congestionamento, backlog, greve ou fechamento. Leia para confirmar se afetam carga.',links:pgNewsHit[x.code].map(a=>({url:a.url,t:(a.title||'').slice(0,110)+' · '+(a.src||'')+(a.date?' · '+fdt2(a.date):'')}))});
+  if(F){(F.gdacs||[]).filter(e=>e.level!=='green').forEach(e=>out.push({lv:2,t:`Alerta de desastre GDACS ${e.level}`,d:e.name||e.title||'',links:e.url?[{url:e.url,t:'GDACS'}]:[]}));
+    (F.weather&&F.weather.flags||[]).filter(f=>f.lv>=2).forEach(f=>out.push({lv:2,t:'Clima: '+f.t,d:f.when?'a partir de '+fdt2(f.when):'próximas 72 h',links:[]}));
+    const m=F.metar;if(m&&(m.cat==='LIFR'||/TS/.test(m.wx||'')))out.push({lv:2,t:'Operação: condição crítica no METAR',d:m.raw||'',links:[]});}
+  const pw=pwCache[x.code];if(pw&&pw.chg!=null&&pw.chg<=-25)out.push({lv:1,t:`Queda de ${pw.chg}% nas escalas de navios na última semana`,d:'Fonte: IMF PortWatch.',links:[]});
+  return out.map(o=>({...o,gw:nm}));}
+function pgWarnHtml(c){if(c.road)return '';const I=[c.a,c.b].flatMap(pgIssues);if(!I.length)return '';const bad=I.some(o=>o.lv>=2);
+  return `<details class="pgwarn ${bad?'bad':'att'}"><summary><span class="pwb ${bad?'r':'a'}">${bad?'NÃO RECOMENDADO':'ATENÇÃO'}</span> ${esc([...new Set(I.map(o=>o.gw))].join(' e '))}: ${esc(I[0].t.slice(0,80))}${I.length>1?' +'+(I.length-1):''} <u>Ver o que está acontecendo</u></summary>
+    <ul>${I.map(o=>`<li><b>${esc(o.gw)} · ${esc(o.t)}</b>${o.d?`<span>${esc(o.d)}</span>`:''}${o.links.length?`<span class="lk">${o.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</span>`:''}</li>`).join('')}</ul></details>`;}
 async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code],out=[],name=pgLab(x),at=RISKF&&RISKF.generated_at,S=RISKF&&RISKF.sources||{};
   const src=(k,extra)=>`${S[k]?S[k].name:k}${extra?' · '+extra:''}${at?' · coletado '+fdt2(at):''}`;
   // alertas operacionais curados (fonte, data e validade)
@@ -1959,8 +1990,9 @@ function pgViewTabs(){if(!pgConsOn||!pgCons)return'';return `<div class="pgtabs"
 function gwPenalty(x){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code];let p=0;const why=[];
   if(F){(F.weather&&F.weather.flags||[]).forEach(f=>{const v=f.lv>=2?2:.5;p+=v;why.push(`${f.t} (+${v} d)`);});
     const m=F.metar;if(m&&(m.cat==='LIFR'||/TS/.test(m.wx||''))){p+=2;why.push('METAR crítico (+2 d)');}else if(m&&m.cat==='IFR'){p+=1;why.push('METAR IFR (+1 d)');}
-    if(F.news&&F.news.items&&F.news.items.length){p+=1;why.push(`${F.news.items.length} notícia(s) de interrupção (+1 d)`);}
+    if(F.news&&F.news.items&&F.news.items.length&&!(pgNewsHit[x.code]&&pgNewsHit[x.code].length)){p+=1;why.push(`${F.news.items.length} notícia(s) de interrupção (+1 d)`);}
     (F.gdacs||[]).forEach(e=>{if(e.level!=='green'){p+=2;why.push(`alerta GDACS ${e.level} (+2 d)`);}});}
+  if(pgNewsHit[x.code]&&pgNewsHit[x.code].length){p+=1;why.push(`${pgNewsHit[x.code].length} notícia(s) de interrupção em 14 dias (+1 d)`);}
   const pw=pwCache[x.code];if(pw&&pw.chg!=null&&pw.chg<=-25){p+=2;why.push(`queda de ${pw.chg}% nas escalas (+2 d)`);}
   return {p,why};}
 function pgScore(c){if(c.road)return {s:c.tot,why:[]};const ch=pgMode==='sea'?pgChoke(c.geo):[];
