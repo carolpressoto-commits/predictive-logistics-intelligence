@@ -1623,6 +1623,16 @@ const fdt2=s=>{if(!s)return'';const d=new Date(/^\d{14}$/.test(s)?s.replace(/^(\
 async function pgLiveWx(x){try{const j=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${x.c[1]}&longitude=${x.c[0]}&hourly=weather_code,wind_gusts_10m,precipitation&forecast_days=3&wind_speed_unit=kn&timezone=UTC`).then(r=>r.json());
   const h=j.hourly||{},f=[];const i1=(h.weather_code||[]).findIndex(c=>c>=95);if(i1>=0)f.push({lv:2,t:'Trovoada prevista',when:h.time[i1]});const g=Math.max(...(h.wind_gusts_10m||[0]));if(g>=34)f.push({lv:2,t:`Rajadas até ${Math.round(g)} nós`});else if(g>=25)f.push({lv:1,t:`Rajadas até ${Math.round(g)} nós`});
   const p=Math.max(...(h.precipitation||[0]));if(p>=8)f.push({lv:1,t:`Chuva forte (até ${Math.round(p)} mm/h)`});return {flags:f,live:true};}catch(e){return null;}}
+const BR_AIR={GRU:'Guarulhos',VCP:'Viracopos',GIG:'Galeão',SDU:'Santos Dumont',CNF:'Confins',CGH:'Congonhas',POA:'Salgado Filho',CWB:'Afonso Pena',FLN:'Hercílio Luz',REC:'Guararapes',SSA:'aeroporto de Salvador',FOR:'aeroporto de Fortaleza',BSB:'aeroporto de Brasília',MAO:'aeroporto de Manaus',VIX:'aeroporto de Vitória',NVT:'aeroporto de Navegantes',JOI:'aeroporto de Joinville'};
+const N_PT='(fechado OR fechamento OR greve OR paralisação OR atrasos OR suspensos OR interditado OR congestionamento OR fila OR acidente OR apagão OR temporal)',N_EN='(closed OR closure OR strike OR delays OR suspended OR disruption OR shutdown OR congestion OR outage OR accident OR storm)';
+function pgNewsQ(x,air){const br=(air?x.cc:x.code.slice(0,2))==='BR';if(air){if(BR_AIR[x.code])return BR_AIR[x.code].startsWith('aeroporto')?`"${BR_AIR[x.code]}" ${N_PT}`:`"${BR_AIR[x.code]}" (aeroporto OR voos OR cargas) ${N_PT}`;const c=(x.city||'').split('/')[0].trim();return br?`"aeroporto de ${c}" ${N_PT}`:`"${c} airport" ${N_EN}`;}
+  return br?`"porto de ${x.n}" ${N_PT}`:`"port of ${x.n}" ${N_EN}`;}
+let gdeltQ=Promise.resolve(),gdeltLast=0;const gdeltCache={};
+function pgGdelt(x,air){const k=(air?'a':'p')+x.code;if(gdeltCache[k])return gdeltCache[k];
+  const p=gdeltQ.then(async()=>{const w=6000-(Date.now()-gdeltLast);if(w>0)await pgSleep(w);gdeltLast=Date.now();
+    const u='https://api.gdeltproject.org/api/v2/doc/doc?'+new URLSearchParams({query:pgNewsQ(x,air),mode:'artlist',maxrecords:'5',format:'json',timespan:'72h',sort:'DateDesc'});
+    const r=await fetch(u);const t=await r.text();if(!r.ok||t[0]!=='{')throw new Error('gdelt');const j=JSON.parse(t);return {items:(j.articles||[]).map(a=>({title:a.title,url:a.url,src:a.domain,date:a.seendate})),live:true};});
+  gdeltQ=p.catch(()=>null);gdeltCache[k]=p.catch(()=>null);return gdeltCache[k];}
 async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code],out=[],name=pgLab(x),at=RISKF&&RISKF.generated_at,S=RISKF&&RISKF.sources||{};
   const src=(k,extra)=>`${S[k]?S[k].name:k}${extra?' · '+extra:''}${at?' · coletado '+fdt2(at):''}`;
   // clima
@@ -1636,9 +1646,10 @@ async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gate
     else out.push({lv:-1,cat:'Operação',t:`${name}: METAR indisponível`,d:'Conferir status do aeroporto e NOTAMs (fechamento de pista, obras, restrições).'});
     out.push({lv:-1,cat:'Operação',t:`${name}: NOTAMs e restrições operacionais`,d:'Ainda não monitorado: fechamento de pista, obras, restrição de horário. Integração com NOTAM exige chave (FAA ou DECEA).'});}
   // notícias
-  const n=F&&F.news;if(n){if(n.items.length)out.push({lv:1,cat:'Notícias',t:`${name}: ${n.items.length} notícia${n.items.length>1?'s':''} sobre interrupção nas últimas 72 h`,d:'',news:n.items.slice(0,3),src:src('news')});
-      else out.push({lv:0,cat:'Notícias',t:`${name}: nenhuma notícia de interrupção nas últimas 72 h`,d:'',src:src('news')});}
-  else out.push({lv:-1,cat:'Notícias',t:`${name}: notícias não monitoradas`,d:RISKF?'Gateway fora da lista do feed de notícias; conferir greves, fechamentos e acidentes.':'Feed de riscos indisponível agora; conferir greves, fechamentos e acidentes.'});
+  let n=F&&F.news;if(!n||(!n.items.length&&RISKF&&RISKF.status&&RISKF.status.news&&(RISKF.status.news.errors||[]).some(e=>e.startsWith(x.code+':')))){const ln=await pgGdelt(x,air);if(ln)n=ln;}
+  if(n){if(n.items.length)out.push({lv:1,cat:'Notícias',t:`${name}: ${n.items.length} notícia${n.items.length>1?'s':''} sobre interrupção nas últimas 72 h`,d:'',news:n.items.slice(0,3),src:n.live?'GDELT · consulta ao vivo':src('news')});
+      else out.push({lv:0,cat:'Notícias',t:`${name}: nenhuma notícia de interrupção nas últimas 72 h`,d:'',src:n.live?'GDELT · consulta ao vivo':src('news')});}
+  else out.push({lv:-1,cat:'Notícias',t:`${name}: notícias não monitoradas`,d:'Não foi possível consultar notícias agora; conferir greves, fechamentos e acidentes.'});
   // desastres naturais
   const g=F&&F.gdacs;if(g&&g.length)g.forEach(e=>out.push({lv:e.level==='red'?2:e.level==='orange'?1:0,cat:'Evento natural',t:`${name}: ${({TC:'ciclone',FL:'inundação',EQ:'terremoto',VO:'vulcão',DR:'seca',WF:'incêndio florestal'})[e.type]||e.type} ${e.name?esc(e.name):''} a ${e.km} km`,d:`alerta ${e.level==='red'?'vermelho':e.level==='orange'?'laranja':'verde'}`,src:src('gdacs')}));
   else if(F&&RISKF.status&&RISKF.status.gdacs&&RISKF.status.gdacs.ok)out.push({lv:0,cat:'Evento natural',t:`${name}: sem alerta de desastre natural próximo`,d:'',src:src('gdacs')});
