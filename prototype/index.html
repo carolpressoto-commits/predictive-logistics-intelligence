@@ -383,7 +383,7 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
 #report section{margin-top:16px;break-inside:auto}.rp-d{break-before:page}.rp-h{display:flex;flex-direction:column;gap:10px;border-bottom:3px solid #0d1b2e;padding-bottom:10px}.rp-logos{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:10px}.rp-logos img{max-height:46px;max-width:45%}
 .rp-k{font-size:9pt;letter-spacing:.04em;color:#14a394;font-weight:700}.rp-s,#report td span{color:#5a6a82;font-size:9pt}.rp-t{width:100%;border-collapse:collapse;font-size:9.5pt}.rp-t th{text-align:left;background:#eef2f7;padding:5px 6px;font-size:8.5pt}.rp-t td:nth-last-child(-n+2){white-space:nowrap}.rp-t td{padding:5px 6px;border-bottom:1px solid #d5e0f0;vertical-align:top}.rp-t tr.on td{background:#e6f7f4;font-weight:600}
 .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rp-r{padding-left:0;list-style:none;margin:0;display:grid;gap:4px}.rp-r li{padding:4px 8px;border-left:3px solid #c9d6ea;font-size:9.5pt}.rp-r li span{display:block;color:#5a6a82;font-size:8.5pt}.rp-r li.l2{border-color:#e5484d}.rp-r li.l1{border-color:#e8a200}.rp-r li.l0{border-color:#14a394}.rp-r li.ln{border-color:#9aa7b8}
-.rp-map svg{width:100%;height:auto;border:1px solid #d5e0f0}.rp-m p{font-size:8.5pt;color:#3c4c63}}
+.rp-keep{break-inside:avoid}.rp-map svg{width:100%;height:auto;border:1px solid #d5e0f0}.rp-m p{font-size:8.5pt;color:#3c4c63}}
 .pill.rec{background:var(--y);color:#030c1a;border-color:var(--y)}.pgr.isrec{border-color:var(--y);background:linear-gradient(90deg,rgba(47,198,180,.12),transparent 60%)}.pgr.isfast:not(.isrec){border-style:dashed}.pgevs{color:var(--yt)}.pgetd{margin:0 0 8px}
 [hidden]{display:none!important}
 .pgform>:nth-child(1){grid-area:col}.pgform>:nth-child(2){grid-area:dst}.pgform>:nth-child(3){grid-area:etd}.pgform>:nth-child(4){grid-area:mod}.pgform>:nth-child(5){grid-area:btn;align-self:end;justify-self:stretch;min-height:44px}
@@ -393,6 +393,7 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
 .pgtog{display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;flex-wrap:wrap}.pgtog input{width:18px;height:18px;accent-color:var(--y)}#pgWhBox{margin-top:8px}
 .pgcons{border:1px solid var(--y);border-radius:2px;padding:10px 12px;margin-bottom:10px;background:linear-gradient(180deg,rgba(47,198,180,.06),transparent)}.sg-cons{background:#e8a200}
 .pgwhI{background:none;border:0}.pgwhI span{display:grid;place-items:center;width:34px;height:22px;background:#e8a200;color:#030c1a;font:700 10px var(--mono);border:2px solid #fff;border-radius:2px;box-shadow:0 2px 6px #0008}
+.pgctl a{width:auto!important;padding:0 10px;font:600 12px/30px var(--mono)!important;color:#0d1b2e!important;background:#fff}.pgctl a:hover{background:#e6f7f4}
 </style>
 <script>try{const t=localStorage.getItem("dli-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -494,8 +495,8 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
       <form class="pgform" id="pgForm" autocomplete="off">
         <div><span class="f">Coleta</span><div id="pgList"></div><button type="button" class="pgaddbtn" id="pgAdd">+ Adicionar endereço de coleta</button>
           <label class="pgtog"><input type="checkbox" id="pgCons"> <b>Buyer's consol</b> <span class="small muted">consolidar os fornecedores num armazém antes do embarque</span></label>
-          <div id="pgWhBox" hidden><span class="f">Armazém de consolidação (opcional)</span><div class="pgdrow"><input id="pgWh" class="inp" placeholder="Endereço do armazém escolhido, se já houver"><button type="button" class="pgsrch" id="pgWhS" aria-label="Conferir armazém"></button></div><div class="pgchk small" id="pgWhC"></div></div></div>
-        <div><label class="f" for="pgDest">Entrega (destino)</label><div class="pgdrow"><input id="pgDest" class="inp" value="" placeholder="Endereço, CEP ou cidade"><button type="button" class="pgsrch" id="pgDestS" aria-label="Conferir destino"></button></div><div class="pgchk small" id="pgDestC"></div></div>
+          <div id="pgWhBox" hidden><span class="f">Armazém de consolidação (opcional)</span><div class="pgdrow"><input id="pgWh" class="inp" placeholder="Vazio: a plataforma recomenda onde consolidar"><button type="button" class="pgsrch" id="pgWhS" aria-label="Conferir armazém"></button></div><div class="pgchk small" id="pgWhC"></div></div></div>
+        <div><label class="f" for="pgDest">Entrega (destino)</label><div class="pgdrow"><input id="pgDest" class="inp" value="" placeholder="Vazio: porto do Brasil com menor trânsito"><button type="button" class="pgsrch" id="pgDestS" aria-label="Conferir destino"></button></div><div class="pgchk small" id="pgDestC"></div></div>
         <div><label class="f" for="pgEtd">Semana do ETD (opcional)</label><input id="pgEtd" type="date" class="inp" aria-describedby="pgEtdH"><span class="small muted" id="pgEtdH">sem data: cenário atual</span></div>
         <fieldset class="pgmode"><legend class="f">Modal</legend><label><input type="radio" name="pgm" value="sea" checked> Marítimo</label><label><input type="radio" name="pgm" value="air"> Aéreo</label></fieldset>
         <button class="btn y" type="submit">Comparar rotas</button>
@@ -1522,12 +1523,13 @@ function pgNear(c,mode){if(mode==='air'){const all=GPA.map(a=>({...a,d:km(c,a.c)
   return GPP.filter(p=>MAJOR.has(p.code)).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:km(c,p.c),tag:'porto de contêiner'})).sort((x,y)=>x.d-y.d).slice(0,3);}
 const roadDays=k=>Math.max(.3,k*PRM.roadF/PRM.roadKmD);
 function pgSeaLeg(a,b){const r=SEA[a+'-'+b]||SEA[b+'-'+a];if(!r)return null;return {nm:r[0],g:SEA[a+'-'+b]?r[1]:r[1].slice().reverse()};}
-function pgCombos(o,d,mode){const OG=pgNear(o.c,mode),DG=pgNear(d.c,mode),out=[];
+function pgBR(mode){return mode==='air'?GPA.filter(a=>a.cc==='BR'&&a.big).map(a=>({...a,d:0,tag:'internacional'})):GPP.filter(p=>MAJOR.has(p.code)&&p.code.startsWith('BR')).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:0,tag:'porto de contêiner'}));}
+function pgCombos(o,d,mode){const OG=pgNear(o.c,mode),DG=d.any?pgBR(mode):pgNear(d.c,mode),out=[];
   for(const a of OG)for(const b of DG){if(a.code===b.code)continue;let main,geo,dist;
     if(mode==='air'){dist=km(a.c,b.c);main=dist/PRM.airKmh/24+2*PRM.airD;const it=d3.geoInterpolate(a.c,b.c);geo=d3.range(0,1.0001,.04).map(it);}
     else{const s=pgSeaLeg(a.code,b.code);if(!s)continue;dist=s.nm*1.852;main=s.nm/PRM.seaKn/24+2*PRM.portD;geo=[a.c,...s.g.slice(1,-1),b.c];}
-    const r1=roadDays(a.d),r2=roadDays(b.d);out.push({a,b,r1,r2,main,dist,geo,tot:r1+main+r2});}
-  const direct=km(o.c,d.c);if(direct<2500)out.push({road:true,dist:direct*PRM.roadF,r1:roadDays(direct),r2:0,main:0,tot:roadDays(direct),geo:[o.c,d.c]});
+    const r1=roadDays(a.d),r2=d.any?0:roadDays(b.d);out.push({a,b,r1,r2,main,dist,geo,tot:r1+main+r2});}
+  const direct=d.any?1e9:km(o.c,d.c);if(direct<2500)out.push({road:true,dist:direct*PRM.roadF,r1:roadDays(direct),r2:0,main:0,tot:roadDays(direct),geo:[o.c,d.c]});
   return {OG,DG,list:out.sort((x,y)=>x.tot-y.tot).slice(0,6)};}
 /* --- address rows --- */
 const PG_ICO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
@@ -1541,10 +1543,10 @@ function pgRow(v=''){const d=document.createElement('div');d.className='pgrow';d
   d.querySelector('.pgdel').addEventListener('click',()=>{if($('#pgList').children.length>1){d.remove();pgNum();}else{inp.value='';out.textContent='';}});$('#pgList').appendChild(d);pgNum();return d;}
 function pgNum(){[...$('#pgList').children].forEach((r,i)=>{r.querySelector('.pgn').textContent=i+1;});$('#pgAdd').disabled=$('#pgList').children.length>=5;}
 async function pgRun(){const lines=[...document.querySelectorAll('#pgList .pgin')].map(i=>i.value.trim()).filter(Boolean),dq=$('#pgDest').value.trim();const out=$('#pgOut');
-  if(!lines.length||!dq){out.innerHTML='<p class="small" style="margin-top:12px">Informe ao menos um endereço de coleta e o destino.</p>';return;}
+  if(!lines.length){out.innerHTML='<p class="small" style="margin-top:12px">Informe ao menos um endereço de coleta.</p>';return;}
   out.innerHTML='<p class="small muted" style="margin-top:12px">Localizando endereços e calculando combinações…</p>';
   try{await gpLoad();await pgLoadAir();await pgLoadSea();}catch(e){out.innerHTML='<p class="small" style="margin-top:12px">Bases de portos, aeroportos ou rotas indisponíveis.</p>';return;}
-  pgLoadCtry();pgDest={q:dq,g:await pgGeocode(dq)};pgRes=[];pgAct=0;
+  pgLoadCtry();pgDest=dq?{q:dq,g:await pgGeocode(dq)}:{q:'Brasil (porto mais rápido)',g:{c:[-46.33,-23.96],lab:'Brasil',exact:true},any:true};pgRes=[];pgAct=0;
   for(const q of lines){const g=await pgGeocode(q);pgRes.push({q,g,cb:g&&pgDest.g?pgCombos(g,pgDest.g,pgMode):null,sel:0});}
   const ev=$('#pgEtd').value;pgEtd=ev&&D(ev)>=addD(new Date(),-1)?D(ev):null;await pgConsBuild();
   pgZ=null;pgFit=true;pgRender();if(pgEtd)pgScan();}
@@ -1581,26 +1583,29 @@ function pgLeafDraw(){const el=$('#pgLeaf');if(!el)return false;el.hidden=false;
     if(!gl){setTimeout(fail,0);}else{gl.on('load',()=>{pgTileOk=true;});gl.on('error',e=>{if(!pgTileOk)setTimeout(fail,1500);});setTimeout(()=>{if(!pgTileOk)fail();},9000);}
     PGLG=LF.layerGroup().addTo(PGLM);if(keep)PGLM.setView(keep.c,keep.z,{animate:false});else pgFit=true;}
   PGLG.clearLayers();const air=pgMode==='air',light=document.documentElement.dataset.theme==='light',mainC=light?'#0d1b2e':'#e8f7f5',roadC=light?'#14a394':'#2fc6b4';
-  const ll=c=>[c[1],c[0]],pts=[ll(pgDest.g.c)],seen=new Set();
+  const ll=c=>[c[1],c[0]],pts=pgDest.any?[]:[ll(pgDest.g.c)],foc=[],seen=new Set();
   const tip=(m,t,perm,dir)=>m.bindTooltip(esc(t),{permanent:perm,direction:dir||'right',offset:[10,0],className:'pgtip'+(perm?' on':'')});
-  const CR=pgConsR();if(CR){CR.feed.forEach(f=>{const i=pgRes.indexOf(f.r);pts.push(ll(f.r.g.c));LF.polyline([ll(f.r.g.c),ll(CR.g.c)],{color:'#8fb4e8',weight:2.5,dashArray:'3 6',lineCap:'round'}).addTo(PGLG);
+  const CR=pgConsR();if(CR){CR.feed.forEach(f=>{const i=pgRes.indexOf(f.r);pts.push(ll(f.r.g.c));foc.push(ll(f.r.g.c));LF.polyline([ll(f.r.g.c),ll(CR.g.c)],{color:'#8fb4e8',weight:2.5,dashArray:'3 6',lineCap:'round'}).addTo(PGLG);
     const pin=LF.marker(ll(f.r.g.c),{icon:LF.divIcon({className:'pgpinI',html:`<span>${i+1}</span>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(PGLG);tip(pin,f.r.q.split(',')[0].slice(0,28),true,'left');pin.getTooltip().options.offset=[-14,0];});}
-  pgList().forEach((r,i)=>{if(!r.g||!r.cb||!r.cb.list.length)return;const s=r.cb.list[r.sel];pts.push(ll(r.g.c));
+  pgList().forEach((r,i)=>{if(!r.g||!r.cb||!r.cb.list.length)return;const s=r.cb.list[r.sel];pts.push(ll(r.g.c));foc.push(ll(r.g.c));r.cb.OG.forEach(x=>foc.push(ll(x.c)));if(!s.road)foc.push(ll(s.a.c));else foc.push(...s.geo.map(ll));
     r.cb.OG.concat(r.cb.DG).forEach(x=>{const used=!s.road&&(x.code===s.a.code||x.code===s.b.code);pts.push(ll(x.c));if(used||seen.has(x.code))return;seen.add(x.code);
       const m=LF.circleMarker(ll(x.c),{radius:6,color:'#8fb4e8',weight:2,fillColor:light?'#fff':'#030c1a',fillOpacity:1}).addTo(PGLG);tip(m,`${pgLab(x)} · ${Math.round(x.d)} km · toque para usar`,false,'top');
       m.on('click',()=>{if(r.isCons){const j=r.cb.list.findIndex(c=>!c.road&&(c.a.code===x.code||c.b.code===x.code));if(j>=0){r.sel=j;pgFit=false;pgRender();}return;}let k=-1,rr=r;pgRes.forEach(q=>{if(k<0&&q.cb){const j=q.cb.list.findIndex(c=>!c.road&&(c.a.code===x.code||c.b.code===x.code));if(j>=0){k=j;rr=q;}}});if(k>=0){pgAct=pgRes.indexOf(rr);rr.sel=k;pgFit=false;pgRender();}});});
     const road=g=>LF.polyline(g.map(ll),{color:roadC,weight:3,dashArray:'6 7',lineCap:'round'}).addTo(PGLG);
-    if(s.road)road(s.geo);else{road([r.g.c,s.a.c]);road([s.b.c,pgDest.g.c]);const g=s.geo.map(ll);s.geo.forEach(c=>pts.push(ll(c)));
+    if(s.road)road(s.geo);else{road([r.g.c,s.a.c]);if(!pgDest.any)road([s.b.c,pgDest.g.c]);const g=s.geo.map(ll);s.geo.forEach(c=>pts.push(ll(c)));
       LF.polyline(g,{color:roadC,weight:9,opacity:.22}).addTo(PGLG);LF.polyline(g,{color:mainC,weight:2.6}).addTo(PGLG);
       [s.a,s.b].forEach(x=>{if(seen.has('S'+x.code))return;seen.add('S'+x.code);const m=LF.circleMarker(ll(x.c),{radius:9,color:light?'#fff':'#030c1a',weight:2,fillColor:roadC,fillOpacity:1}).addTo(PGLG);tip(m,(air?'✈ ':'⚓ ')+pgLab(x),true);});}
     if(r.isCons){const w=LF.marker(ll(r.g.c),{icon:LF.divIcon({className:'pgwhI',html:'<span>CFS</span>',iconSize:[34,22],iconAnchor:[17,11]})}).addTo(PGLG);tip(w,'Consolidação · '+r.W.name,true,'left');w.getTooltip().options.offset=[-18,0];return;}
     const pin=LF.marker(ll(r.g.c),{icon:LF.divIcon({className:'pgpinI',html:`<span>${i+1}</span>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(PGLG);tip(pin,r.q.split(',')[0].slice(0,28),true,'left');pin.getTooltip().options.offset=[-14,0];});
-  const dm=LF.marker(ll(pgDest.g.c),{icon:LF.divIcon({className:'pgdstI',html:'<span></span>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(PGLG);tip(dm,'Entrega · '+pgDest.q.split(',')[0].slice(0,24),true);
-  setTimeout(()=>{if(!PGLM||!PGLM._loaded&&!PGLM._container)return;try{PGLM.invalidateSize();}catch(e){return;}if(pgFit){PGLM.fitBounds(LF.latLngBounds(pts),{padding:[40,40],maxZoom:11});pgFit=false;}},0);return true;}
+  if(!pgDest.any){const dm=LF.marker(ll(pgDest.g.c),{icon:LF.divIcon({className:'pgdstI',html:'<span></span>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(PGLG);tip(dm,'Entrega · '+pgDest.q.split(',')[0].slice(0,24),true);}
+  setTimeout(()=>{if(!PGLM||!PGLM._loaded&&!PGLM._container)return;try{PGLM.invalidateSize();}catch(e){return;}if(pgFit){PGLM.fitBounds(LF.latLngBounds(foc.length?foc:pts),{padding:[50,50],maxZoom:10});pgFit=false;}PGLM._pgAll=pts;PGLM._pgFoc=foc;},0);
+  if(!PGLM._pgCtl){const C=LF.Control.extend({onAdd(){const d=LF.DomUtil.create('div','leaflet-bar pgctl');d.innerHTML='<a href="#" role="button" title="Zoom nos endereços e portos de origem" data-v="f">Origem</a><a href="#" role="button" title="Ver a rota completa" data-v="a">Rota toda</a>';LF.DomEvent.disableClickPropagation(d);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const P=a.dataset.v==='a'?PGLM._pgAll:(PGLM._pgFoc.length?PGLM._pgFoc:PGLM._pgAll);if(P&&P.length)PGLM.fitBounds(LF.latLngBounds(P),{padding:[50,50],maxZoom:10});}));return d;}});PGLM._pgCtl=new C({position:'topright'}).addTo(PGLM);}
+  return true;}
 new MutationObserver(()=>{if(PGLT&&PGLM)PGLT.getMaplibreMap().setStyle(pgStyle());if(PGLM)pgLeafDraw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function pgDraw(tg){if(!tg&&window.LF&&!pgNoTiles&&pgDest&&pgDest.g&&$('#pgLeaf')){pgLeafDraw();return;}const svg=tg||$('#pgMap');if(!svg||!pgDest||!pgDest.g)return;const W=svg.clientWidth||+svg.getAttribute('width'),H=svg.clientHeight||+svg.getAttribute('height');if(!W)return;const air=pgMode==='air';
-  const act=pgList().filter(r=>r.g&&r.cb&&r.cb.list.length);const CRs=pgConsR();const pts=[pgDest.g.c];if(CRs)CRs.feed.forEach(f=>pts.push(f.r.g.c));act.forEach(r=>{pts.push(r.g.c);const s=r.cb.list[r.sel];pts.push(...s.geo);r.cb.OG.concat(r.cb.DG).forEach(x=>pts.push(x.c));});
-  const span=d3.max(pts,p=>km(p,pgDest.g.c))||0;const proj=(span>3500?d3.geoNaturalEarth1():d3.geoMercator()).fitExtent([[40,40],[W-40,H-40]],{type:'MultiPoint',coordinates:pts});
+function pgDraw(tg,focus){if(!tg&&window.LF&&!pgNoTiles&&pgDest&&pgDest.g&&$('#pgLeaf')){pgLeafDraw();return;}const svg=tg||$('#pgMap');if(!svg||!pgDest||!pgDest.g)return;const W=svg.clientWidth||+svg.getAttribute('width'),H=svg.clientHeight||+svg.getAttribute('height');if(!W)return;const air=pgMode==='air';
+  const act=pgList().filter(r=>r.g&&r.cb&&r.cb.list.length);const CRs=pgConsR();const pts=pgDest.any?[]:[pgDest.g.c];if(CRs)CRs.feed.forEach(f=>pts.push(f.r.g.c));act.forEach(r=>{pts.push(r.g.c);const s=r.cb.list[r.sel];pts.push(...s.geo);r.cb.OG.concat(r.cb.DG).forEach(x=>pts.push(x.c));});
+  let fp=pts;if(focus){fp=[];if(CRs)CRs.feed.forEach(f=>fp.push(f.r.g.c));act.forEach(r=>{fp.push(r.g.c);r.cb.OG.forEach(x=>fp.push(x.c));const s=r.cb.list[r.sel];if(!s.road)fp.push(s.a.c);});}
+  const span=d3.max(fp,p=>km(p,fp[0]))||0;const proj=(span>3500?d3.geoNaturalEarth1():d3.geoMercator()).fitExtent([[50,50],[W-50,H-50]],{type:'MultiPoint',coordinates:fp});
   const P=d3.geoPath(proj),L=land50||land;let h=`<defs><radialGradient id="pgSea" cx="50%" cy="45%" r="75%"><stop offset="0" class="pg-sea1"/><stop offset="1" class="pg-sea2"/></radialGradient><filter id="pgGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
     <rect width="${W}" height="${H}" fill="url(#pgSea)"/><g class="pgz"><path d="${P(d3.geoGraticule10())}" class="pg-grat"/>`;
   if(CTRY&&CTRY!=='loading'){h+=`<path d="${P(CTRY)}" class="pg-land"/><path d="${P(CTRY.b)}" class="pg-brd"/>`;}else h+=`<path d="${P(L)}" class="pg-land"/>`;
@@ -1609,13 +1614,13 @@ function pgDraw(tg){if(!tg&&window.LF&&!pgNoTiles&&pgDest&&pgDest.g&&$('#pgLeaf'
     r.cb.OG.concat(r.cb.DG).forEach(x=>{const used=!s.road&&(x.code===s.a.code||x.code===s.b.code);if(used||seen.has(x.code))return;seen.add(x.code);const [px,py]=proj(x.c);
       h+=`<g class="pg-alt" data-a="${i}" data-g="${x.code}" transform="translate(${px},${py})"><circle r="14" fill="transparent"/><circle r="4.5" class="pg-altc"/><title>${esc(pgLab(x))} · ${Math.round(x.d)} km · toque para usar</title></g>`;lab(x.c,pgLab(x),'pg-l2',0);});
     if(s.road){h+=`<path d="${P({type:'LineString',coordinates:s.geo})}" class="pg-road"/>`;}
-    else{h+=`<path d="${P({type:'LineString',coordinates:[r.g.c,s.a.c]})}" class="pg-road"/><path d="${P({type:'LineString',coordinates:[s.b.c,pgDest.g.c]})}" class="pg-road"/>`;
+    else{h+=`<path d="${P({type:'LineString',coordinates:[r.g.c,s.a.c]})}" class="pg-road"/>${pgDest.any?'':`<path d="${P({type:'LineString',coordinates:[s.b.c,pgDest.g.c]})}" class="pg-road"/>`}`;
       const d=P({type:'LineString',coordinates:s.geo});h+=`<path d="${d}" class="pg-glow" filter="url(#pgGlow)"/><path d="${d}" class="pg-main"/><path d="${d}" class="pg-flow"/>`;}});
   act.forEach(r=>{const s=r.cb.list[r.sel];if(s.road)return;[s.a,s.b].forEach(x=>{if(seen.has('S'+x.code))return;seen.add('S'+x.code);const [px,py]=proj(x.c);
     h+=`<g transform="translate(${px},${py})"><circle r="9" class="pg-gw"/>${air?'<path d="M-4 1L4 -3L1 4L0 1Z" class="pg-ico"/>':'<path d="M0 -4V4M-3 1Q0 5 3 1M-2 -2H2" class="pg-ico2"/>'}</g>`;lab(x.c,pgLab(x),'pg-l1',2);});});
   if(CRs)CRs.feed.forEach(f=>{const i=pgRes.indexOf(f.r);h+=`<path d="${P({type:'LineString',coordinates:[f.r.g.c,CRs.g.c]})}" fill="none" stroke="#8fb4e8" stroke-width="2" stroke-dasharray="3 6"/>`;const [px,py]=proj(f.r.g.c);h+=`<g transform="translate(${px},${py})"><path d="M0 0C-7 -9 -9 -13 -9 -17A9 9 0 0 1 9 -17C9 -13 7 -9 0 0Z" class="pg-pin"/><text y="-14" text-anchor="middle" class="pg-pinn">${i+1}</text></g>`;lab(f.r.g.c,f.r.q.split(',')[0].slice(0,24),'pg-l1',3);});
   act.forEach(r=>{if(r.isCons){const [px,py]=proj(r.g.c);h+=`<g transform="translate(${px},${py})"><rect x="-15" y="-9" width="30" height="18" rx="2" class="pg-gw"/><text y="4" text-anchor="middle" class="pg-pinn">CFS</text></g>`;lab(r.g.c,'Consolidação · '+r.W.name,'pg-l1',3);return;}const i=pgRes.indexOf(r);const [px,py]=proj(r.g.c);h+=`<g transform="translate(${px},${py})"><path d="M0 0C-7 -9 -9 -13 -9 -17A9 9 0 0 1 9 -17C9 -13 7 -9 0 0Z" class="pg-pin"/><text y="-14" text-anchor="middle" class="pg-pinn">${i+1}</text></g>`;lab(r.g.c,r.q.split(',')[0].slice(0,24),'pg-l1',3);});
-  {const [px,py]=proj(pgDest.g.c);h+=`<g transform="translate(${px},${py})"><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" class="pg-dst"/></g>`;lab(pgDest.g.c,'Entrega · '+pgDest.q.split(',')[0].slice(0,20),'pg-l1',3);}
+  if(!pgDest.any){const [px,py]=proj(pgDest.g.c);h+=`<g transform="translate(${px},${py})"><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" class="pg-dst"/></g>`;lab(pgDest.g.c,'Entrega · '+pgDest.q.split(',')[0].slice(0,20),'pg-l1',3);}
   const boxes=[];labels.sort((a,b)=>b.pri-a.pri).forEach(l=>{const w=l.t.length*6.6+12,hh=18;const opts=[[12,-22],[12,6],[-w-12,-22],[-w-12,6],[-w/2,-34],[-w/2,14]];
     for(const [dx,dy] of opts){const b=[l.x+dx,l.y+dy,w,hh];if(b[0]<4||b[0]+w>W-4||b[1]<4||b[1]+hh>H-4)continue;if(boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+w>o[0]&&b[1]<o[1]+o[3]&&b[1]+hh>o[1]))continue;boxes.push(b);
       h+=`<g class="${l.cls}" transform="translate(${b[0]},${b[1]})"><rect width="${w}" height="${hh}" rx="2"/><text x="6" y="13">${esc(l.t)}</text></g>`;break;}});
@@ -1724,7 +1729,7 @@ function pgSync(){const r=pgConsActive()?null:pgRes[pgAct],c=r&&r.cb&&r.cb.list[
 function pgInit(){if($('#pgForm').dataset.ok){pgSync();return;}$('#pgForm').dataset.ok=1;
   pgRow('');
   $('#pgAdd').addEventListener('click',()=>{pgRow().querySelector('input').focus();});
-  $('#pgWhS').innerHTML=PG_ICO;$('#pgWhS').addEventListener('click',()=>pgCheck($('#pgWh'),$('#pgWhC')));$('#pgCons').addEventListener('change',async e=>{pgConsOn=e.target.checked;$('#pgWhBox').hidden=!pgConsOn;if(pgRes.length){await pgConsBuild();pgFit=true;pgRender();}});
+  $('#pgWhS').innerHTML=PG_ICO;$('#pgWh').addEventListener('input',()=>{$('#pgWhC').textContent='';});$('#pgWh').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pgCheck($('#pgWh'),$('#pgWhC'));}});$('#pgWhS').addEventListener('click',()=>pgCheck($('#pgWh'),$('#pgWhC')));$('#pgCons').addEventListener('change',async e=>{pgConsOn=e.target.checked;$('#pgWhBox').hidden=!pgConsOn;if(pgRes.length){await pgConsBuild();pgFit=true;pgRender();}});
   $('#repOpen').addEventListener('click',pgReportOpen);$('#repCancel').addEventListener('click',()=>{$('#repDlg').hidden=true;});$('#repGo').addEventListener('click',pgReportBuild);pgLogoInput('#repOwn',LOGO_KEY);pgLogoInput('#repCli',null);try{$('#repBy').value=localStorage.getItem('pli-rep-by')||'';}catch(e){}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#repDlg').hidden)$('#repDlg').hidden=true;});
   $('#pgDestS').innerHTML=PG_ICO;$('#pgDestS').addEventListener('click',()=>pgCheck($('#pgDest'),$('#pgDestC')));$('#pgDest').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pgCheck($('#pgDest'),$('#pgDestC'));}});$('#pgDest').addEventListener('input',()=>{$('#pgDestC').textContent='';});
@@ -1837,7 +1842,7 @@ async function pgReportBuild(){const cli=$('#repClient').value.trim()||'Cliente'
     <h3>Trecho de cada fornecedor até ${esc(cons.o.W.name)}</h3><table class="rp-t"><thead><tr><th>#</th><th>Fornecedor</th><th>Estrada</th><th>Tempo</th></tr></thead><tbody>${cons.o.feed.map(f=>`<tr><td>${pgRes.indexOf(f.r)+1}</td><td>${esc(f.r.q)}</td><td>${Math.round(f.km).toLocaleString('pt-BR')} km</td><td>${dd(f.d)}</td></tr>`).join('')}</tbody></table>
     <h3>Riscos da rota consolidada</h3><ul class="rp-r">${sigHtml(cons.sig.filter(x=>x.lv>=0).sort((a,b)=>b.lv-a.lv))}${sigHtml(cons.sig.filter(x=>x.lv<0))}</ul>
     <p class="rp-s">Consolidação: ${CONS_D} dias de recebimento e estufagem (premissa). Km de caminhão: soma dos trechos rodoviários até o porto ou aeroporto de embarque, indicador de custo.</p></section>`:''}
-  <section class="rp-map"><h2>${cons?'Mapa da rota consolidada':'Mapa das rotas recomendadas'}</h2><svg id="repMap" width="680" height="380"></svg><p class="rp-s">Linha tracejada: trecho rodoviário. Linha contínua: ${air?'voo':'navegação pela rota marítima mais curta'}. Pinos numerados: coletas. Losango: entrega.${cons?' Quadrado CFS: armazém de consolidação; tracejado azul: fornecedor até o armazém.':''}</p></section>
+  <section class="rp-map"><h2>${cons?'Mapa da rota consolidada':'Mapa das rotas recomendadas'}</h2><div class="rp-keep"><h3>Coleta e ${air?'aeroporto':'porto'} de embarque</h3><svg id="repMapF" width="680" height="360"></svg></div><div class="rp-keep"><h3>Rota completa</h3><svg id="repMap" width="680" height="330"></svg></div><p class="rp-s">Linha tracejada: trecho rodoviário. Linha contínua: ${air?'voo':'navegação pela rota marítima mais curta'}. Pinos numerados: coletas. Losango: entrega.${cons?' Quadrado CFS: armazém de consolidação; tracejado azul: fornecedor até o armazém.':''}</p></section>
   ${rows.map(x=>`<section class="rp-d"><h2>${pgRes.indexOf(x.r)+1}. ${esc(x.r.q)}</h2><p class="rp-s">${esc(x.r.g.lab)}</p>
     <div class="rp-grid"><div><h3>Por distância</h3><p>${air?'Aeroportos':'Portos'} mais próximos: ${x.r.cb.OG.map(g=>esc(pgLab(g))+' ('+Math.round(g.d)+' km)').join(', ')}</p><p>Mais rápida: <b>${esc(lab(x.bt))}</b>, ${n1(x.bt.tot)} d porta a porta.</p></div>
     <div><h3>Por cenário</h3><p>Recomendada: <b>${esc(lab(x.bs))}</b>, ${n1(x.bs.tot)} d estimados${x.sc.why.length?', com penalidades: '+x.sc.why.map(esc).join('; '):', sem penalidades de risco no momento'}.</p></div></div>
@@ -1847,9 +1852,9 @@ async function pgReportBuild(){const cli=$('#repClient').value.trim()||'Cliente'
     <p>Ideal por cenário = dias estimados + penalidades: clima severo previsto (+2 d) ou moderado (+0,5 d); METAR crítico (+2 d) ou IFR (+1 d); notícias de interrupção nas últimas 72 h (+1 d); alerta GDACS laranja ou vermelho (+2 d); queda de 25% ou mais nas escalas do porto (+2 d); ponto de estrangulamento na rota (+0,5 d).</p>
     <p>Fontes: portos UN/LOCODE; aeroportos OurAirports; rotas marítimas searoute (Eurostat); clima Open-Meteo; METAR aviationweather.gov (NOAA); notícias GDELT; alertas GDACS; atividade portuária IMF PortWatch; geocodificação OpenStreetMap (Nominatim) e ViaCEP. ${RISKF?'Sinais coletados em '+fdt2(RISKF.generated_at)+'.':''}</p></section>`;
   // map
-  const svg=$('#repMap');pgDraw(svg);
+  const svg=$('#repMap'),svgF=$('#repMapF');pgDraw(svg);pgDraw(svgF,true);
   btn.disabled=false;btn.textContent='Gerar PDF';$('#repDlg').hidden=true;
-  const prevTheme=document.documentElement.dataset.theme;document.documentElement.dataset.theme='light';document.body.classList.add('printing');pgDraw(svg);
+  const prevTheme=document.documentElement.dataset.theme;document.documentElement.dataset.theme='light';document.body.classList.add('printing');pgDraw(svg);pgDraw(svgF,true);
   const done=()=>{document.body.classList.remove('printing');document.documentElement.dataset.theme=prevTheme||'';window.removeEventListener('afterprint',done);};
   window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print();}catch(e){done();}},300);}
 
