@@ -29,4 +29,6 @@ jobs:
           SUPABASE_INGEST_PASSWORD: ${{ secrets.SUPABASE_INGEST_PASSWORD }}
           SUPABASE_PROJECT_REF: bsdaylsubzjidhjwsljs
           SUPABASE_REGION: sa-east-1
-        run: python -m app.collectors.ais_hourly --seconds 600
+        run: |
+          if [ -z "$SUPABASE_INGEST_PASSWORD" ] || [ -z "$AISSTREAM_API_KEY" ]; then echo "Segredos ainda não configurados: nada a coletar."; exit 0; fi
+          python -m app.collectors.ais_hourly --seconds 600

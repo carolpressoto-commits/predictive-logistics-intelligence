@@ -220,7 +220,7 @@ Show alternatives side by side:
 
 Visual design:
 - Premium enterprise interface.
-- Navy, white and yellow accents.
+- Navy, white and teal accents.
 - Strong typography and clear hierarchy.
 - High-quality map interactions.
 - Subtle animations.
