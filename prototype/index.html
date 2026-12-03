@@ -1628,13 +1628,17 @@ function pgSvcTxt(c){const v=c.svc;if(v===undefined||v===null)return '';const ca
 /* --- rede aérea real: rotas publicadas por aeroporto (Wikipedia, "Airlines and destinations"; Wikidata para o código IATA) --- */
 const WP='https://en.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&',WD='https://www.wikidata.org/w/api.php?origin=*&format=json&';
 const wpMem={};const WPTTL=6*864e5;
-function wpCache(k,f){if(wpMem[k])return wpMem[k];try{const v=JSON.parse(localStorage.getItem('wp:'+k)||'null');if(v&&Date.now()-v.t<WPTTL)return wpMem[k]=Promise.resolve(v.d);}catch(e){}
-  return wpMem[k]=f().then(d=>{try{localStorage.setItem('wp:'+k,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;}).catch(e=>{delete wpMem[k];throw e;});}
+function wpCache(k,f){if(wpMem[k])return wpMem[k];try{const v=JSON.parse(localStorage.getItem('wp2:'+k)||'null');if(v&&Date.now()-v.t<WPTTL)return wpMem[k]=Promise.resolve(v.d);}catch(e){}
+  return wpMem[k]=f().then(d=>{try{localStorage.setItem('wp2:'+k,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;}).catch(e=>{delete wpMem[k];throw e;});}
 const wj=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
 async function wpResolve(titles){const out={};const T=[...new Set(titles)];for(let i=0;i<T.length;i+=50){const j=await wj(WP+'action=query&redirects=1&titles='+encodeURIComponent(T.slice(i,i+50).join('|')));
     const m={};(j.query.normalized||[]).forEach(n=>m[n.from]=n.to);const rd={};(j.query.redirects||[]).forEach(n=>rd[n.from]=n.to);T.slice(i,i+50).forEach(t=>{let x=m[t]||t;x=rd[x]||x;out[t]=x;});}return out;}
-function wpTitle(code){return wpCache('t:'+code,async()=>{const s=await wj(WD+'action=query&list=search&srlimit=3&srsearch='+encodeURIComponent('haswbstatement:P238='+code));const ids=(s.query.search||[]).map(x=>x.title);if(!ids.length)return null;
-  const e=await wj(WD+'action=wbgetentities&props=sitelinks&sitefilter=enwiki&ids='+ids.join('|'));for(const id of ids){const sl=e.entities[id]&&e.entities[id].sitelinks&&e.entities[id].sitelinks.enwiki;if(sl)return sl.title;}return null;});}
+function wpTitle(code){return wpCache('t:'+code,async()=>{const s=await wj(WD+'action=query&list=search&srlimit=6&srsearch='+encodeURIComponent('haswbstatement:P238='+code));const ids=(s.query.search||[]).map(x=>x.title);if(!ids.length)return null;
+  const e=await wj(WD+'action=wbgetentities&props=sitelinks|claims&sitefilter=enwiki&ids='+ids.join('|'));
+  /* o código IATA pode ter passado de um aeroporto fechado para o novo (ex.: IST, de Atatürk para o Istanbul Airport): fica com a declaração atual */
+  const sc=en=>{const cl=(en.claims&&en.claims.P238||[]).filter(c=>c.mainsnak.datavalue&&String(c.mainsnak.datavalue.value).toUpperCase()===code);if(!cl.length)return -9;
+    let v=Math.max(...cl.map(c=>(c.rank==='preferred'?2:c.rank==='normal'?1:-5)-(c.qualifiers&&c.qualifiers.P582?6:0)));if(en.claims&&(en.claims.P576||en.claims.P3999))v-=4;return v;};
+  const C=ids.map(id=>e.entities[id]).filter(en=>en&&en.sitelinks&&en.sitelinks.enwiki).sort((a,b)=>sc(b)-sc(a));return C.length?C[0].sitelinks.enwiki.title:null;});}
 function wpRoutes(title){return wpCache('r:'+title,async()=>{const j=await wj(WP+'action=parse&prop=text&redirects=1&page='+encodeURIComponent(title));const doc=new DOMParser().parseFromString(j.parse.text,'text/html');const rows=[];
   doc.querySelectorAll('table.wikitable').forEach(tb=>{const hd=[...tb.querySelectorAll('th')].map(t=>t.textContent.trim().toLowerCase());if(!hd.some(h=>h.startsWith('airline'))||!hd.some(h=>h.startsWith('destination')))return;
     let h=tb.previousElementSibling,cargo=false;for(let k=0;h&&k<8;k++,h=h.previousElementSibling){const t=(h.textContent||'').toLowerCase();if(/^h[2-4]$/i.test(h.tagName)||h.classList.contains('mw-heading')){cargo=/cargo/.test(t);break;}}
