@@ -1631,8 +1631,8 @@ async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gate
     else out.push({lv:0,cat:'Clima',t:`${name}: sem alerta de clima nas próximas 72 h`,d:wx.now&&wx.now.wx?'agora: '+wx.now.wx:(wx.now?`agora: vento ${Math.round(wx.now.wind_kn||0)} nós`:''),src:wx.live?'Open-Meteo · ao vivo':src('weather')});}
   else out.push({lv:-1,cat:'Clima',t:`${name}: clima não monitorado`,d:'Conferir previsão e alertas meteorológicos locais.'});
   // operação do aeroporto (METAR)
-  if(air){const m=F&&F.metar;if(m){const ts=/TS/.test(m.wx||m.raw||''),lv=ts||m.cat==='LIFR'?2:m.cat==='IFR'?1:0;
-      out.push({lv,cat:'Operação',t:`${name}: ${m.cat==='VFR'?'operação visual normal (VFR)':m.cat==='MVFR'?'teto/visibilidade reduzidos (MVFR)':m.cat==='IFR'?'operando por instrumentos (IFR): atrasos prováveis':m.cat==='LIFR'?'condição crítica (LIFR): risco de fechamento e desvios':'METAR disponível'}${ts?' · trovoada reportada':''}`,d:m.raw||'',src:src('metar','obs. '+fdt2(m.obs))});}
+  if(air){const m=F&&F.metar;if(m){const ts=/TS/.test(m.wx||m.raw||''),lv=ts||m.cat==='LIFR'?2:(m.cat==='IFR'||m.cat==='MVFR')?1:0;
+      out.push({lv,cat:'Operação',t:`${name}: ${m.cat==='VFR'?'operação visual normal (VFR)':m.cat==='MVFR'?'teto ou visibilidade reduzidos (MVFR): atrasos pontuais possíveis':m.cat==='IFR'?'operando por instrumentos (IFR): atrasos prováveis':m.cat==='LIFR'?'condição crítica (LIFR): risco de fechamento e desvios':'METAR disponível'}${ts?' · trovoada reportada':''}${/RA/.test(m.wx||'')&&!ts?' · chuva':''}`,d:m.raw||'',src:src('metar','obs. '+fdt2(m.obs))});}
     else out.push({lv:-1,cat:'Operação',t:`${name}: METAR indisponível`,d:'Conferir status do aeroporto e NOTAMs (fechamento de pista, obras, restrições).'});
     out.push({lv:-1,cat:'Operação',t:`${name}: NOTAMs e restrições operacionais`,d:'Ainda não monitorado: fechamento de pista, obras, restrição de horário. Integração com NOTAM exige chave (FAA ou DECEA).'});}
   // notícias

@@ -58,20 +58,21 @@ def weather(client: httpx.Client, pts: list[dict]) -> dict:
             cur, hr = d.get("current", {}), d.get("hourly", {})
             flags = []
             times = hr.get("time", [])
+            nowh = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:00")
             def first(cond):
                 for k, t in enumerate(times):
-                    if cond(k):
+                    if t >= nowh and cond(k):
                         return t
                 return None
             codes, gust, prec, vis = hr.get("weather_code", []), hr.get("wind_gusts_10m", []), hr.get("precipitation", []), hr.get("visibility", [])
             t = first(lambda k: codes[k] in STORM)
             if t: flags.append({"lv": 2, "t": "Trovoada prevista", "when": t})
             t = first(lambda k: (gust[k] or 0) >= 34)
-            if t: flags.append({"lv": 2, "t": f"Rajadas de vento ≥ 34 nós (máx. {round(max(g or 0 for g in gust))} nós)", "when": t})
+            if t: flags.append({"lv": 2, "t": f"Rajadas de vento ≥ 34 nós (máx. {round(max((g or 0) for k, g in enumerate(gust) if times[k] >= nowh))} nós)", "when": t})
             elif (t := first(lambda k: (gust[k] or 0) >= 25)):
-                flags.append({"lv": 1, "t": f"Rajadas de vento ≥ 25 nós (máx. {round(max(g or 0 for g in gust))} nós)", "when": t})
+                flags.append({"lv": 1, "t": f"Rajadas de vento ≥ 25 nós (máx. {round(max((g or 0) for k, g in enumerate(gust) if times[k] >= nowh))} nós)", "when": t})
             t = first(lambda k: (prec[k] or 0) >= 8)
-            if t: flags.append({"lv": 1, "t": f"Chuva forte (até {max(x or 0 for x in prec):.0f} mm/h)", "when": t})
+            if t: flags.append({"lv": 1, "t": f"Chuva forte (até {max((x or 0) for k, x in enumerate(prec) if times[k] >= nowh):.0f} mm/h)", "when": t})
             if p.get("kind") == "airport":
                 t = first(lambda k: vis[k] is not None and vis[k] < 1000)
                 if t: flags.append({"lv": 1, "t": "Visibilidade abaixo de 1 km (nevoeiro)", "when": t})
@@ -98,16 +99,25 @@ def metar(client: httpx.Client, airports: list[dict]) -> dict:
     return out
 
 
+BR_AIR = {"GRU": "Guarulhos", "VCP": "Viracopos", "GIG": "Galeão", "SDU": "Santos Dumont", "CNF": "Confins", "CGH": "Congonhas",
+          "POA": "Salgado Filho", "CWB": "Afonso Pena", "FLN": "Hercílio Luz", "REC": "Guararapes", "SSA": "aeroporto de Salvador",
+          "FOR": "aeroporto de Fortaleza", "BSB": "aeroporto de Brasília", "MAO": "aeroporto de Manaus", "VIX": "aeroporto de Vitória",
+          "NVT": "aeroporto de Navegantes", "JOI": "aeroporto de Joinville"}
+
+
 def news_query(g: dict) -> str:
+    if g["kind"] == "airport" and g["code"] in BR_AIR:
+        n = BR_AIR[g["code"]]
+        return (f'"{n}" (aeroporto OR voos OR cargas) {NEWS_PT}' if not n.startswith("aeroporto") else f'"{n}" {NEWS_PT}')
     if g["kind"] == "airport":
         city = (g.get("city") or "").split("/")[0].strip()
         if g["cc"] == "BR":
             base = f'("aeroporto de {city}" OR "aeroporto {g["name"].split("–")[0].split("/")[-1].strip()}")' if city else f'"{g["name"]}"'
             return f"{base} {NEWS_PT}"
-        return f'("{city} airport") {NEWS_EN}'
+        return f'"{city} airport" {NEWS_EN}'
     if g["cc"] == "BR":
-        return f'("porto de {g["name"]}") {NEWS_PT}'
-    return f'("port of {g["name"]}") {NEWS_EN}'
+        return f'"porto de {g["name"]}" {NEWS_PT}'
+    return f'"port of {g["name"]}" {NEWS_EN}'
 
 
 PRIORITY = ["GRU", "VCP", "GIG", "BRSSZ", "BRPNG", "BRITJ", "BRNVT", "BRIOA", "BRRIG", "BRRIO", "BRSPB", "CNF", "POA", "CWB",
@@ -129,7 +139,12 @@ def news(client: httpx.Client, gws: list[dict], budget_s: int = 420) -> tuple[di
         try:
             r = client.get("https://api.gdeltproject.org/api/v2/doc/doc", params={
                 "query": q, "mode": "artlist", "maxrecords": 5, "format": "json", "timespan": "72h", "sort": "DateDesc"}, timeout=15)
-            j = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+            ct = r.headers.get("content-type", "")
+            if "json" not in ct:
+                errs.append(f"{g['code']}: HTTP {r.status_code} {r.text[:120].strip()}")
+                time.sleep(6)
+                continue
+            j = r.json()
             arts = [{"title": a.get("title"), "url": a.get("url"), "src": a.get("domain"), "date": a.get("seendate")}
                     for a in j.get("articles", [])]
             out[g["code"]] = {"q": q, "items": arts}
@@ -140,9 +155,19 @@ def news(client: httpx.Client, gws: list[dict], budget_s: int = 420) -> tuple[di
 
 
 def gdacs(client: httpx.Client, gws: list[dict]) -> dict:
-    r = client.get("https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP", params={"eventlist": "EQ;TC;FL;VO;DR;WF"}, timeout=60)
-    r.raise_for_status()
-    feats = r.json().get("features", [])
+    feats, last = None, None
+    for url in ("https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP",
+                "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;DR;WF",
+                "https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP"):
+        try:
+            r = client.get(url, timeout=45)
+            r.raise_for_status()
+            feats = r.json().get("features", [])
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+    if feats is None:
+        raise RuntimeError(f"GDACS indisponível: {last}")
     out = {}
     for f in feats:
         p, geo = f.get("properties", {}), f.get("geometry", {})
@@ -191,7 +216,7 @@ def main(out_path: str, with_news: bool) -> dict:
             data, errs = news(c, [g for g in gws if g.get("news")])
             for code, v in data.items():
                 G[code]["news"] = v
-            res["status"]["news"] = {"ok": len(errs) < len(data) + 1, "at": now(), "n": sum(1 for v in data.values() if v["items"]), "errors": errs[:10]}
+            res["status"]["news"] = {"ok": len(data) > 0, "at": now(), "consultados": len(data), "com_noticias": sum(1 for v in data.values() if v["items"]), "errors": errs[:10]}
     Path(out_path).write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
     return {k: v for k, v in res["status"].items()}
 
