@@ -1,0 +1,354 @@
+{
+ "updated": "2026-12-03",
+ "review_by": "2027-01-03",
+ "note": "Serviços regulares para o Brasil, curados de anúncios públicos dos armadores e da imprensa especializada. Rotação no sentido para o Brasil. Não é schedule: datas, navio e transit time oficial a confirmar com o armador.",
+ "services": [
+  {
+   "svc": "Ipanema / SX1",
+   "car": [
+    "MSC",
+    "ONE"
+   ],
+   "lane": "Ásia → Costa Leste da América do Sul",
+   "rot": [
+    "CNSHA",
+    "CNNGB",
+    "CNSZX",
+    "HKHKG",
+    "SGSIN",
+    "BRSSZ",
+    "BRPNG",
+    "BRNVT",
+    "UYMVD",
+    "ARBUE",
+    "BRRIG"
+   ],
+   "since": null,
+   "note": null,
+   "src": [
+    {
+     "name": "MSC, customer advisory",
+     "date": "2026-10",
+     "url": "https://www.msc.com/pt/newsroom/customer-advisories/2026/october/msc-and-one-take-over-vsa-for-ipanema"
+    }
+   ]
+  },
+  {
+   "svc": "AS3",
+   "car": [
+    "Hapag-Lloyd",
+    "ZIM"
+   ],
+   "lane": "Ásia → Costa Leste da América do Sul",
+   "rot": [
+    "CNSHA",
+    "CNNGB",
+    "CNXMN",
+    "HKHKG",
+    "CNSZX",
+    "BRRIG",
+    "BRPNG",
+    "BRITJ",
+    "BRSSZ",
+    "BRRIO"
+   ],
+   "since": "2026-09-13",
+   "note": null,
+   "src": [
+    {
+     "name": "Hapag-Lloyd, notícia de serviço",
+     "date": "2026-08",
+     "url": "https://www.hapag-lloyd.com/fr/services-information/news/2026/08/shipping-from-asia-to-south-america-east-coast--here-s-our-new-a.html"
+    }
+   ]
+  },
+  {
+   "svc": "SEAS 2",
+   "car": [
+    "CMA CGM"
+   ],
+   "lane": "Ásia → Costa Leste da América do Sul",
+   "rot": [
+    "CNTSN",
+    "CNTAO",
+    "CNSHA",
+    "CNNGB",
+    "CNSZX",
+    "SGSIN",
+    "BRRIO",
+    "BRSSZ",
+    "BRPNG",
+    "BRIOA",
+    "BRITJ"
+   ],
+   "since": "2026-12-17",
+   "note": null,
+   "src": [
+    {
+     "name": "AJOT, anúncio da CMA CGM",
+     "date": "2026-11",
+     "url": "https://www.ajot.com/news/cma-cgm-seas-loops-introducing-enhanced-direct-services-from-the-far-east-to-east-coast-south-america"
+    }
+   ]
+  },
+  {
+   "svc": "SEAS A / TLA3",
+   "car": [
+    "CMA CGM",
+    "OOCL"
+   ],
+   "lane": "Ásia → Costa Leste da América do Sul",
+   "rot": [
+    "CNNGB",
+    "CNSHA",
+    "CNSZX",
+    "SGSIN",
+    "BRSSZ",
+    "BRNVT",
+    "UYMVD",
+    "ARBUE"
+   ],
+   "since": "2026-12-15",
+   "note": null,
+   "src": [
+    {
+     "name": "AJOT, anúncio da CMA CGM",
+     "date": "2026-11",
+     "url": "https://www.ajot.com/news/cma-cgm-seas-loops-introducing-enhanced-direct-services-from-the-far-east-to-east-coast-south-america"
+    },
+    {
+     "name": "AJOT, anúncio da OOCL",
+     "date": "2026-11",
+     "url": "https://www.ajot.com/news/oocl-announces-new-transpacific-latin-atlantic-service-3-tla3"
+    }
+   ]
+  },
+  {
+   "svc": "Falcon (ZFS)",
+   "car": [
+    "ZIM"
+   ],
+   "lane": "Ásia → Costa Leste da América do Sul",
+   "rot": [
+    "CNSHA",
+    "CNNGB",
+    "HKHKG",
+    "CNSZX",
+    "BRRIO",
+    "BRSSZ",
+    "BRPNG",
+    "BRNVT",
+    "UYMVD",
+    "ARBUE"
+   ],
+   "since": "2026-09-01",
+   "note": null,
+   "src": [
+    {
+     "name": "Container News",
+     "date": "2026",
+     "url": "https://container-news.com/zim-launches-falcon-service-linking-asia-with-south-americas-east-coast/"
+    }
+   ]
+  },
+  {
+   "svc": "SX2",
+   "car": [
+    "ONE"
+   ],
+   "lane": "Ásia → Costa Leste da América do Sul",
+   "rot": [
+    "KRPUS",
+    "CNSHA",
+    "CNSZX",
+    "SGSIN",
+    "BRRIO",
+    "BRSSZ",
+    "BRIOA"
+   ],
+   "since": null,
+   "note": null,
+   "src": [
+    {
+     "name": "ONE, atualização de serviço",
+     "date": "2026-04",
+     "url": "https://www.one-line.com/ja/node/15201"
+    }
+   ]
+  },
+  {
+   "svc": "LUX / EEX / ESE2",
+   "car": [
+    "ONE",
+    "COSCO",
+    "OOCL"
+   ],
+   "lane": "Norte da Europa → Costa Leste da América do Sul",
+   "rot": [
+    "NLRTM",
+    "DEHAM",
+    "BEANR",
+    "PTLIS",
+    "ESALG",
+    "BRSSZ",
+    "ARBUE",
+    "UYMVD",
+    "BRITJ",
+    "BRPNG",
+    "BRRIO"
+   ],
+   "since": null,
+   "note": null,
+   "src": [
+    {
+     "name": "ONE Brasil, atualização de schedule",
+     "date": "s/d",
+     "url": "https://br.one-line.com/en/node/50551"
+    },
+    {
+     "name": "Kuehne+Nagel, carrier service update",
+     "date": "2025-12",
+     "url": "https://mykn.kuehne-nagel.com/news/article/container-service-shipping-routes-news-9-dec"
+    }
+   ]
+  },
+  {
+   "svc": "MSE / SAEC",
+   "car": [
+    "MSC",
+    "Hapag-Lloyd"
+   ],
+   "lane": "Mediterrâneo → Costa Leste da América do Sul",
+   "rot": [
+    "ESVLC",
+    "ESBCN",
+    "ITGOA",
+    "BRSUA",
+    "BRRIO",
+    "BRSSZ",
+    "BRPNG",
+    "BRIOA",
+    "BRNVT"
+   ],
+   "since": null,
+   "note": null,
+   "src": [
+    {
+     "name": "Container News",
+     "date": "s/d",
+     "url": "https://container-news.com/msc-hapag-lloyd-revise-med-east-coast-south-america-service"
+    }
+   ]
+  },
+  {
+   "svc": "SIRIUS",
+   "car": [
+    "CMA CGM"
+   ],
+   "lane": "Mediterrâneo → Costa Leste da América do Sul",
+   "rot": [
+    "MAPTM",
+    "ESALG",
+    "BRSSA",
+    "BRSSZ",
+    "BRIOA",
+    "BRITJ",
+    "BRPNG"
+   ],
+   "since": "2026-06-15",
+   "note": null,
+   "src": [
+    {
+     "name": "World Ports, advisory da CMA CGM",
+     "date": "2026-05",
+     "url": "https://www.worldports.org/cma-cgm-drops-itaguai-and-adds-itajai-on-sirius-loop-from-mid-june-2026/"
+    }
+   ]
+  },
+  {
+   "svc": "SEC / Tango",
+   "car": [
+    "Hapag-Lloyd",
+    "Maersk"
+   ],
+   "lane": "Costa Leste dos EUA → Costa Leste da América do Sul",
+   "rot": [
+    "USNYC",
+    "USCHS",
+    "BRSSZ",
+    "ARBUE",
+    "BRRIG",
+    "BRIOA",
+    "BRRIO",
+    "BRPEC"
+   ],
+   "since": null,
+   "note": "Também escala Philadelphia, Jacksonville e Port Everglades (fora da base de portos do mapa).",
+   "src": [
+    {
+     "name": "Hapag-Lloyd, notícia de serviço",
+     "date": "2026-07",
+     "url": "https://www.hapag-lloyd.com/de/services-information/news/2026/07/shipping-with-our-south-america-east-coast--sec--service--here-s.html"
+    }
+   ]
+  },
+  {
+   "svc": "Gulf to SAEC I / UCLA",
+   "car": [
+    "MSC",
+    "Maersk"
+   ],
+   "lane": "Golfo dos EUA e México → Costa Leste da América do Sul",
+   "rot": [
+    "MXVER",
+    "USHOU",
+    "COCTG",
+    "BRSUA",
+    "BRSSZ",
+    "BRIOA",
+    "BRPNG",
+    "BRITJ",
+    "BRRIO"
+   ],
+   "since": null,
+   "note": "Também escala Altamira (fora da base de portos do mapa).",
+   "src": [
+    {
+     "name": "Container News",
+     "date": "2026",
+     "url": "https://container-news.com/msc-adds-suape-call-to-gulf-saec-i-service/"
+    }
+   ]
+  },
+  {
+   "svc": "US–SAEC",
+   "car": [
+    "MSC"
+   ],
+   "lane": "Costa Leste dos EUA → Costa Leste da América do Sul",
+   "rot": [
+    "USNYC",
+    "USORF",
+    "USCHS",
+    "USSAV",
+    "BRSSZ",
+    "ARBUE",
+    "UYMVD",
+    "BRRIG",
+    "BRITJ",
+    "BRPNG",
+    "BRRIO",
+    "BRSSA"
+   ],
+   "since": null,
+   "note": "Também escala Baltimore, Port Everglades, Freeport e Cristóbal (fora da base de portos do mapa).",
+   "src": [
+    {
+     "name": "India Sea Trade News, advisory da MSC",
+     "date": "2026-11",
+     "url": "https://indiaseatradenews.com/msc-announces-rotation-change-in-us-saec-service/"
+    }
+   ]
+  }
+ ]
+}

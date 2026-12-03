@@ -1552,6 +1552,7 @@ function pgCombos(o,d,mode,onlyH){const OG=pgNear(o.c,mode),DG=d.any?pgBR(mode):
         rl.push({a,b,r1,rr,rd,rail:{H,km:rk*PRM.railF},r2,main,dist:s.nm*1.852,geo:[a.c,...s.g.slice(1,-1),b.c],tot:r1+main+r2,rkm:k*PRM.roadF});}}));
     rl.sort((x,y)=>x.tot-y.tot);if(onlyH)out.push(...rl);else{const seenR=new Set();rl.forEach(c=>{if(seenR.size<2&&!seenR.has(c.rail.H.n)){seenR.add(c.rail.H.n);out.push(c);}});}}
   const direct=d.any?1e9:km(o.c,d.c);if(direct<2500)out.push({road:true,dist:direct*PRM.roadF,r1:roadDays(direct),r2:0,main:0,tot:roadDays(direct),geo:[o.c,d.c]});
+  if(mode!=='air')out.forEach(pgSvcEnrich);
   if(onlyH)return {OG,DG,list:out.filter(c=>c.rail).sort((x,y)=>x.tot-y.tot).slice(0,6)};
   out.sort((x,y)=>x.tot-y.tot);const list=out.slice(0,6),br=out.find(c=>c.rail);if(br&&!list.includes(br))list[5]=br;
   if(!d.any&&DG[0]){const nd=out.find(c=>!c.road&&c.b.code===DG[0].code);if(nd&&!list.includes(nd))list[list[5]===br&&br?4:5]=nd;}
@@ -1586,12 +1587,30 @@ function pgHistLoad(x){if(!x)return;pgView='cons';$('#pgCli').value=x.cli;$('#pg
 async function pgRun(){pgHistSave();const lines=[...document.querySelectorAll('#pgList .pgin')].map(i=>i.value.trim()).filter(Boolean),dq=$('#pgDest').value.trim();const out=$('#pgOut');
   if(!lines.length){out.innerHTML='<p class="small" style="margin-top:12px">Informe ao menos um endereço de coleta.</p>';return;}
   out.innerHTML='<p class="small muted" style="margin-top:12px">Localizando endereços e calculando combinações…</p>';
-  try{await gpLoad();await pgLoadAir();await pgLoadSea();await pgRiskFeed();}catch(e){out.innerHTML='<p class="small" style="margin-top:12px">Bases de portos, aeroportos ou rotas indisponíveis.</p>';return;}
+  try{await gpLoad();await pgLoadAir();await pgLoadSea();await pgRiskFeed();await pgLoadSvc();}catch(e){out.innerHTML='<p class="small" style="margin-top:12px">Bases de portos, aeroportos ou rotas indisponíveis.</p>';return;}
   pgLoadCtry();pgDest=dq?{q:dq,g:await pgGeocode(dq)}:{q:'Brasil (porto mais rápido)',g:{c:[-46.33,-23.96],lab:'Brasil',exact:true},any:true};pgRes=[];pgAct=0;
   for(const q of lines){const g=await pgGeocode(q);pgRes.push({q,g,cb:g&&pgDest.g?pgCombos(g,pgDest.g,pgMode):null,sel:0});}
   const ev=$('#pgEtd').value;pgEtd=ev&&D(ev)>=addD(new Date(),-1)?D(ev):null;await pgConsBuild();
   if(pgMode==='air'){out.innerHTML='<p class="small muted" style="margin-top:12px">Consultando as rotas publicadas das cias aéreas (voo direto ou conexão)…</p>';await pgAirEnrich();}
   pgZ=null;pgFit=true;pgRender();if(pgEtd)pgScan();}
+/* --- serviços marítimos regulares (biblioteca curada com fonte) --- */
+let SVC=null,SVCAT=null;
+async function pgLoadSvc(){if(SVC)return SVC;try{const j=await fetch('data/sea-services.json',{cache:'no-store'}).then(r=>r.json());SVCAT=j.updated;SVC=j.services||[];}catch(e){SVC=[];}return SVC;}
+const PRM_TS=3;
+function pgRotLeg(rot,i,j){let nm=0,geo=[];for(let k=i;k<j;k++){const s=pgSeaLeg(rot[k],rot[k+1]);if(!s)return null;nm+=s.nm;geo=geo.concat(k===i?s.g:s.g.slice(1));}return {nm,geo,calls:j-i-1};}
+function pgSvcFind(a,b){const out=[];(SVC||[]).forEach(s=>{const i=s.rot.indexOf(a),j=i<0?-1:s.rot.indexOf(b,i+1);if(i>=0&&j>i){const L=pgRotLeg(s.rot,i,j);if(L)out.push({s,L,days:L.nm/PRM.seaKn/24+L.calls*.5});}});return out.sort((x,y)=>x.days-y.days);}
+function pgSvcEnrich(c){if(c.road||c.svc!==undefined)return;const a=c.a.code,b=c.b.code;c.svc=null;if(!SVC||!SVC.length)return;
+  const base=2*PRM.portD+pgWait(c.a)+pgWait(c.b)+pgDwell(c.a)+pgDwell(c.b);const d=pgSvcFind(a,b);
+  if(d.length){const f=d[0];c.svc={type:'direct',list:d};const m=f.days+base;c.tot+=m-c.main;c.main=m;c.geo=f.L.geo;return;}
+  if(!b.startsWith('BR'))return;let best=null;
+  (SVC||[]).forEach(s1=>{const i=s1.rot.indexOf(a);if(i<0)return;s1.rot.slice(i+1).forEach(h=>{if(h===b)return;const L1=pgSvcFind(a,h).find(x=>x.s===s1);const d2=pgSvcFind(h,b);if(!L1||!d2.length)return;const t=L1.days+d2[0].days+PRM_TS;if(!best||t<best.t)best={t,h,l1:L1,l2:d2[0]};});});
+  if(best){c.svc={type:'ts',h:best.h,l1:best.l1,l2:best.l2};const m=best.t+base;c.tot+=m-c.main;c.main=m;c.geo=best.l1.L.geo.concat(best.l2.L.geo.slice(1));return;}
+  c.svc={type:'none'};}
+const pgPortN=code=>{const p=GPP&&GPP.find(x=>x.code===code);return p?p.n.split(' = ')[0].replace(/ Pt$/,''):code;};
+function pgSvcTxt(c){const v=c.svc;if(v===undefined||v===null)return '';const car=s=>esc(s.car.join(' / '))+' · '+esc(s.svc)+(s.since&&D(s.since)>new Date()?' (a partir de '+fd(D(s.since))+')':'');
+  if(v.type==='direct'){const f=v.list[0];return `<span class="pgnet">⚓ direto · ${car(f.s)}${f.L.calls?` · ${f.L.calls} escala${f.L.calls>1?'s':''} no caminho`:''}${v.list.length>1?` · +${v.list.length-1} serviço${v.list.length>2?'s':''}`:''}</span>`;}
+  if(v.type==='ts')return `<span class="pgnet">⚓ transbordo em ${esc(pgPortN(v.h))} · ${car(v.l1.s)} + ${car(v.l2.s)}</span>`;
+  return '<span class="pgnet n">nenhum serviço direto na biblioteca: confirmar com o armador</span>';}
 /* --- rede aérea real: rotas publicadas por aeroporto (Wikipedia, "Airlines and destinations"; Wikidata para o código IATA) --- */
 const WP='https://en.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&',WD='https://www.wikidata.org/w/api.php?origin=*&format=json&';
 const wpMem={};const WPTTL=6*864e5;
@@ -1640,7 +1659,7 @@ function pgRender(keep){const air=pgMode==='air',G=air?'aeroporto':'porto';
   const row=(r,i,c,j)=>{const isRec=j===r.rec;const segs=c.road?[['rod',c.r1]]:c.rail?[['rod',c.rr],['rail',c.rd],['main',c.main],['rod',c.r2]]:[['rod',c.r1],['main',c.main],['rod',c.r2]];
     return `<button type="button" class="pgr${j===r.sel?' on':''}${isRec?' isrec':''}${j===0?' isfast':''}" data-a="${i}" data-c="${j}" aria-pressed="${j===r.sel}">
       <span class="pgr1"><b>${c.road?'Rodoviário direto':esc(pgLab(c.a))+' → '+esc(pgLab(c.b))}</b>${c.rail?'<span class="pill rl">intermodal rail</span>':''}${j===0?'<span class="pill g">mais rápida</span>':''}${j===r.rec?'<span class="pill rec">recomendada</span>':''}<span class="mono pgt">${n1(c.tot)} d</span></span>${c.ev&&c.ev.some(o=>o.lv>0)?`<span class="small pgevs">${c.ev.filter(o=>o.lv>0).slice(0,2).map(o=>esc(o.t)).join(' · ')}</span>`:''}
-      ${pgNetTxt(c)}<span class="pgbar">${segs.map(([k,v])=>`<i class="sg-${k}" style="width:${(v/c.tot*100).toFixed(1)}%"></i>`).join('')}</span>
+      ${pgNetTxt(c)}${pgSvcTxt(c)}<span class="pgbar">${segs.map(([k,v])=>`<i class="sg-${k}" style="width:${(v/c.tot*100).toFixed(1)}%"></i>`).join('')}</span>
       <span class="small muted">${c.road?Math.round(c.dist).toLocaleString('pt-BR')+' km de estrada (estimado)':`${c.rail?`caminhão até ${esc(c.rail.H.n)} ${dd(c.rr)} · trem até ${esc(pgLab(c.a))} ${dd(c.rd)}`:'coleta '+dd(c.r1)} · ${air?'voo':'navegação'} + operação ${dd(c.main)}${!air&&(pgWait(c.a)+pgWait(c.b))>=.1?` (inclui ${dd(pgWait(c.a)+pgWait(c.b))} de espera por navio)`:''}${[c.a,c.b].filter(x=>pgDwell(x)).map(x=>` <b class="pgbk">+${dd(pgDwell(x))} de backlog em ${esc(pgLab(x))}</b>`).join('')} · entrega ${dd(c.r2)}`}</span></button>`;};
   pgRes.forEach(r=>{if(r.cb&&r.cb.list.length)r.rec=pgBestScenario(r);});
   const card=(r,i)=>{if(!r.g)return `<div class="pgaddr"><div class="row" style="gap:8px"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div><p class="small" style="margin:4px 0 0 26px">Endereço não encontrado. Tente cidade e país, CEP ou coordenadas.</p></div>`;
@@ -1661,7 +1680,7 @@ function pgLegsRender(){const el=$('#pgLegs');if(!el)return;const air=pgMode==='
   const O=CR?nm(CR.W.name):nm(r.q),E=pgDest.any?'':nm(pgDest.q);
   if(c.road)leg('rod',`${O} → ${E} (caminhão)`,c.r1);
   else{if(c.rail){leg('rod',CR&&km(CR.g.c,c.rail.H.c)<5?`Armazém → rampa ferroviária (drayage)`:`${O} → ${nm(c.rail.H.n)} (caminhão)`,c.rr);leg('rail',`${nm(c.rail.H.n)} → ${nm(pgLab(c.a))} (trem)`,c.rd);}else leg('rod',CR&&km(CR.g.c,c.a.c)<5?`CFS → terminal ${nm(pgLab(c.a))} (drayage)`:`${O} → ${nm(pgLab(c.a))} (caminhão)`,c.r1);
-    leg('main',`${nm(pgLab(c.a))} → ${c.hub?c.hub.code+' → ':''}${nm(pgLab(c.b))} (${air?(c.hub?'voo com conexão':c.net&&c.net.ok&&c.net.direct.length?'voo direto':'voo'):'navio'} + operação)`,c.main);if(!pgDest.any)leg('rod',`${nm(pgLab(c.b))} → ${E} (caminhão)`,c.r2);}
+    leg('main',`${nm(pgLab(c.a))} → ${c.hub?c.hub.code+' → ':''}${c.svc&&c.svc.type==='ts'?nm(pgPortN(c.svc.h))+' → ':''}${nm(pgLab(c.b))} (${air?(c.hub?'voo com conexão':c.net&&c.net.ok&&c.net.direct.length?'voo direto':'voo'):'navio'} + operação)`,c.main);if(!pgDest.any)leg('rod',`${nm(pgLab(c.b))} → ${E} (caminhão)`,c.r2);}
   el.innerHTML=`<span class="small muted" style="margin-right:4px">Pernadas:</span>${L.join('<span class="ar">→</span>')}<span class="tt mono">${n1(tot)} d</span>`;}
 /* --- map --- */
 let pgZoomer=null;
@@ -1689,6 +1708,7 @@ function pgLeafDraw(){const el=$('#pgLeaf');if(!el)return false;el.hidden=false;
       if(!seen.has('R'+H.n)&&!(r.isCons&&km(r.g.c,H.c)<5)){seen.add('R'+H.n);const m=LF.marker(ll(H.c),{icon:LF.divIcon({className:'pgrlI',html:'<span>RAIL</span>',iconSize:[34,18],iconAnchor:[17,9]})}).addTo(PGLG);tip(m,'Terminal ferroviário · '+H.n,true,'bottom');}}
     if(!s.road){if(!s.rail)road([r.g.c,s.a.c]);if(!pgDest.any)road([s.b.c,pgDest.g.c]);const g=s.geo.map(ll);s.geo.forEach(c=>pts.push(ll(c)));
       LF.polyline(g,{color:roadC,weight:9,opacity:.22}).addTo(PGLG);LF.polyline(g,{color:mainC,weight:2.6}).addTo(PGLG);
+      if(s.svc&&s.svc.type==='ts'&&!seen.has('T'+s.svc.h)){seen.add('T'+s.svc.h);const tp=GPP.find(x=>x.code===s.svc.h);if(tp){const tm=LF.circleMarker(ll(tp.c),{radius:7,color:light?'#fff':'#030c1a',weight:2,fillColor:'#e8a200',fillOpacity:1}).addTo(PGLG);tip(tm,'Transbordo · '+pgPortN(s.svc.h),true);}}
       if(s.hub&&!seen.has('H'+s.hub.code)){seen.add('H'+s.hub.code);const hm=LF.circleMarker(ll(s.hub.c),{radius:7,color:light?'#fff':'#030c1a',weight:2,fillColor:'#e8a200',fillOpacity:1}).addTo(PGLG);tip(hm,'Conexão · '+s.hub.code,true);}
       [s.a,s.b].forEach(x=>{if(seen.has('S'+x.code))return;seen.add('S'+x.code);const m=LF.circleMarker(ll(x.c),{radius:9,color:light?'#fff':'#030c1a',weight:2,fillColor:roadC,fillOpacity:1}).addTo(PGLG);tip(m,(air?'✈ ':'⚓ ')+pgLab(x),true);});}
     if(r.isCons){const w=LF.marker(ll(r.g.c),{icon:LF.divIcon({className:'pgwhI',html:'<span>CFS</span>',iconSize:[34,22],iconAnchor:[17,11]})}).addTo(PGLG);tip(w,(r.W.rail?'Consolidação + rampa ferroviária · ':'Consolidação · ')+r.W.name,true,'left');w.getTooltip().options.offset=[-18,0];return;}
@@ -1786,7 +1806,7 @@ async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gate
   return out.map(o=>({...o,role}));}
 function pgRecRender(){const el=$('#pgRec');const r=pgConsR()||pgRes[pgAct];if(!el||!r||!r.g||!r.cb||!r.cb.list.length){if(el)el.innerHTML='';return;}
   const c=r.cb.list[r.sel],air=pgMode==='air',best=r.sel===0,fast=r.cb.list[0];
-  const title=c.road?'Rodoviário direto':`${pgLab(c.a)} → ${c.hub?c.hub.code+' → ':''}${pgLab(c.b)}${pgVia(c)}`;
+  const title=c.road?'Rodoviário direto':`${pgLab(c.a)} → ${c.hub?c.hub.code+' → ':''}${c.svc&&c.svc.type==='ts'?pgPortN(c.svc.h)+' → ':''}${pgLab(c.b)}${pgVia(c)}`;
   // route checklist: always shown
   const chk=[];
   if(!best){const df=c.tot-fast.tot;chk.push(df<1?{lv:0,cat:'Rota',t:'Praticamente empatada com a mais rápida',d:`Diferença de ${dd(df)} na estimativa: decidir por frete, frequência e confiabilidade.`}:{lv:1,cat:'Rota',t:'Não é a opção mais rápida',d:`Cerca de ${n1(df)} d a mais que a opção mais rápida desta coleta.`});}
@@ -1801,7 +1821,10 @@ function pgRecRender(){const el=$('#pgRec');const r=pgConsR()||pgRes[pgAct];if(!
         :{lv:1,cat:'Rota',t:'Sem rota publicada com até uma conexão',d:'Provável mais de uma conexão ou só cargueiro/charter: confirmar com a cia. A estimativa soma '+2*PRM.connD+' d.'})
         :{lv:-1,cat:'Rota',t:'Voo direto ou com conexão',d:'Rotas das cias não verificadas agora. A estimativa supõe voo direto; conexão em hub soma tempo e risco de carga ficar no transbordo.'});
       chk.push({lv:-1,cat:'Aduana',t:'Desembaraço no destino',d:'Não monitorado: canal de parametrização, greves de auditores fiscais ou de anuentes (Anvisa, MAPA).'});}
-    else{chk.push({lv:-1,cat:'Rota',t:'Transbordo e escalas intermediárias',d:'A estimativa considera navegação direta. Escalas e transbordo somam dias e risco de conexão; confirmar no schedule do armador.'});
+    else{const v=c.svc;const srcs=x=>x.src.map(z=>({url:z.url,title:z.name+(z.date&&z.date!=='s/d'?' · '+z.date.split('-').reverse().join('/'):''),src:'',date:''}));
+      chk.push(v&&v.type==='direct'?{lv:0,cat:'Rota',t:`Serviço direto: ${v.list.map(x=>x.s.car.join('/')+' '+x.s.svc).join('; ')}`,d:`Rotação publicada: ${v.list[0].s.rot.map(pgPortN).join(' → ')}. ${v.list[0].L.calls} escala(s) entre ${pgLab(c.a)} e ${pgLab(c.b)}; a estimativa soma 0,5 d por escala. ${v.list[0].s.note||''} Não é schedule: confirmar navio, data e transit time oficial com o armador.`,news:srcs(v.list[0].s)}
+        :v&&v.type==='ts'?{lv:1,cat:'Rota',t:`Sem serviço direto na biblioteca: transbordo em ${pgPortN(v.h)}`,d:`1º trecho ${v.l1.s.car.join('/')} ${v.l1.s.svc}; 2º trecho ${v.l2.s.car.join('/')} ${v.l2.s.svc}. A estimativa soma ${PRM_TS} d de transbordo (premissa); transbordo aumenta o risco de rolagem.`,news:[...srcs(v.l1.s),...srcs(v.l2.s)]}
+        :{lv:-1,cat:'Rota',t:'Transbordo e escalas intermediárias',d:'Nenhum serviço desta biblioteca liga esses portos. A estimativa considera navegação direta; confirmar serviço, escalas e transbordo com o armador.'});
       chk.push({lv:-1,cat:'Capacidade',t:'Rolagem por overbooking e blank sailings',d:'Não previsível com dados públicos: confirmar a reserva e o navio com o armador.'});
       pgChoke(c.geo).forEach(k=>chk.push({lv:1,cat:'Rota',t:'A rota passa por '+k.n,d:'Ponto de estrangulamento: acompanhar restrições, desvios e clima nesse trecho.'}));
       chk.push({lv:-1,cat:'Aduana',t:'Desembaraço no destino',d:'Não monitorado: canal de parametrização, greves de auditores fiscais ou de anuentes.'});}
@@ -1942,7 +1965,7 @@ async function pgReportBuild(){const cli=$('#repClient').value.trim()||'Cliente'
   let cons=null;if(pgConsActive()){const o=pgCons.opts[pgCons.sel],c=o.r.cb.list[o.r.sel],sig=c.road?[]:(await Promise.all([[c.a,'origem'],[c.b,'destino']].map(([x,ro])=>pgGwSignals(x,ro,air)))).flat();
     const sepMax=d3.max(rows,x=>x.bs.tot);cons={o,c,sig,sepMax};}
   const lvT=['OK','Atenção','Alto'],lvC=['g','a','r'];
-  const lab=c=>c.road?'Rodoviário direto':`${pgLab(c.a)} → ${c.hub?c.hub.code+' → ':''}${pgLab(c.b)}${pgVia(c)}${c.net&&c.net.ok?(c.net.direct.length?' (direto: '+c.net.direct.slice(0,2).join(', ')+')':c.hub?' (conexão)':''):''}`;
+  const lab=c=>c.road?'Rodoviário direto':`${pgLab(c.a)} → ${c.hub?c.hub.code+' → ':''}${pgLab(c.b)}${pgVia(c)}${c.net&&c.net.ok?(c.net.direct.length?' (direto: '+c.net.direct.slice(0,2).join(', ')+')':c.hub?' (conexão)':''):''}${c.svc&&c.svc.type==='direct'?' ('+c.svc.list[0].s.car.join('/')+' '+c.svc.list[0].s.svc+')':c.svc&&c.svc.type==='ts'?' (transbordo em '+pgPortN(c.svc.h)+')':''}`;
   const sigHtml=s=>s.map(x=>`<li class="l${x.lv<0?'n':x.lv}"><b>${x.lv<0?'Conferir':lvT[x.lv]}</b> · ${esc(x.t)}${x.d?` <span>${esc(x.d)}</span>`:''}${x.news?'<span>'+x.news.map(a=>esc((a.title||'').slice(0,90))+' ('+esc(a.src||'')+')').join('; ')+'</span>':''}</li>`).join('');
   const sv=pgRes.map((r,i)=>({r,i}));
   $('#report').innerHTML=`<header class="rp-h"><div class="rp-logos">${own?`<img src="${own}" alt="Logo da empresa">`:''}${cl?`<img src="${cl}" alt="Logo do cliente">`:''}</div>
@@ -1960,7 +1983,7 @@ async function pgReportBuild(){const cli=$('#repClient').value.trim()||'Cliente'
     <div><h3>Por cenário</h3><p>Recomendada: <b>${esc(lab(x.bs))}</b>, ${n1(x.bs.tot)} d estimados${x.sc.why.length?', com penalidades: '+x.sc.why.map(esc).join('; '):', sem penalidades de risco no momento'}.</p></div></div>
     <h3>Opções avaliadas</h3><table class="rp-t"><thead><tr><th>Rota</th><th>Coleta</th><th>${air?'Voo':'Navegação'} + operação</th><th>Entrega</th><th>Total</th><th>Cenário</th></tr></thead><tbody>${x.r.cb.list.map(c=>{const s=pgScore(c);return `<tr${c===x.bs?' class="on"':''}><td>${esc(lab(c))}</td><td>${dd(c.r1)}</td><td>${c.road?'–':dd(c.main)}</td><td>${c.road?'–':dd(c.r2)}</td><td>${n1(c.tot)} d</td><td>${n1(s.s)}</td></tr>`;}).join('')}</tbody></table>
     <h3>Riscos da rota recomendada</h3><ul class="rp-r">${sigHtml(x.sig.filter(s=>s.lv>=0).sort((a,b)=>b.lv-a.lv))}${sigHtml(x.sig.filter(s=>s.lv<0))}</ul></section>`).join('')}
-  <section class="rp-m"><h2>Metodologia e fontes</h2><p>Tempos estimados para comparar opções; não são schedule nem promessa de prazo. Estrada: distância em linha reta × ${PRM.roadF}, ${PRM.roadKmD} km por dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} dia de handling em cada aeroporto. Voo direto ou conexão conforme as tabelas de rotas publicadas por aeroporto (Wikipedia, consultadas na geração); conexão soma ${PRM.connD} dia. Não são schedules das cias: frequência, aeronave e espaço de carga a confirmar.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta + ${PRM.portD} dia de operação em cada porto + espera por navio conforme a frequência de escalas do porto: 3,5 d × (1 − escalas semanais de porta-contêineres/20), sem espera a partir de 20 escalas por semana; não inclui escalas intermediárias nem transbordo. Opção intermodal (trem) para terminais ferroviários com corredor regular até o porto: ferrovia em linha reta × ${PRM.railF}, ${PRM.railKmD} km por dia + ${PRM.railD} dia de terminal; serviço e cut-off a confirmar com o operador.`}</p>
+  <section class="rp-m"><h2>Metodologia e fontes</h2><p>Tempos estimados para comparar opções; não são schedule nem promessa de prazo. Estrada: distância em linha reta × ${PRM.roadF}, ${PRM.roadKmD} km por dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} dia de handling em cada aeroporto. Voo direto ou conexão conforme as tabelas de rotas publicadas por aeroporto (Wikipedia, consultadas na geração); conexão soma ${PRM.connD} dia. Não são schedules das cias: frequência, aeronave e espaço de carga a confirmar.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta + ${PRM.portD} dia de operação em cada porto + espera por navio conforme a frequência de escalas do porto: 3,5 d × (1 − escalas semanais de porta-contêineres/20), sem espera a partir de 20 escalas por semana; não inclui escalas intermediárias nem transbordo. Serviços marítimos: biblioteca curada de serviços regulares para o Brasil (armador, rotação e fonte; atualizada em ${esc((SVCAT||'').split('-').reverse().join('/'))}); com serviço direto, a navegação segue a rotação publicada com 0,5 dia por escala intermediária; sem serviço direto, transbordo soma ${PRM_TS} dias. Opção intermodal (trem) para terminais ferroviários com corredor regular até o porto: ferrovia em linha reta × ${PRM.railF}, ${PRM.railKmD} km por dia + ${PRM.railD} dia de terminal; serviço e cut-off a confirmar com o operador.`}</p>
     <p>Ideal por cenário = dias estimados + penalidades: clima severo previsto (+2 d) ou moderado (+0,5 d); METAR crítico (+2 d) ou IFR (+1 d); notícias de interrupção nas últimas 72 h (+1 d); alerta GDACS laranja ou vermelho (+2 d); queda de 25% ou mais nas escalas do porto (+2 d); ponto de estrangulamento na rota (+0,5 d).</p>
     ${Object.keys(OPS).length?`<p>Alertas operacionais curados (atualizados em ${esc((OPSAT||'').split('-').reverse().join('/'))}): quando um porto ou aeroporto tem backlog documentado em fontes públicas, a estimativa soma os dias de carga parada indicados no alerta (premissa) e cita as fontes.</p>`:''}<p>Fontes: portos UN/LOCODE; aeroportos OurAirports; rotas marítimas searoute (Eurostat); clima Open-Meteo; METAR aviationweather.gov (NOAA); notícias GDELT; alertas GDACS; atividade portuária IMF PortWatch; geocodificação OpenStreetMap (Nominatim) e ViaCEP. ${RISKF?'Sinais coletados em '+fdt2(RISKF.generated_at)+'.':''}</p></section>`;
   // map
