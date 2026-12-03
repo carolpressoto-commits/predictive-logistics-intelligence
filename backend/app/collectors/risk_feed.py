@@ -190,8 +190,8 @@ ISO3 = {"BR": "BRA", "ES": "ESP", "IT": "ITA", "CN": "CHN", "NL": "NLD", "DE": "
         "JP": "JPN", "TW": "TWN", "MY": "MYS", "VN": "VNM", "TH": "THA", "GR": "GRC", "TR": "TUR", "EG": "EGY", "CL": "CHL", "PE": "PER",
         "MX": "MEX", "HK": "HKG", "LK": "LKA", "ZA": "ZAF", "AU": "AUS", "ID": "IDN", "PH": "PHL", "CA": "CAN", "NG": "NGA", "KE": "KEN",
         "PL": "POL", "EC": "ECU"}
-PW_ALIAS = {"BRSPB": ["itaguai", "sepetiba"], "BRIOA": ["itapoa"], "BRITJ": ["itajai"], "BRNVT": ["navegantes"], "BRPNG": ["paranagua"],
-            "BRRIG": ["rio grande"], "BRSUA": ["suape"], "BRPEC": ["pecem"], "BRVDC": ["vila do conde"], "BRMAO": ["manaus"],
+PW_ALIAS = {"BRSPB": ["itagua", "sepetiba"], "BRIOA": ["itapo"], "BRITJ": ["itaja"], "BRNVT": ["navegant"], "BRPNG": ["paranagu"],
+            "BRRIG": ["rio grande"], "BRSUA": ["suape"], "BRPEC": ["pec"], "BRVDC": ["vila do conde"], "BRMAO": ["manaus"],
             "ITGOA": ["genova", "genoa"], "ITSPE": ["spezia"], "PTLIS": ["lisboa", "lisbon"], "CNNGB": ["ningbo"], "ESVLC": ["valencia"]}
 
 
