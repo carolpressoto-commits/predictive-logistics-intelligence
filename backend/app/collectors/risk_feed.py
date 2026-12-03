@@ -50,7 +50,7 @@ def weather(client: httpx.Client, pts: list[dict]) -> dict:
             "latitude": ",".join(str(p["lat"]) for p in chunk), "longitude": ",".join(str(p["lon"]) for p in chunk),
             "current": "weather_code,wind_speed_10m,wind_gusts_10m,precipitation,visibility,temperature_2m",
             "hourly": "weather_code,wind_gusts_10m,precipitation,visibility", "forecast_days": 3,
-            "wind_speed_unit": "kn", "timezone": "UTC"}, timeout=60)
+            "wind_speed_unit": "kn", "timezone": "UTC"}, timeout=45)
         r.raise_for_status()
         data = r.json()
         data = data if isinstance(data, list) else [data]
@@ -110,13 +110,25 @@ def news_query(g: dict) -> str:
     return f'("port of {g["name"]}") {NEWS_EN}'
 
 
-def news(client: httpx.Client, gws: list[dict]) -> tuple[dict, list]:
+PRIORITY = ["GRU", "VCP", "GIG", "BRSSZ", "BRPNG", "BRITJ", "BRNVT", "BRIOA", "BRRIG", "BRRIO", "BRSPB", "CNF", "POA", "CWB",
+            "FLN", "REC", "SSA", "FOR", "BSB", "MAO", "VIX", "NVT", "JOI", "BRSUA", "BRSSA", "BRPEC", "BRVIX", "BRMAO", "BRVDC",
+            "IST", "FRA", "AMS", "CDG", "MXP", "MAD", "LIS", "DXB", "DOH", "PVG", "HKG", "ICN", "SIN", "MIA", "JFK", "EZE", "SCL",
+            "CNSHA", "CNNGB", "SGSIN", "NLRTM", "BEANR", "DEHAM", "ESVLC", "ITGOA", "PTLIS", "USSAV", "AEJEA", "KRPUS"]
+
+
+def news(client: httpx.Client, gws: list[dict], budget_s: int = 420) -> tuple[dict, list]:
     out, errs = {}, []
+    rank = {c: i for i, c in enumerate(PRIORITY)}
+    gws = sorted(gws, key=lambda g: rank.get(g["code"], 999))
+    t0 = time.time()
     for g in gws:
+        if time.time() - t0 > budget_s:
+            errs.append("tempo esgotado: restantes sem consulta")
+            break
         q = news_query(g)
         try:
             r = client.get("https://api.gdeltproject.org/api/v2/doc/doc", params={
-                "query": q, "mode": "artlist", "maxrecords": 5, "format": "json", "timespan": "72h", "sort": "DateDesc"}, timeout=40)
+                "query": q, "mode": "artlist", "maxrecords": 5, "format": "json", "timespan": "72h", "sort": "DateDesc"}, timeout=15)
             j = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
             arts = [{"title": a.get("title"), "url": a.get("url"), "src": a.get("domain"), "date": a.get("seendate")}
                     for a in j.get("articles", [])]
@@ -174,6 +186,7 @@ def main(out_path: str, with_news: bool) -> dict:
                 res["status"][key] = {"ok": True, "at": now(), "n": len(data)}
             except Exception as e:  # noqa: BLE001
                 res["status"][key] = {"ok": False, "at": now(), "error": f"{type(e).__name__}: {str(e)[:120]}"}
+        Path(out_path).write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
         if with_news:
             data, errs = news(c, [g for g in gws if g.get("news")])
             for code, v in data.items():
