@@ -5,3 +5,4 @@
 - `world-places.json`: localidades do UN/LOCODE com aeroporto, usadas para buscar cidades.
 
 Fonte UN/LOCODE: cópia pública em github.com/datasets/un-locode.
+- `world-airports.json`: aeroportos grandes e médios com voos regulares e código IATA, formato `[IATA, nome, cidade, país, lat, lon, 2=grande|1=médio]`. Fonte: OurAirports (domínio público), github.com/davidmegginson/ourairports-data.

@@ -338,6 +338,13 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
 .pchz{display:grid;gap:8px;margin-top:8px}.pchz>div{display:grid;gap:2px;padding:8px 10px;border:1px solid var(--line2);border-radius:2px;font-size:13px;opacity:.6}.pchz>div.on{opacity:1;border-color:var(--y)}
 @media(max-width:600px){.pctab thead{display:none}.pctab tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line2)}.pctab td{display:flow-root;border:0;padding:3px 0 3px 7.5rem;text-align:left}.pctab td::before{content:attr(data-l);float:left;width:7rem;margin-left:-7.5rem;color:var(--mute);font-size:12px}}
 @media(max-width:700px){.pcform,.pchero{grid-template-columns:1fr}.pckpis{grid-template-columns:1fr 1fr}.pckpis>div:last-child{grid-column:1/-1}}
+.pgform{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:end;margin-top:8px}.pgform textarea{width:100%;resize:vertical;font:inherit;font-size:15px;line-height:1.45}
+.pgmode{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.pgmode legend{margin-bottom:6px}.pgmode label{display:flex;align-items:center;gap:6px;padding:0 12px;min-height:44px;border:1px solid var(--line2);border-radius:2px;cursor:pointer}.pgmode label:has(input:checked){border-color:var(--y);color:var(--yt)}
+.pgaddr{padding:10px 0;border-bottom:1px solid var(--line2)}.pgaddr:last-of-type{border-bottom:0}.pgn{display:inline-grid;place-items:center;width:18px;height:18px;background:#fff;color:#030c1a;font-size:11px;font-weight:700;border-radius:2px;flex:none}
+.pgc{display:grid;gap:6px;margin-left:26px}.pgcb{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--line2);background:transparent;color:inherit;border-radius:2px;cursor:pointer;min-height:44px;font:inherit}.pgcb>span:first-child{display:grid;gap:1px;min-width:0}.pgcb.on{border-color:var(--y);box-shadow:inset 3px 0 0 var(--y)}.pgcb:focus-visible{outline:2px solid var(--y);outline-offset:2px}.pgcb .mono{white-space:nowrap}
+.legend i.lg{display:inline-block;width:10px;height:10px;border-top:0;margin-right:6px;vertical-align:-1px}.legend i.lg-sel{width:20px;height:0;border-top:2px dashed #2fc6b4;border-radius:0}.legend i.lg-alt{width:20px;height:0;border-top:1px dashed #8fb4e8;border-radius:0;background:none}.lg-addr{background:#fff;border:1px solid #030c1a}
+html[data-theme=light] .pgn{background:#0d1b2e;color:#fff}
+@media(max-width:700px){.pgform{grid-template-columns:1fr}.pgc{margin-left:0}}
 </style>
 <script>try{const t=localStorage.getItem("dli-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -426,6 +433,15 @@ html[data-theme=light] .theme .sun,.theme .moon{display:none}html[data-theme=lig
 
   <section class="view" id="v-roteamento">
     <div class="row" style="justify-content:space-between"><h2>Predictive Routing</h2><div class="row"><div class="seg" role="tablist" aria-label="Visão"><button id="rvC" class="on" role="tab" aria-selected="true">Recomendação</button><button id="rvA" role="tab" aria-selected="false">Comparativo</button></div></div></div>
+    <div class="card" style="margin-top:12px"><h3>Pick-up e gateway mais próximo</h3>
+      <form class="pgform" id="pgForm" autocomplete="off">
+        <div><label class="f" for="pgAddr">Endereços de coleta, um por linha</label><textarea id="pgAddr" class="inp" rows="3" placeholder="Rua, cidade e país, CEP ou coordenadas&#10;ex.: Av. Paulista 1000, São Paulo&#10;ex.: 13069-380&#10;ex.: Via Tortona 25, Milano">Rodovia Anhanguera km 104, Campinas
+Joinville, SC</textarea></div>
+        <fieldset class="pgmode"><legend class="f">Modal</legend><label><input type="radio" name="pgm" value="sea" checked> Marítimo</label><label><input type="radio" name="pgm" value="air"> Aéreo</label></fieldset>
+        <button class="btn y" type="submit">Encontrar gateways</button>
+      </form>
+      <div id="pgOut"></div>
+    </div>
     <div class="card" style="margin-top:12px">
       <form class="rsearch" id="rForm" autocomplete="off">
         <div><label class="f" for="rPick">Pick-up</label><input id="rPick" class="inp" list="rPickL" value="Milão, IT · 20121" placeholder="Endereço ou código postal"><datalist id="rPickL"><option value="Milão, IT · 20121"><option value="Suzhou, CN · 215000"></datalist></div>
@@ -667,7 +683,7 @@ function render2D(o){const svg=o.svg,opt=o.opt();const W=svg.clientWidth,H=svg.c
   const pth=d3.geoPath(proj);const L=land50||land;
   let h=`<rect width="${W}" height="${H}" fill="#030c1a"/><g class="z"><path d="${pth(d3.geoGraticule10())}" fill="none" stroke="#ffffff10"/><path d="${pth(L)}" fill="#123462" stroke="#28548e" stroke-width=".6"/>`;
   opt.lines.forEach(l=>{h+=`<path d="${pth({type:'LineString',coordinates:l.c})}" fill="none" stroke="${l.col}" stroke-width="${l.w||2.4}" ${l.dash?'stroke-dasharray="6 5"':''} stroke-linecap="round" opacity="${l.op||1}"/>`;});
-  const placed=[];opt.points.slice().sort((p,q)=>(q.pri||0)-(p.pri||0)).forEach(p=>{const [x,y]=proj(p.c);const showL=p.lab&&!placed.some(([px,py])=>Math.abs(px-x)<80&&Math.abs(py-y)<16);if(showL)placed.push([x,y]);h+=`<g transform="translate(${x},${y})"><circle r="${p.r||5}" fill="${p.col||'#2fc6b4'}" stroke="#030c1a" stroke-width="2"/>${showL?`<text x="9" y="-8" fill="#fff" font-size="12.5" font-weight="600" paint-order="stroke" stroke="#030c1a" stroke-width="3">${esc(p.lab)}</text>`:''}</g>`;});
+  const placed=[];opt.points.slice().sort((p,q)=>(q.pri||0)-(p.pri||0)).forEach(p=>{const [x,y]=proj(p.c);const showL=p.lab&&!placed.some(([px,py])=>Math.abs(px-x)<80&&Math.abs(py-y)<16);if(showL)placed.push([x,y]);h+=`<g transform="translate(${x},${y})"${p.id?` class="ptm" data-p="${p.id}" style="cursor:pointer"`:''}>${p.id?'<circle r="14" fill="transparent"/>':''}${p.sq?`<rect x="-${p.r||5}" y="-${p.r||5}" width="${2*(p.r||5)}" height="${2*(p.r||5)}" fill="${p.col}" stroke="#030c1a" stroke-width="2"/>`:`<circle r="${p.r||5}" fill="${p.col||'#2fc6b4'}" stroke="#030c1a" stroke-width="2"/>`}${showL?`<text x="9" y="-8" fill="#fff" font-size="12.5" font-weight="600" paint-order="stroke" stroke="#030c1a" stroke-width="3">${esc(p.lab)}</text>`:''}</g>`;});
   (opt.events||[]).forEach(e=>{const [x,y]=proj(e.c);const c=CLS[e.k].c.replace('var(--red)','#2fc6b4').replace('var(--orange)','#2fc6b4').replace('var(--amber)','#e8edf5').replace('var(--grey)','#9aa7b8');
     const shape=e.k==='contrib'?`<path d="M0 -8L8 0L0 8L-8 0Z" fill="${c}" stroke="#030c1a" stroke-width="1.5"/>`:e.k==='hyp'?`<circle r="6.5" fill="#030c1a" stroke="${c}" stroke-width="2.5"/>`:e.k==='na'?`<rect x="-6" y="-6" width="12" height="12" fill="#030c1a" stroke="${c}" stroke-width="2" stroke-dasharray="2 2"/>`:e.k==='nr'?`<path d="M-5 -5L5 5M5 -5L-5 5" stroke="${c}" stroke-width="2.4"/>`:`<circle r="7" fill="${c}" stroke="#030c1a" stroke-width="1.5"/>`;
     h+=`<g class="evm" data-e="${esc(e.id)}" transform="translate(${x},${y})" style="cursor:pointer"><circle r="14" fill="transparent"/>${shape}<title>${esc(e.t)}</title></g>`;});
@@ -677,7 +693,8 @@ function render2D(o){const svg=o.svg,opt=o.opt();const W=svg.clientWidth,H=svg.c
   const g=d3.select(svg).select('g.z');const zm=d3.zoom().scaleExtent([1,12]).on('zoom',e=>g.attr('transform',e.transform));d3.select(svg).call(zm);
   if(o.t)d3.select(svg).call(zm.transform,o.t);zm.on('end',e=>{o.t=e.transform;});
   svg.querySelectorAll('.evm').forEach(m=>m.addEventListener('click',()=>openEv(cur,m.dataset.e)));
-  svg.querySelectorAll('.rkm').forEach(m=>m.addEventListener('click',()=>opt.onRisk&&opt.onRisk(m.dataset.r)));}
+  svg.querySelectorAll('.rkm').forEach(m=>m.addEventListener('click',()=>opt.onRisk&&opt.onRisk(m.dataset.r)));
+  svg.querySelectorAll('.ptm').forEach(m=>m.addEventListener('click',()=>opt.onPoint&&opt.onPoint(m.dataset.p)));}
 function redrawMaps(){maps.forEach(m=>{if(m.svg.clientWidth)m.render();});}
 
 /* ---------- drawer ---------- */
@@ -1411,6 +1428,59 @@ function pcTl(svg,r){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;con
 function pcMsg(r){const ts=r.pl.ts?` via ${P[r.pl.ts.k].n}`:'',en=r.acts.filter(x=>x.en).map(x=>'• '+x.en).join('\n');
   return `Subject: ${r.bk?r.bk.id+' · ':''}Pre-departure update\n\nDear ${r.bk?r.bk.cl:'customer'},\n\nAhead of the departure from ${P[r.pl.ev[0].k].n} on ${fd(r.etd)}, we reviewed the routing${ts} to ${P[r.pod].n} with ${r.a.car}.\n\nEstimated arrival in ${P[r.pod].n}: between ${fd(r.pl.eta)} and ${fd(r.etaHi)}.\n\n${en}\n\nWe will update you if any of these signals change.\n\nBest regards,`;}
 
+/* ---------- Pick-up → gateway mais próximo ---------- */
+let GPA=null,pgMap=null,pgRes=[],pgMode='sea';const pgGeo={};
+const PG_POL={ITGOA:'GOA',ITSPE:'SPZ',PTLIS:'LIS',CNSHA:'SHA',CNNGB:'NGB'};
+async function pgLoadAir(){if(GPA)return GPA;const r=await fetch('data/world-airports.json');GPA=(await r.json()).map(a=>({code:a[0],n:a[1],city:a[2],cc:a[3],c:[a[5],a[4]],big:a[6]===2}));return GPA;}
+const pgSleep=ms=>new Promise(r=>setTimeout(r,ms));let pgLastNom=0;
+async function pgNominatim(q){const wait=1100-(Date.now()-pgLastNom);if(wait>0)await pgSleep(wait);pgLastNom=Date.now();
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=pt-BR&q='+encodeURIComponent(q));if(!r.ok)throw new Error('geo');const j=await r.json();
+  return j.length?{c:[+j[0].lon,+j[0].lat],lab:j[0].display_name,src:'OpenStreetMap (Nominatim)',exact:true}:null;}
+function pgLocal(q){const segs=q.replace(/\b\d{5}-?\d{3}\b/g,'').split(/[,·\n]/).map(norm).filter(n=>n.length>=3);let hit=null;
+  for(const n of segs){hit=(GPL||[]).find(p=>norm(p.n)===n)||(GPA||[]).find(a=>norm(a.city)===n);if(hit)break;}
+  if(!hit)for(const n of segs){hit=(GPL||[]).find(p=>norm(p.n).startsWith(n));if(hit)break;}
+  return hit?{c:hit.c,lab:hit.city?hit.city+', '+ctry(hit.cc):hit.n+', '+ctry(hit.code.slice(0,2)),src:'cidade (base local, sem geocodificação)',exact:false}:null;}
+async function pgGeocode(q){const k=norm(q);if(pgGeo[k])return pgGeo[k];let r=null;
+  const ll=q.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+  if(ll)r={c:[+ll[2],+ll[1]],lab:`${(+ll[1]).toFixed(4)}, ${(+ll[2]).toFixed(4)}`,src:'coordenadas informadas',exact:true};
+  if(!r){const cep=q.match(/\b(\d{5})-?(\d{3})\b/);let qq=q;
+    if(cep){try{const v=await (await fetch(`https://viacep.com.br/ws/${cep[1]}${cep[2]}/json/`)).json();if(!v.erro)qq=[q.replace(cep[0],'').replace(/[,\s]+$/,'').trim(),v.logradouro,v.localidade,v.uf,'Brasil'].filter(Boolean).join(', ');}catch(e){}}
+    try{r=await pgNominatim(qq);if(!r&&qq!==q)r=await pgNominatim(q);}catch(e){r=null;}}
+  if(!r)r=pgLocal(q);if(r)pgGeo[k]=r;return r;}
+function pgCands(c,mode){if(mode==='air'){const all=GPA.map(a=>({...a,d:km(c,a.c)})).sort((x,y)=>x.d-y.d);const big=all.filter(a=>a.big).slice(0,3);const reg=all.find(a=>!a.big);
+    const out=big.map(a=>({...a,tag:'internacional'}));if(reg&&reg.d<big[0].d)out.unshift({...reg,tag:'regional · confirmar operação de carga'});return out.slice(0,4);}
+  return GPP.filter(p=>MAJOR.has(p.code)).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:km(c,p.c),tag:'porto de contêiner'})).sort((x,y)=>x.d-y.d).slice(0,3);}
+async function pgRun(){const lines=$('#pgAddr').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,5);const out=$('#pgOut');if(!lines.length)return;
+  out.innerHTML='<p class="small muted" style="margin-top:12px">Localizando endereços…</p>';
+  try{await gpLoad();await pgLoadAir();}catch(e){out.innerHTML='<p class="small" style="margin-top:12px">Base de portos e aeroportos indisponível.</p>';return;}
+  pgRes=[];for(const q of lines){const g=await pgGeocode(q);pgRes.push({q,g,cands:g?pgCands(g.c,pgMode):[],sel:0});}
+  if(pgMap)pgMap.t=null;pgRender();}
+function pgRender(){const ok=pgRes.filter(r=>r.g),air=pgMode==='air';
+  const card=(r,i)=>{if(!r.g)return `<div class="pgaddr"><b>${esc(r.q)}</b><p class="small" style="margin:4px 0 0">Endereço não encontrado. Tente cidade e país, CEP ou coordenadas.</p></div>`;
+    const s=r.cands[r.sel],pol=!air&&PG_POL[s.code];
+    return `<div class="pgaddr"><div class="row" style="gap:8px;align-items:baseline"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div>
+    <div class="small muted" style="margin:2px 0 8px 26px">${esc(r.g.lab)} · ${esc(r.g.src)}${r.g.exact?'':' · posição aproximada'}</div>
+    <div class="pgc">${r.cands.map((c,j)=>`<button type="button" class="pgcb${j===r.sel?' on':''}" data-a="${pgRes.indexOf(r)}" data-c="${j}" aria-pressed="${j===r.sel}"><span><b>${esc(air?c.code+' · '+(c.city||c.n):c.n)}</b><span class="small muted">${esc(air?c.n:c.code+' · '+ctry(c.code.slice(0,2)))}</span><span class="small muted">${esc(c.tag)}</span></span><span class="mono">${Math.round(c.d).toLocaleString('pt-BR')} km</span></button>`).join('')}</div>
+    ${pol?`<button type="button" class="btn" data-use="${pgRes.indexOf(r)}" style="margin-top:8px">Ver rotas saindo de ${esc(s.n)}</button>`:''}</div>`;};
+  $('#pgOut').innerHTML=`<div class="grid2 pgg" style="margin-top:14px"><div class="geo" style="min-height:420px"><svg class="map" id="pgMap" aria-label="Endereços de coleta e ${air?'aeroportos':'portos'} mais próximos"></svg>
+    <div class="legend"><span><i class="lg lg-addr"></i>Endereço de coleta</span><span><i class="lg lg-sel"></i>${air?'Aeroporto':'Porto'} escolhido</span><span><i class="lg lg-alt"></i>Outras opções</span></div></div>
+    <div>${pgRes.map(card).join('')}<p class="small muted" style="margin-top:10px">Distância em linha reta; a rodoviária costuma ser maior. ${air?'Aeroportos: OurAirports (domínio público), só com voos regulares.':'Portos: UN/LOCODE, só portos de contêiner da base.'}</p></div></div>`;
+  $('#pgOut').querySelectorAll('.pgcb').forEach(b=>b.addEventListener('click',()=>{pgRes[+b.dataset.a].sel=+b.dataset.c;pgRender();}));
+  $('#pgOut').querySelectorAll('[data-use]').forEach(b=>b.addEventListener('click',()=>{const r=pgRes[+b.dataset.use],s=r.cands[r.sel],k=PG_POL[s.code];
+    $('#rPick').value=r.q+(k==='SHA'||k==='NGB'?' · CN':' · IT');fillPol();$('#rPol').value=k;routeSearch();$('#rcHero').scrollIntoView({behavior:'smooth',block:'start'});}));
+  if(pgMap){const i=maps.indexOf(pgMap);if(i>=0)maps.splice(i,1);}
+  if(!ok.length)return;
+  pgMap=Map2D($('#pgMap'),()=>{const lines=[],points=[];pgRes.forEach((r,i)=>{if(!r.g)return;
+      r.cands.forEach((c,j)=>{if(j!==r.sel)lines.push({c:[r.g.c,c.c],col:'#8fb4e8',w:1.2,dash:1,op:.45});});
+      const s=r.cands[r.sel];lines.push({c:[r.g.c,s.c],col:'#2fc6b4',w:2.6,dash:1});
+      r.cands.forEach((c,j)=>{if(j!==r.sel)points.push({c:c.c,r:4,col:'#8fb4e8',lab:air?c.code:c.n,pri:0,id:i+':'+j});});
+      points.push({c:s.c,r:7,col:'#2fc6b4',lab:(air?s.code:s.n)+' · '+Math.round(s.d)+' km',pri:2,id:i+':'+r.sel});
+      points.push({c:r.g.c,r:6,col:'#ffffff',lab:(i+1)+' · '+r.q.split(',')[0].slice(0,22),pri:3,sq:1});});
+    return {lines,points,onPoint:id=>{const [a,c]=id.split(':').map(Number);pgRes[a].sel=c;pgRender();}};});}
+function pgInit(){if($('#pgForm').dataset.ok)return;$('#pgForm').dataset.ok=1;
+  $('#pgForm').addEventListener('submit',e=>{e.preventDefault();pgRun();});
+  $('#pgForm').querySelectorAll('[name=pgm]').forEach(r=>r.addEventListener('change',()=>{pgMode=r.value;if(pgRes.length)pgRun();}));}
+
 const VIEWS=['home','investigacao','atraso','porto','roteamento','pre-embarque','simulador','performance','integracoes'];
 function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;
   VIEWS.forEach(k=>$('#v-'+k).classList.toggle('on',k===v));document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v)&&a.setAttribute('aria-current','page'));
@@ -1420,7 +1490,7 @@ function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';docu
   if(v==='investigacao'&&invGlobe)invGlobe.size();
   if(v==='atraso'){syncDelaySel();renderDelay();}
   if(v==='porto')renderPort();
-  if(v==='roteamento'){routeSearch();}
+  if(v==='roteamento'){routeSearch();pgInit();}
   if(v==='pre-embarque')renderPC();
   if(v==='simulador'){if(!$('#sBase').innerHTML)fillSim();else renderSim();}
   if(v==='performance')renderPerf();}
