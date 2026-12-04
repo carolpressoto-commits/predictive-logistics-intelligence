@@ -49,7 +49,7 @@ jobs:
         if: steps.chk.outputs.ok == 'true'
         run: |
           supabase link --project-ref "$SUPABASE_PROJECT_REF"
-          supabase db push --remote --include-all
+          supabase db push --remote --include-all --yes
 
       - name: Expor esquemas na API e ligar o hook de token
         if: steps.chk.outputs.ok == 'true'
