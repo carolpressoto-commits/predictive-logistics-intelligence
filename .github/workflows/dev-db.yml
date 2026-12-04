@@ -1,0 +1,58 @@
+# Aplica as migrações no projeto DEV (Supabase, plano gratuito, conta independente)
+# e roda os testes de isolamento e rastreabilidade. Nunca aponta para produção.
+name: DEV banco (migrações e testes de isolamento)
+
+on:
+  push:
+    branches: [main]
+    paths: ['platform/supabase/**', '.github/workflows/dev-db.yml']
+  workflow_dispatch:
+
+concurrency: { group: dev-db, cancel-in-progress: false }
+permissions: { contents: read }
+
+jobs:
+  dev-db:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD:  ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF:  ${{ secrets.SUPABASE_PROJECT_REF }}
+    defaults: { run: { working-directory: platform } }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir secrets
+        id: chk
+        run: |
+          ok=true
+          for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF; do
+            [ -n "${!v}" ] || { echo "::warning::Falta o secret $v; nada foi aplicado."; ok=false; }
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+
+      - uses: supabase/setup-cli@v1
+        if: steps.chk.outputs.ok == 'true'
+        with: { version: latest }
+
+      - name: Aplicar migrações
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          supabase link --project-ref "$SUPABASE_PROJECT_REF"
+          supabase db push --include-all
+
+      - name: Expor esquemas na API e ligar o hook de token
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          api="https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF"
+          curl -sSf -X PATCH "$api/postgrest" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"db_schema":"public,graphql_public,ref,core,intel,pred,app"}' > /dev/null
+          curl -sSf -X PATCH "$api/config/auth" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"hook_custom_access_token_enabled":true,"hook_custom_access_token_uri":"pg-functions://postgres/app/custom_access_token_hook"}' > /dev/null
+          echo "Esquemas expostos: ref, core, intel, pred, app (raw e audit ficam fora). Hook ligado."
+
+      - name: Testes de isolamento e rastreabilidade
+        if: steps.chk.outputs.ok == 'true'
+        run: ./supabase/aplicar_testes.sh

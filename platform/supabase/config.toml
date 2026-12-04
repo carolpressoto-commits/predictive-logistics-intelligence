@@ -1,0 +1,2 @@
+# Configuração mínima para o Supabase CLI aplicar as migrações no projeto DEV.
+project_id = "bti-dev"
