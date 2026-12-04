@@ -10,7 +10,7 @@ on:
     branches: [prototipo-fase-3]
     paths: ['.github/ais-collect-trigger']
 concurrency:
-  group: ais-collect
+  group: bti-ingest
   cancel-in-progress: false
 jobs:
   collect:

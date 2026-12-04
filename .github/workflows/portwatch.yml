@@ -11,6 +11,10 @@ on:
     paths: ['.github/portwatch-trigger']
 permissions:
   contents: write
+# Mesmo grupo do AIS: a senha do papel de ingestão é renovada a cada execução, então não rodam ao mesmo tempo.
+concurrency:
+  group: bti-ingest
+  cancel-in-progress: false
 jobs:
   test:
     if: github.event_name == 'push'
