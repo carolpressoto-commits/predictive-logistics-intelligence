@@ -6,7 +6,9 @@ Environment (secrets never printed):
   AISSTREAM_API_KEY         AISStream key
   SUPABASE_PROJECT_REF      project ref (not secret)
   SUPABASE_REGION           e.g. sa-east-1
-  SUPABASE_INGEST_PASSWORD  password of the least-privilege role dli_ingest
+  SUPABASE_INGEST_ROLE      least-privilege role (default bti_ingest)
+  SUPABASE_INGEST_PASSWORD  its password (rotated by the workflow on every run)
+Writes to core.vessel_ids / core.ais_positions; each run is logged in raw.ingestions.
 """
 from __future__ import annotations
 
@@ -60,10 +62,11 @@ def connect_db() -> psycopg.Connection:
     if not pw:
         raise SystemExit("Segredo SUPABASE_INGEST_PASSWORD vazio ou ausente no GitHub (confira o nome exato).")
     region = os.environ.get("SUPABASE_REGION", "sa-east-1")
+    role = os.environ.get("SUPABASE_INGEST_ROLE", "bti_ingest")
     last = None
     for host in (f"aws-0-{region}.pooler.supabase.com", f"aws-1-{region}.pooler.supabase.com"):
         try:
-            conn = psycopg.connect(host=host, port=5432, dbname="postgres", user=f"dli_ingest.{ref}",
+            conn = psycopg.connect(host=host, port=5432, dbname="postgres", user=f"{role}.{ref}",
                                    password=pw, sslmode="require", connect_timeout=15, autocommit=True)
             print(json.dumps({"db_host": host, "db": "conectado"}))
             return conn
@@ -75,9 +78,9 @@ def connect_db() -> psycopg.Connection:
 
 async def collect(seconds: int) -> dict:
     db = connect_db()
-    run_id = db.execute("insert into dli.collector_runs(areas) values (%s) returning id",
-                        ([a.unlocode for a in AREAS],)).fetchone()[0]
-    known = {m: (t, l) for m, t, l in db.execute("select mmsi, ship_type, length_m from dli.vessel_ids")}
+    run_id = db.execute("insert into raw.ingestions(source_id, params) values ('aisstream', %s) returning id",
+                        (json.dumps({"areas": [a.unlocode for a in AREAS], "seconds": seconds}),)).fetchone()[0]
+    known = {m: (t, l) for m, t, l in db.execute("select mmsi, ship_type, length_m from core.vessel_ids")}
     sub = {"APIKey": os.environ["AISSTREAM_API_KEY"], "BoundingBoxes": [_box(a) for a in AREAS],
            "FilterMessageTypes": ["PositionReport", "ShipStaticData"]}
     static: dict[str, tuple] = {}
@@ -93,7 +96,7 @@ async def collect(seconds: int) -> dict:
             print(json.dumps({"ais_tentativa": attempt + 1, "erro": type(e).__name__}))
             await asyncio.sleep(5 * (attempt + 1))
     if ws is None:
-        db.execute("update dli.collector_runs set finished_at=now(), notes=%s where id=%s",
+        db.execute("update raw.ingestions set finished_at=now(), status='failed', error=%s where id=%s",
                    ("AISStream indisponível", run_id))
         raise SystemExit("AISStream indisponível")
     async with ws:
@@ -119,26 +122,26 @@ async def collect(seconds: int) -> dict:
     # vessel identities (all cargo-type static data seen, so later runs can filter positions)
     rows_v = [(m, imo, name, t, l) for m, (imo, name, t, l) in static.items() if t is not None and 70 <= t <= 79]
     with db.cursor() as cur:
-        cur.executemany("""insert into dli.vessel_ids(mmsi, imo, name, ship_type, length_m, updated_at)
+        cur.executemany("""insert into core.vessel_ids(mmsi, imo, name, ship_type, length_m, updated_at)
                            values (%s,%s,%s,%s,%s,now()) on conflict (mmsi) do update set
-                           imo=coalesce(nullif(excluded.imo,'0'), dli.vessel_ids.imo),
-                           name=coalesce(excluded.name, dli.vessel_ids.name),
-                           ship_type=coalesce(excluded.ship_type, dli.vessel_ids.ship_type),
-                           length_m=coalesce(excluded.length_m, dli.vessel_ids.length_m), updated_at=now()""", rows_v)
+                           imo=coalesce(nullif(excluded.imo,'0'), core.vessel_ids.imo),
+                           name=coalesce(excluded.name, core.vessel_ids.name),
+                           ship_type=coalesce(excluded.ship_type, core.vessel_ids.ship_type),
+                           length_m=coalesce(excluded.length_m, core.vessel_ids.length_m), updated_at=now()""", rows_v)
         rows_p = []
         for m, p in latest.items():
             t, l = (static[m][2], static[m][3]) if m in static else known.get(m, (None, None))
             if keep_vessel(t, l):
                 rows_p.append((p.mmsi, p.observed_at, p.lat, p.lon, p.sog_kn, p.cog_deg, p.nav_status.value,
-                               _area_of(p.lat, p.lon)))
-        cur.executemany("""insert into dli.ais_positions(mmsi, observed_at, lat, lon, sog_kn, cog_deg, nav_status, area)
-                           values (%s,%s,%s,%s,%s,%s,%s,%s) on conflict do nothing""", rows_p)
+                               _area_of(p.lat, p.lon), run_id))
+        cur.executemany("""insert into core.ais_positions(mmsi, observed_at, lat, lon, sog_kn, cog_deg, nav_status, area, ingestion_id)
+                           values (%s,%s,%s,%s,%s,%s,%s,%s,%s) on conflict do nothing""", rows_p)
     by_area: dict[str, int] = {}
     for r in rows_p:
         if r[7]:
             by_area[r[7]] = by_area.get(r[7], 0) + 1
-    db.execute("update dli.collector_runs set finished_at=now(), seconds=%s, positions=%s, vessels=%s, events=%s, notes=%s where id=%s",
-               (seconds, len(rows_p), len(latest), 0, json.dumps({"mensagens": n_msgs, "por_porto": by_area}), run_id))
+    db.execute("update raw.ingestions set finished_at=now(), status='ok', rows=%s, params = params || %s::jsonb where id=%s",
+               (len(rows_p), json.dumps({"mensagens": n_msgs, "navios_vistos": len(latest), "por_porto": by_area}), run_id))
     db.close()
     return {"run_id": run_id, "segundos": seconds, "mensagens": n_msgs, "navios_vistos": len(latest),
             "navios_carga_gravados": len(rows_p), "por_porto": by_area}

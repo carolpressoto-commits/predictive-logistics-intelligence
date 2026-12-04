@@ -1,4 +1,4 @@
-"""Daily IMF PortWatch collection for the platform's lane ports into Supabase (dli.port_activity).
+"""Daily IMF PortWatch collection for the platform's lane ports into Supabase (core.port_activity).
 
 PortWatch is public and keyless (ArcGIS FeatureServer), published weekly with a lag of several days:
 values are stored with their own date and never shown as real time. Port names are matched by
@@ -90,11 +90,16 @@ def main(days: int, dry: bool) -> dict:
     if not dry and rows_db:
         from app.collectors.ais_hourly import connect_db
         db = connect_db()
+        run_id = db.execute("insert into raw.ingestions(source_id, params) values ('imf_portwatch', %s) returning id",
+                            (json.dumps({"days": days, "layer": layer}),)).fetchone()[0]
+        rows_db = [r + (run_id,) for r in rows_db]
         with db.cursor() as cur:
-            cur.executemany("""insert into dli.port_activity(date, portid, portname, unlocode, portcalls, portcalls_container, source_url)
-                               values (%s,%s,%s,%s,%s,%s,%s) on conflict (date, portid) do update set
+            cur.executemany("""insert into core.port_activity(date, portid, portname, unlocode, portcalls, portcalls_container, source_url, ingestion_id)
+                               values (%s,%s,%s,%s,%s,%s,%s,%s) on conflict (date, portid) do update set
                                portcalls=excluded.portcalls, portcalls_container=excluded.portcalls_container,
-                               portname=excluded.portname, unlocode=excluded.unlocode, collected_at=now()""", rows_db)
+                               portname=excluded.portname, unlocode=excluded.unlocode, ingestion_id=excluded.ingestion_id,
+                               collected_at=now()""", rows_db)
+        db.execute("update raw.ingestions set finished_at=now(), status='ok', rows=%s where id=%s", (len(rows_db), run_id))
         db.close()
     return {"desde": str(since), "linhas": len(rows_db), "gravado": not dry, "portos": out}
 

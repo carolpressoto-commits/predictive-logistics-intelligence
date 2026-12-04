@@ -1,4 +1,4 @@
-# Coleta AIS agendada (a cada hora) gravando no Supabase (projeto Supabase de desenvolvimento, schema dli).
+# Coleta AIS agendada (a cada hora) gravando no Supabase (projeto DEV bti-dev-01, tabelas core.*).
 # O agendamento só vale quando este arquivo estiver no branch principal (main).
 # Também roda quando .github/ais-collect-trigger muda, para testes.
 name: AIS collect
@@ -22,12 +22,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r backend/requirements.txt
+      - name: Credencial de ingestão (projeto DEV independente, senha renovada a cada execução)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: ./platform/supabase/credenciais_ingestao.sh
       - name: Coletar 10 minutos nos 13 portos das rotas
         working-directory: backend
         env:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
-          SUPABASE_INGEST_PASSWORD: ${{ secrets.SUPABASE_INGEST_PASSWORD }}
-          SUPABASE_PROJECT_REF: bsdaylsubzjidhjwsljs
           SUPABASE_REGION: sa-east-1
         run: |
           if [ -z "$SUPABASE_INGEST_PASSWORD" ] || [ -z "$AISSTREAM_API_KEY" ]; then echo "Segredos ainda não configurados: nada a coletar."; exit 0; fi

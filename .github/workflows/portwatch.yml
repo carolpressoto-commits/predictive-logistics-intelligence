@@ -45,11 +45,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r backend/requirements.txt
+      - name: Credencial de ingestão (projeto DEV independente, senha renovada a cada execução)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: ./platform/supabase/credenciais_ingestao.sh
       - name: Coletar e gravar
         working-directory: backend
         env:
-          SUPABASE_INGEST_PASSWORD: ${{ secrets.SUPABASE_INGEST_PASSWORD }}
-          SUPABASE_PROJECT_REF: bsdaylsubzjidhjwsljs
           SUPABASE_REGION: sa-east-1
         run: |
           if [ -z "$SUPABASE_INGEST_PASSWORD" ]; then echo "Segredo do banco ainda não configurado: nada a gravar."; exit 0; fi

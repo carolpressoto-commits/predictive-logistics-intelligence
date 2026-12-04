@@ -1,6 +1,6 @@
 # Dados abertos: trânsito real por rota
 
-Tabelas e visões no schema `dli` do Supabase (projeto Supabase de desenvolvimento):
+Tabelas no projeto DEV independente `bti-dev-01` (`core.vessel_ids`, `core.ais_positions`, `core.port_activity`; cada coleta registrada em `raw.ingestions`). As visões derivadas abaixo ainda serão recriadas lá:
 
 | Objeto | O que é | Fonte |
 |---|---|---|
