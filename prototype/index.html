@@ -1955,8 +1955,8 @@ async function pgWxWin(x,d0,d1,air){const k=x.code+iso(d0)+iso(d1);if(evCache[k]
       if(d1>last)out.push({lv:-1,pen:0,cat:'Clima',t:`${pgLab(x)}: parte da janela além do horizonte da previsão (${fd(last)})`,d:'Para os dias seguintes, vale só a climatologia.'});}
     else{const n=WXN&&WXN.gateways&&WXN.gateways[x.code];
       if(n){const m=d0.getUTCMonth(),pr=n.precip_mm_day[m],wm=n.wind_max_kn[m],P=WXN.product;
-        const wet=pr>=8,windy=wm>=22;
-        out.push({lv:wet||windy?1:0,pen:wet||windy?.5:0,cat:'Clima',t:`${pgLab(x)}: climatologia de ${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][m]}: chuva média ${pr} mm/dia, vento máximo médio ${Math.round(wm)} nós`,
+        const wet=pr>=8,windy=wm>=34,nb=v=>String(v).replace('.',',');
+        out.push({lv:wet||windy?1:0,pen:wet||windy?.5:0,cat:'Clima',t:`${pgLab(x)}: climatologia de ${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][m]}: chuva média ${nb(pr)} mm/dia, vento máximo médio ${Math.round(wm)} nós`,
           d:`Média de longo prazo (${P.period}), não previsão nem observação. ${wet?'Mês chuvoso: possível lentidão. ':''}${windy?'Vento forte frequente. ':''}Limites são premissas. Fonte: ${P.name}.`});}
       else out.push({lv:-1,pen:0,cat:'Clima',t:`${pgLab(x)}: clima indisponível para a data`,d:'Fora dos gateways monitorados ou climatologia ainda não coletada.'});}
     return out;})();

@@ -49,8 +49,10 @@ def main(out_path: str) -> dict:
         "generated_at": now(),
         "product": {
             "name": "NASA POWER, climatologia mensal", "nature": "climatologia (média de longo prazo)",
-            "evidence_class": "estimado", "period": (header or {}).get("start") and
-            f"{header.get('start')} a {header.get('end')}" or "período informado pela API",
+            "evidence_class": "estimado",
+            "period": next((str((header or {}).get(k)) for k in ("range", "time_range", "climatology_period") if (header or {}).get(k)),
+                           " / ".join(f"{k}: {v}" for k, v in (header or {}).items() if k in ("title", "start", "end")) or "não informado pela API"),
+            "api_header": header,
             "variables": {"precip_mm_day": "precipitação média (mm/dia)", "wind_kn": "vento médio a 10 m (nós)",
                           "wind_max_kn": "média do vento máximo diário a 10 m (nós)"},
             "licence": "Sem restrições de uso (política de dados NASA Earth Science); citação solicitada",
