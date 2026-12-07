@@ -1,19 +1,24 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
       "code": "GRU",
       "kind": "air",
       "lv": 2,
-      "title": "Terminal de cargas com backlog após operação da Polícia Federal (18 a 22/11)",
-      "detail": "Em 30/11 ainda havia backlog substancial a processar; a GRU Airport recomendou desviar importações de carga seca quando possível. Carga geral é a mais afetada; perecíveis têm prioridade.",
+      "title": "Terminal de cargas com backlog após operação da Polícia Federal; importação limitada a 500 t/dia",
+      "detail": "Em 30/11 ainda havia backlog substancial a processar; a GRU Airport recomendou desviar importações de carga seca quando possível. A Portaria ALF/GRU nº 108, publicada no DOU em 03/12/2026, limita a recepção de carga de importação no TECA a 500 toneladas por dia (peso bruto); atingido ou previsto o limite, a concessionária aciona plano de contingência, com desvio ou reprogramação de voos cargueiros para outros aeroportos. Exportação, courier e bagagem acompanhada ficam fora do teto. Não há data oficial de normalização.",
       "dwell_d": 3,
       "dwell_basis": "premissa baseada em relatos de caminhões esperando dias para descarregar e de atraso na entrega de importações já liberadas",
       "since": "2026-11-18",
-      "verified": "2026-12-03",
-      "review_by": "2026-12-10",
+      "verified": "2026-12-07",
+      "review_by": "2026-12-14",
       "sources": [
+        {
+          "name": "Diário Oficial da União (Portaria ALF/GRU nº 108, via Atlas Público)",
+          "date": "2026-12-03",
+          "url": "https://atlaspublico.com.br/regulacao/dou/portaria-alf-gru-n-108-de-27-de-novembro-de-2026-964204"
+        },
         {
           "name": "Kuehne+Nagel",
           "date": "2026-11-30",
