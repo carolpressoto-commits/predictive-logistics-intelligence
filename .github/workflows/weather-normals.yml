@@ -1,0 +1,35 @@
+# Climatologia mensal por gateway (NASA POWER). Licença verificada em 07/12/2026. Roda uma vez por mês.
+name: Weather normals
+on:
+  schedule:
+    - cron: '13 4 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: weather-normals
+  cancel-in-progress: false
+jobs:
+  normals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install httpx
+      - name: Coletar climatologia
+        working-directory: backend
+        run: python -m app.collectors.weather_normals --out ../prototype/data/weather-normals.json
+      - name: Gravar e republicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototype/data/weather-normals.json
+          git commit -m "Climatologia NASA POWER $(date -u +%Y-%m-%d)" || exit 0
+          git pull --rebase -q && git push
+          gh workflow run pages.yml --ref main

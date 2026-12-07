@@ -1,0 +1,36 @@
+# Previsão de modelo (ECMWF Open Data e NOAA GFS) para os gateways. Licenças verificadas em 07/12/2026.
+# Grava prototype/data/weather.json e republica o site. Não usa Open-Meteo, Meteostat, INMET nem DECEA.
+name: Weather models
+on:
+  schedule:
+    - cron: '41 1,7,13,19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: weather-models
+  cancel-in-progress: false
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install httpx ecmwf-opendata eccodes
+      - name: Coletar previsões
+        working-directory: backend
+        run: python -m app.collectors.weather_models --out ../prototype/data/weather.json
+      - name: Gravar e republicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototype/data/weather.json
+          git commit -m "Previsão de modelo $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git pull --rebase -q && git push
+          gh workflow run pages.yml --ref main
