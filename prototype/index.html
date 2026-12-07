@@ -846,7 +846,7 @@ function gpPort(p){gpState={type:'port',p};const near=nearest(p.c,6,true).filter
     ${p.code==='BRSSZ'?'<a class="btn y" href="#porto" id="gpSantos">Fila e berços em detalhe ↓</a>':''}</div>
    <div class="grid2" style="margin-top:14px"><div class="geo"><svg class="map" id="gpMap"></svg></div>
    <div class="gpcards">
-    <div class="card" id="gpWx"><h3>Condições agora</h3><p class="small muted">Consultando…</p></div>
+    <div class="card" id="gpWx"><h3>Previsão do tempo</h3><p class="small muted">Consultando…</p></div>
     <div class="card"><h3>Monitoramento AIS</h3>${MONITORED[p.code]?`<p><span class="st ok">ATIVO</span> ${MONITORED[p.code]}</p>`:`<p class="small muted">Fora da área do coletor hoje. Pode ser incluído na lista de portos monitorados.</p>`}</div>
     <div class="card" id="gpPw"><h3>Atividade do porto</h3><p class="small muted">Consultando IMF PortWatch…</p></div>
     <div class="card"><h3>Rotas que usam este porto</h3>${routes.length?routes.map(a=>`<p class="small"><b>${esc(a.n)}</b> · ${esc(a.car)} · ${a.tt[0]} a ${a.tt[1]} dias</p>`).join(''):'<p class="small muted">Nenhuma rota da demo passa por este porto. Com os schedules dos armadores integrados, aparecem aqui os serviços que escalam nele.</p>'}</div>
@@ -855,14 +855,17 @@ function gpPort(p){gpState={type:'port',p};const near=nearest(p.c,6,true).filter
   document.querySelectorAll('.gpn').forEach(b=>b.addEventListener('click',()=>gpPort(near[+b.dataset.i])));
   if(p.code==='BRSSZ')$('#gpSantos').addEventListener('click',e=>{e.preventDefault();$('#pDetail').scrollIntoView({behavior:'smooth'});});
   gpDrawMap({c:p.c,lab:p.n},near);gpWeather(p);gpPortWatch(p);}
-async function gpWeather(p){const el=$('#gpWx');const key='wx'+p.code;
-  try{const [lat,lon]=[p.c[1],p.c[0]];
-    const w=gpCache[key]||await Promise.all([fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&wind_speed_unit=kn&timezone=UTC`).then(r=>r.json()),
-      fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=wave_height`).then(r=>r.json()).catch(()=>null)]);gpCache[key]=w;
-    const c=w[0].current,m=w[1]&&w[1].current;const gust=c.wind_gusts_10m;const flag=gust>=34?'<span class="sev alto">VENTO FORTE</span>':gust>=25?'<span class="sev medio">ATENÇÃO</span>':'<span class="sev baixo">NORMAL</span>';
-    el.innerHTML=`<h3>Condições agora</h3><div class="gpwx">${flag}<div><b>${Math.round(c.wind_speed_10m)} kn</b><small>vento</small></div><div><b>${Math.round(gust)} kn</b><small>rajadas</small></div>${m&&m.wave_height!=null?`<div><b>${m.wave_height.toFixed(1)} m</b><small>ondas</small></div>`:''}<div><b>${Math.round(c.temperature_2m)}°C</b><small>${WMO[c.weather_code]||'—'}</small></div></div>
-      <p class="ev small">fonte: Open-Meteo · ${String(c.time).replace('T',' ')} UTC · modelo meteorológico, não observação do porto</p>`;}
-  catch(e){el.innerHTML='<h3>Condições agora</h3><p class="small muted">Vento, rajadas, ondas e tempo no porto, atualizados de hora em hora (Open-Meteo e marine). Ativo na versão com backend; esta página de demonstração não acessa fontes externas.</p><p class="ev small">produção: exige plano comercial do Open-Meteo</p>';}}
+async function gpWeather(p){const el=$('#gpWx');await pgRiskFeed();const g=wxG(p.code);
+  if(!g||!g.ecmwf){el.innerHTML='<h3>Previsão do tempo</h3><p class="small muted">Previsão coletada só para os gateways monitorados. Este porto ainda não está na lista.</p><p class="ev small">fontes previstas: ECMWF Open Data e NOAA GFS (previsão de modelo)</p>';return;}
+  const T=wxTimes('ecmwf'),now=Date.now(),idx=T.map((t,k)=>k).filter(k=>T[k]>=now-3*36e5&&T[k]<=now+24*36e5);
+  const e=g.ecmwf,k0=idx.length?idx[0]:0,wmax=Math.max(...idx.map(k=>e.wind_kn[k])),pr=idx.slice(1).reduce((s,k)=>s+(e.precip_mm[k]||0),0);
+  const TG=wxTimes('gfs'),ig=TG.map((t,k)=>k).filter(k=>TG[k]>=now-3*36e5&&TG[k]<=now+24*36e5),gmax=g.gfs&&ig.length?Math.max(...ig.map(k=>g.gfs.gust_kn[k])):null;
+  const fl=wxFlags(p.code),lv=Math.max(0,...fl.map(f=>f.lv));const flag=lv>=2?'<span class="sev alto">ALERTA</span>':lv?'<span class="sev medio">ATENÇÃO</span>':'<span class="sev baixo">SEM ALERTA</span>';
+  el.innerHTML=`<h3>Previsão do tempo (próximas 24 h)</h3><p class="small muted">Previsão de modelo numérico para o ponto de grade mais próximo. Não é observação do porto.</p>
+    <div class="gpwx">${flag}<div><b>${Math.round(wmax)} kn</b><small>vento médio máx.</small></div>${gmax!=null?`<div><b>${Math.round(gmax)} kn</b><small>rajada máx. (GFS)</small></div>`:''}<div><b>${Math.round(pr)} mm</b><small>chuva em 24 h</small></div><div><b>${Math.round(e.t2m_c[k0])}°C</b><small>temperatura</small></div></div>
+    ${fl.length?`<ul class="small">${fl.map(f=>`<li>${esc(f.t)} · ${fdt2(f.when)} · ${esc(WXP[f.product]||f.product)}</li>`).join('')}</ul>`:''}
+    <p class="ev small">fonte: ${esc(wxSrc('ecmwf'))}${g.gfs?' | '+esc(wxSrc('gfs')):''} · período: ${fdt2(new Date(now).toISOString())} a ${fdt2(new Date(now+24*36e5).toISOString())} · limites de alerta são premissas (${esc(WX.rules.version)})</p>
+    <p class="ev small">${esc(wxAttr())}</p>`;}
 async function gpPortWatch(p){const el=$('#gpPw');const iso={BR:'BRA',ES:'ESP',IT:'ITA',CN:'CHN',NL:'NLD',DE:'DEU',SG:'SGP',KR:'KOR',US:'USA',PT:'PRT',FR:'FRA',BE:'BEL',AR:'ARG',UY:'URY',MA:'MAR',AE:'ARE',GB:'GBR',PA:'PAN',CO:'COL',IN:'IND',JP:'JPN',TW:'TWN',MY:'MYS',VN:'VNM',TH:'THA',GR:'GRC',TR:'TUR',EG:'EGY',CL:'CHL',PE:'PER',MX:'MEX'}[p.code.slice(0,2)];
   if(!iso){el.innerHTML='<h3>Atividade do porto</h3><p class="small muted">País ainda não mapeado para a consulta ao PortWatch.</p>';return;}
   const nm=norm(p.n).split(/[ (]/)[0].replace(/'/g,'');
@@ -1190,7 +1193,7 @@ const CT=[
 ['COSCO','COSU','COP Open API publicada no GitHub/Gitee, marcada como "teste operacional", gratuita durante o teste','Chave de API; documentação em chinês','Gratuito no período de teste','a','Teste operacional · agregador recomendado','https://gitee.com/cop-cos/COP'],
 ['Evergreen','EGLV','Tracking via ShipmentLink (container, B/L, booking)','API não self-service: via representante comercial, JWT e IP whitelisting (relato de terceiro)','Não verificado','a','Via comercial','https://terminal49.com/shipping-lines/evergreen-marine-container-tracking']];
 $('#carT').innerHTML=`<thead><tr><th>Armador</th><th>SCAC (detecção do MBL)</th><th>O que existe</th><th>Acesso e autenticação</th><th>Custo</th><th>Caminho</th><th>Status no protótipo</th></tr></thead><tbody>${CT.map(r=>`<tr><td><a href="${r[7]}" target="_blank" rel="noopener">${r[0]}</a></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="pill ${r[5]}">${r[6]}</span></td><td><span class="mock sm">MOCK</span></td></tr>`).join('')}</tbody>`;
-const SRC=[['Vizion · Terminal49 · ShipsGo','Tracking multicarrier por MBL, container e booking','Plano pago; Terminal49 com chave gratuita até 100 containers','Fallback para ONE, COSCO, Evergreen'],['aisstream.io','Posição de navio ao vivo','Gratuito, BETA, sem SLA, só via backend','Posição do navio no globo'],['Kpler / MarineTraffic','AIS histórico','Enterprise','Medir tempo de fundeio e espera'],['Open-Meteo · INMET','Clima histórico e avisos','Open-Meteo comercial é pago; INMET público','Eventos meteorológicos'],['GDACS · GDELT','Desastres e notícias','Gratuitos; notícia é indício, não prova','Eventos externos'],['Sistemas internos','HBL, vínculo HBL x MBL, handover, tarifário','Interno, exige sponsor e TI','Responsabilidade e custo']];
+const SRC=[['Vizion · Terminal49 · ShipsGo','Tracking multicarrier por MBL, container e booking','Plano pago; Terminal49 com chave gratuita até 100 containers','Fallback para ONE, COSCO, Evergreen'],['aisstream.io','Posição de navio ao vivo','Gratuito, BETA, sem SLA, só via backend','Posição do navio no globo'],['Kpler / MarineTraffic','AIS histórico','Enterprise','Medir tempo de fundeio e espera'],['ECMWF Open Data · NOAA GFS · NASA POWER','Previsão de modelo e climatologia','Licenças comerciais documentadas (CC BY 4.0, domínio público, sem restrição); INMET e DECEA pendentes','Eventos meteorológicos'],['GDACS · GDELT','Desastres e notícias','Gratuitos; notícia é indício, não prova','Eventos externos'],['Sistemas internos','HBL, vínculo HBL x MBL, handover, tarifário','Interno, exige sponsor e TI','Responsabilidade e custo']];
 const PSRC=[
 ['Kpler / MarineTraffic','AIS histórico e ao vivo; eventos de chegada, saída, atracação e desatracação por porto e por berço; fila de navios aguardando e tempo de espera por terminal (Container Intelligence)','Assinatura enterprise, preço sob consulta','Candidato principal para fila, berços e histórico','https://www.kpler.com/product/maritime/container-intelligence'],
 ['VesselFinder API','Posições AIS (inclusive todos os navios numa área definida), port calls por navio ou por porto','Créditos por registro; preço sob consulta','Alternativa de menor custo para posições e port calls','https://api.vesselfinder.com/'],
@@ -1778,18 +1781,25 @@ async function pgPw(p){if(pwCache[p.code])return pwCache[p.code];const iso=PW_IS
   const last=f.slice(-7).reduce((s,x)=>s+(x.portcalls_container||0),0),prev=f.slice(-35,-7),base=prev.reduce((s,x)=>s+(x.portcalls_container||0),0)/prev.length*7;
   return pwCache[p.code]={name:f[0].portname,last,chg:base?Math.round((last/base-1)*100):null,asof:new Date(f[f.length-1].date)};}
 /* --- recommended route + ALL monitored risks for the active address --- */
-let RISKF=null,riskfP=null;
+let RISKF=null,riskfP=null,WX=null,WXN=null;
 let OPS={},OPSAT=null;
 function pgRiskFeed(){if(riskfP)return riskfP;riskfP=Promise.all([fetch('data/live-risk.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>RISKF=j).catch(()=>null),
+    fetch('data/weather.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>WX=j).catch(()=>null),
+    fetch('data/weather-normals.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>WXN=j).catch(()=>null),
     fetch('data/ops-alerts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){OPSAT=j.updated;(j.alerts||[]).forEach(a=>{(OPS[a.code]=OPS[a.code]||[]).push(a);});}}).catch(()=>null)]).then(()=>RISKF);return riskfP;}
 const pgOpsOn=a=>{const t=new Date();t.setHours(0,0,0,0);return D(a.review_by)>=t;};
 function pgDwell(x){return (OPS[x.code]||[]).filter(pgOpsOn).reduce((m,a)=>Math.max(m,a.dwell_d||0),0);}
 const CHOKE=[{n:'Canal de Suez',c:[32.5,30.2]},{n:'Estreito de Bab-el-Mandeb (Mar Vermelho)',c:[43.4,12.6]},{n:'Canal do Panamá',c:[-79.7,9.1]},{n:'Estreito de Malaca',c:[100.5,3.0]},{n:'Estreito de Gibraltar',c:[-5.6,35.95]},{n:'Cabo da Boa Esperança',c:[18.5,-34.6]},{n:'Estreito de Ormuz',c:[56.4,26.5]}];
 function pgChoke(geo){return CHOKE.filter(k=>geo.some(p=>km(p,k.c)<350));}
 const fdt2=s=>{if(!s)return'';const d=new Date(/^\d{14}$/.test(s)?s.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/,'$1-$2-$3T$4:$5:$6Z'):(/Z$|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z'));return isNaN(d)?s:fd(d)+' '+String(d.getUTCHours()).padStart(2,'0')+'h UTC';};
-async function pgLiveWx(x){try{const j=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${x.c[1]}&longitude=${x.c[0]}&hourly=weather_code,wind_gusts_10m,precipitation&forecast_days=3&wind_speed_unit=kn&timezone=UTC`).then(r=>r.json());
-  const h=j.hourly||{},f=[];const i1=(h.weather_code||[]).findIndex(c=>c>=95);if(i1>=0)f.push({lv:2,t:'Trovoada prevista',when:h.time[i1]});const g=Math.max(...(h.wind_gusts_10m||[0]));if(g>=34)f.push({lv:2,t:`Rajadas até ${Math.round(g)} nós`});else if(g>=25)f.push({lv:1,t:`Rajadas até ${Math.round(g)} nós`});
-  const p=Math.max(...(h.precipitation||[0]));if(p>=8)f.push({lv:1,t:`Chuva forte (até ${Math.round(p)} mm/h)`});return {flags:f,live:true};}catch(e){return null;}}
+/* --- clima: previsão de modelo (ECMWF Open Data, NOAA GFS) e climatologia (NASA POWER). Nunca observação. --- */
+const WXP={ecmwf:'ECMWF IFS Open Data',gfs:'NOAA GFS'};
+function wxG(code){return WX&&WX.gateways&&WX.gateways[code]||null;}
+function wxTimes(k){const m=WX&&WX.products&&WX.products[k];if(!m)return[];const t0=Date.parse(m.run);return m.steps_h.map(h=>new Date(t0+h*36e5));}
+function wxSrc(k){const m=WX&&WX.products&&WX.products[k];if(!m)return WXP[k]||k;const t=wxTimes(k);return `${m.name} · rodada ${fdt2(m.run)} · válido até ${fdt2(t[t.length-1].toISOString())} · previsão de modelo, não observação${m.stale?' · rodada anterior (fonte indisponível na última coleta)':''}`;}
+function wxFlags(code){const g=wxG(code);return g&&g.flags||[];}
+function wxAttr(){const P=WX&&WX.products||{},a=Object.values(P).map(m=>m.attribution);if(WXN&&WXN.product)a.push(WXN.product.attribution);return a.join(' ');}
+async function pgLiveWx(x){return null;}
 const BR_AIR={GRU:'Guarulhos',VCP:'Viracopos',GIG:'Galeão',SDU:'Santos Dumont',CNF:'Confins',CGH:'Congonhas',POA:'Salgado Filho',CWB:'Afonso Pena',FLN:'Hercílio Luz',REC:'Guararapes',SSA:'aeroporto de Salvador',FOR:'aeroporto de Fortaleza',BSB:'aeroporto de Brasília',MAO:'aeroporto de Manaus',VIX:'aeroporto de Vitória',NVT:'aeroporto de Navegantes',JOI:'aeroporto de Joinville'};
 const N_PT='(fechado OR fechamento OR greve OR paralisação OR atrasos OR suspensos OR interditado OR congestionamento OR fila OR acidente OR apagão OR temporal OR backlog OR acúmulo OR embargo OR "operação padrão")',N_EN='(closed OR closure OR strike OR delays OR suspended OR disruption OR shutdown OR congestion OR outage OR accident OR storm OR backlog OR embargo)';
 function pgNewsQ(x,air){const br=(air?x.cc:x.code.slice(0,2))==='BR';if(air){if(BR_AIR[x.code])return BR_AIR[x.code].startsWith('aeroporto')?`"${BR_AIR[x.code]}" ${N_PT}`:`"${BR_AIR[x.code]}" (aeroporto OR voos OR cargas) ${N_PT}`;const c=(x.city||'').split('/')[0].trim();return br?`"aeroporto de ${c}" ${N_PT}`:`"${c} airport" ${N_EN}`;}
@@ -1821,7 +1831,7 @@ function pgIssues(x){const out=[],F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code
   (OPS[x.code]||[]).filter(pgOpsOn).forEach(a=>out.push({lv:a.lv,t:a.title,d:`${a.detail}${a.dwell_d?` A estimativa soma ${a.dwell_d} d de carga parada no terminal (premissa).`:''} Verificado em ${fdd(a.verified)}; reconfirmar até ${fdd(a.review_by)}.`,links:(a.sources||[]).map(z=>({url:z.url,t:z.name+(z.date?' · '+fdd(z.date):'')}))}));
   (pgNewsHit[x.code]||[]).length&&out.push({lv:1,t:`${pgNewsHit[x.code].length} notícia(s) de interrupção nos últimos 14 dias`,d:'Notícias que citam o '+(pgMode==='air'?'aeroporto':'porto')+' junto de termos como atraso, congestionamento, backlog, greve ou fechamento. Leia para confirmar se afetam carga.',links:pgNewsHit[x.code].map(a=>({url:a.url,t:(a.title||'').slice(0,110)+' · '+(a.src||'')+(a.date?' · '+fdt2(a.date):'')}))});
   if(F){(F.gdacs||[]).filter(e=>e.level!=='green').forEach(e=>out.push({lv:2,t:`Alerta de desastre GDACS ${e.level}`,d:e.name||e.title||'',links:e.url?[{url:e.url,t:'GDACS'}]:[]}));
-    (F.weather&&F.weather.flags||[]).filter(f=>f.lv>=2).forEach(f=>out.push({lv:2,t:'Clima: '+f.t,d:f.when?'a partir de '+fdt2(f.when):'próximas 72 h',links:[]}));
+    wxFlags(x.code).filter(f=>f.lv>=2).forEach(f=>out.push({lv:2,t:'Clima (previsão de modelo): '+f.t,d:`${f.when?'em '+fdt2(f.when):'próximas 72 h'} · ${WXP[f.product]||f.product}, limite de alerta é premissa (${WX.rules.version}).`,links:[]}));
     const m=F.metar;if(m&&(m.cat==='LIFR'||/TS/.test(m.wx||'')))out.push({lv:2,t:'Operação: condição crítica no METAR',d:m.raw||'',links:[]});}
   const pw=pwCache[x.code];if(pw&&pw.chg!=null&&pw.chg<=-25)out.push({lv:1,t:`Queda de ${pw.chg}% nas escalas de navios na última semana`,d:'Fonte: IMF PortWatch.',links:[]});
   return out.map(o=>({...o,gw:nm}));}
@@ -1835,14 +1845,14 @@ async function pgGwSignals(x,role,air){const F=RISKF&&RISKF.gateways&&RISKF.gate
     out.push(on?{lv:a.lv,cat:'Operação',t:`${name}: ${a.title}`,d:`${a.detail}${a.dwell_d?` Impacto estimado na rota: +${a.dwell_d} d de carga parada no terminal (${a.dwell_basis||'premissa'}).`:''} Verificado em ${a.verified.split('-').reverse().join('/')}; reconfirmar até ${a.review_by.split('-').reverse().join('/')}.`,news,src:'alerta operacional curado'}
       :{lv:-1,cat:'Operação',t:`${name}: alerta de ${a.since.split('-').reverse().join('/')} vencido, reconfirmar situação`,d:a.title,news,src:'alerta operacional curado'});});
   // clima
-  let wx=F&&F.weather;if(!wx){const lw=await pgLiveWx(x);if(lw)wx=lw;}
-  if(wx){if(wx.flags.length)wx.flags.forEach(f=>out.push({lv:f.lv,cat:'Clima',t:`${name}: ${f.t}`,d:f.when?'a partir de '+fdt2(f.when):'próximas 72 h',src:wx.live?'Open-Meteo · ao vivo':src('weather')}));
-    else out.push({lv:0,cat:'Clima',t:`${name}: sem alerta de clima nas próximas 72 h`,d:wx.now&&wx.now.wx?'agora: '+wx.now.wx:(wx.now?`agora: vento ${Math.round(wx.now.wind_kn||0)} nós`:''),src:wx.live?'Open-Meteo · ao vivo':src('weather')});}
-  else out.push({lv:-1,cat:'Clima',t:`${name}: clima não monitorado`,d:'Conferir previsão e alertas meteorológicos locais.'});
+  const wg=wxG(x.code);
+  if(wg){const fl=wxFlags(x.code);if(fl.length)fl.forEach(f=>out.push({lv:f.lv,cat:'Clima',t:`${name}: ${f.t} (previsão de modelo)`,d:`${f.when?'em '+fdt2(f.when):'próximas 72 h'}. Limite de alerta é premissa (${WX.rules.version}).`,src:wxSrc(f.product)}));
+    else out.push({lv:0,cat:'Clima',t:`${name}: previsão de modelo sem alerta nas próximas 72 h`,d:'Vento, rajadas e chuva abaixo dos limites de alerta (premissas).',src:Object.keys(WX.products).map(wxSrc).join(' | ')});}
+  else out.push({lv:-1,cat:'Clima',t:`${name}: clima não monitorado`,d:'Fora dos gateways com previsão coletada. Conferir alertas meteorológicos oficiais locais.'});
   // operação do aeroporto (METAR)
   if(air){const m=F&&F.metar;if(m){const ts=/TS/.test(m.wx||m.raw||''),lv=ts||m.cat==='LIFR'?2:(m.cat==='IFR'||m.cat==='MVFR')?1:0;
       out.push({lv,cat:'Operação',t:`${name}: ${m.cat==='VFR'?'operação visual normal (VFR)':m.cat==='MVFR'?'teto ou visibilidade reduzidos (MVFR): atrasos pontuais possíveis':m.cat==='IFR'?'operando por instrumentos (IFR): atrasos prováveis':m.cat==='LIFR'?'condição crítica (LIFR): risco de fechamento e desvios':'METAR disponível'}${ts?' · trovoada reportada':''}${/RA/.test(m.wx||'')&&!ts?' · chuva':''}`,d:m.raw||'',src:src('metar','obs. '+fdt2(m.obs))});}
-    else out.push({lv:-1,cat:'Operação',t:`${name}: METAR indisponível`,d:'Conferir status do aeroporto e NOTAMs (fechamento de pista, obras, restrições).'});
+    else out.push({lv:-1,cat:'Operação',t:`${name}: METAR não exibido`,d:(x.cc||'')!=='US'?'Observação meteorológica de aeroporto fora dos EUA: licença de uso comercial pendente (no Brasil, DECEA). Conferir status do aeroporto e NOTAMs.':'Conferir status do aeroporto e NOTAMs (fechamento de pista, obras, restrições).'});
     out.push({lv:-1,cat:'Operação',t:`${name}: NOTAMs e restrições operacionais`,d:'Ainda não monitorado: fechamento de pista, obras, restrição de horário. Integração com NOTAM exige chave (FAA ou DECEA).'});}
   // notícias
   let n=F&&F.news;if(!n||(!n.items.length&&RISKF&&RISKF.status&&RISKF.status.news&&(RISKF.status.news.errors||[]).some(e=>e.startsWith(x.code+':')))){const ln=await pgGdelt(x,air);if(ln)n=ln;}
@@ -1934,21 +1944,22 @@ function pgCal(x,d0,d1,air){const cc=(air?x.cc:x.code.slice(0,2)),out=[],ys=[d0.
   if(lat>15&&lat<45&&lon>100&&lon<150&&inM(7,10))out.push({lv:1,pen:1,cat:'Sazonal',t:`${pgLab(x)}: temporada de tufões (jul a out)`,d:'Fechamentos de porto e omissões de escala são comuns nessa janela.'});
   if(lat>8&&lat<35&&lon>-100&&lon<-55&&inM(6,11))out.push({lv:1,pen:1,cat:'Sazonal',t:`${pgLab(x)}: temporada de furacões no Atlântico (jun a nov)`,d:'Risco de fechamento de porto ou aeroporto com pouca antecedência.'});
   const seen=new Set();return out.filter(o=>!seen.has(o.t)&&seen.add(o.t));}
-async function pgWxWin(x,d0,d1,air){const k=x.code+iso(d0)+iso(d1);if(evCache[k])return evCache[k];const today=new Date(),ahead=(d1-today)/864e5,out=[];
-  const q=`latitude=${x.c[1]}&longitude=${x.c[0]}&daily=weather_code,wind_gusts_10m_max,precipitation_sum&wind_speed_unit=kn&timezone=UTC`;
-  const p=(async()=>{try{if(ahead<=15&&(d0-today)/864e5>=-1){const j=await fetch(`https://api.open-meteo.com/v1/forecast?${q}&start_date=${iso(d0)}&end_date=${iso(d1)}`).then(r=>r.json());const dl=j.daily||{};
-        (dl.time||[]).forEach((t,i)=>{const c=dl.weather_code[i],g=dl.wind_gusts_10m_max[i]||0,pr=dl.precipitation_sum[i]||0;
-          if(c>=95)out.push({lv:2,pen:2,cat:'Clima',t:`${pgLab(x)}: trovoada prevista em ${fd(D(t))}`,d:'Pode suspender operação de pátio, guindastes e pistas.'});
-          else if(g>=34)out.push({lv:2,pen:2,cat:'Clima',t:`${pgLab(x)}: rajadas de ${Math.round(g)} nós em ${fd(D(t))}`,d:'Acima do limite usual de operação de guindastes e atracação.'});
-          else if(g>=25||pr>=30)out.push({lv:1,pen:.5,cat:'Clima',t:`${pgLab(x)}: ${g>=25?'rajadas de '+Math.round(g)+' nós':'chuva de '+Math.round(pr)+' mm'} em ${fd(D(t))}`,d:'Possível lentidão na operação.'});});
-        if(!out.length)out.push({lv:0,pen:0,cat:'Clima',t:`${pgLab(x)}: previsão sem alerta de ${fd(d0)} a ${fd(d1)}`,d:'Previsão meteorológica para os dias de passagem da carga.'});}
-      else{const yrs=[1,2,3].map(n=>d0.getUTCFullYear()-n);let days=0,storm=0,gust=0;
-        const res=await Promise.all(yrs.map(y=>{const a=new Date(Date.UTC(y,d0.getUTCMonth(),d0.getUTCDate(),12)),b=addD(a,Math.round((d1-d0)/864e5));return fetch(`https://archive-api.open-meteo.com/v1/archive?${q}&start_date=${iso(a)}&end_date=${iso(b)}`).then(r=>r.json()).catch(()=>null);}));
-        res.forEach(j=>{const dl=j&&j.daily;if(!dl)return;dl.time.forEach((t,i)=>{days++;if(dl.weather_code[i]>=95)storm++;if((dl.wind_gusts_10m_max[i]||0)>=34)gust++;});});
-        if(days){const ps=storm/days,pg=gust/days;
-          if(ps>=.3||pg>=.3)out.push({lv:1,pen:1,cat:'Clima',t:`${pgLab(x)}: ${ps>=pg?'trovoadas':'ventos fortes'} frequentes nessa época`,d:`Nos últimos 3 anos, ${Math.round(Math.max(ps,pg)*100)}% dos dias dessa semana tiveram ${ps>=pg?'trovoada':'rajadas acima de 34 nós'}.`});
-          else out.push({lv:0,pen:0,cat:'Clima',t:`${pgLab(x)}: histórico tranquilo nessa época`,d:`Nos últimos 3 anos, ${Math.round(ps*100)}% dos dias dessa semana tiveram trovoada e ${Math.round(pg*100)}% rajadas fortes.`});}}
-    }catch(e){out.push({lv:-1,pen:0,cat:'Clima',t:`${pgLab(x)}: clima não consultado para a data`,d:'Conferir previsão e histórico para a semana de passagem.'});}return out;})();
+async function pgWxWin(x,d0,d1,air){const k=x.code+iso(d0)+iso(d1);if(evCache[k])return evCache[k];
+  const p=(async()=>{const out=[];await pgRiskFeed();const g=wxG(x.code),T=wxTimes('ecmwf'),last=T.length?T[T.length-1]:null;
+    if(g&&g.ecmwf&&last&&d0<=last){const TG=wxTimes('gfs');const days={};
+      T.forEach((t,i)=>{if(t<d0||t>addD(d1,1))return;const dk=iso(t);const o=days[dk]=days[dk]||{w:0,p:0,g:null};o.w=Math.max(o.w,g.ecmwf.wind_kn[i]);o.p+=g.ecmwf.precip_mm[i]||0;});
+      if(g.gfs)TG.forEach((t,i)=>{const dk=iso(t);if(days[dk])days[dk].g=Math.max(days[dk].g||0,g.gfs.gust_kn[i]);});
+      const R=WX.rules;Object.entries(days).forEach(([dk,o])=>{const hi=o.w>=R.ecmwf_wind_kn.alto||(o.g||0)>=R.gfs_gust_kn.alto||o.p>=R.ecmwf_precip_24h_mm.alto,md=o.w>=R.ecmwf_wind_kn.atencao||(o.g||0)>=R.gfs_gust_kn.atencao||o.p>=R.ecmwf_precip_24h_mm.atencao;
+        if(hi||md)out.push({lv:hi?2:1,pen:hi?2:.5,cat:'Clima',t:`${pgLab(x)}: previsão de modelo para ${fd(D(dk))}: vento médio ${Math.round(o.w)} nós${o.g!=null?', rajadas '+Math.round(o.g)+' nós':''}, chuva ${Math.round(o.p)} mm`,d:`Previsão, não observação. Limites de alerta são premissas (${R.version}). Fonte: ${wxSrc('ecmwf')}${g.gfs?' | '+wxSrc('gfs'):''}.`});});
+      if(!out.length)out.push({lv:0,pen:0,cat:'Clima',t:`${pgLab(x)}: previsão de modelo sem alerta de ${fd(d0)} a ${fd(d1)}`,d:`Previsão, não observação. Fonte: ${wxSrc('ecmwf')}.`});
+      if(d1>last)out.push({lv:-1,pen:0,cat:'Clima',t:`${pgLab(x)}: parte da janela além do horizonte da previsão (${fd(last)})`,d:'Para os dias seguintes, vale só a climatologia.'});}
+    else{const n=WXN&&WXN.gateways&&WXN.gateways[x.code];
+      if(n){const m=d0.getUTCMonth(),pr=n.precip_mm_day[m],wm=n.wind_max_kn[m],P=WXN.product;
+        const wet=pr>=8,windy=wm>=22;
+        out.push({lv:wet||windy?1:0,pen:wet||windy?.5:0,cat:'Clima',t:`${pgLab(x)}: climatologia de ${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][m]}: chuva média ${pr} mm/dia, vento máximo médio ${Math.round(wm)} nós`,
+          d:`Média de longo prazo (${P.period}), não previsão nem observação. ${wet?'Mês chuvoso: possível lentidão. ':''}${windy?'Vento forte frequente. ':''}Limites são premissas. Fonte: ${P.name}.`});}
+      else out.push({lv:-1,pen:0,cat:'Clima',t:`${pgLab(x)}: clima indisponível para a data`,d:'Fora dos gateways monitorados ou climatologia ainda não coletada.'});}
+    return out;})();
   evCache[k]=p;return p;}
 async function pgScan(){if(!pgEtd)return;const air=pgMode==='air',tok=pgScan.tok=Symbol();
   await Promise.all([...pgRes,...(pgCons?pgCons.opts.map(o=>o.r):[])].filter(r=>r.cb).flatMap(r=>r.cb.list.filter(c=>!c.road).map(async c=>{const e0=pgEtd,a0=addD(e0,-2),a1=addD(e0,2),arr=addD(e0,c.main),b0=addD(arr,-2),b1=addD(arr,2);
@@ -1988,7 +1999,8 @@ function pgViewTabs(){if(!pgConsOn||!pgCons)return'';return `<div class="pgtabs"
 
 /* --- cenário: penalidades transparentes sobre o tempo estimado --- */
 function gwPenalty(x){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code];let p=0;const why=[];
-  if(F){(F.weather&&F.weather.flags||[]).forEach(f=>{const v=f.lv>=2?2:.5;p+=v;why.push(`${f.t} (+${v} d)`);});
+  wxFlags(x.code).forEach(f=>{const v=f.lv>=2?2:.5;p+=v;why.push(`${f.t}, previsão de modelo (+${v} d, premissa)`);});
+  if(F){
     const m=F.metar;if(m&&(m.cat==='LIFR'||/TS/.test(m.wx||''))){p+=2;why.push('METAR crítico (+2 d)');}else if(m&&m.cat==='IFR'){p+=1;why.push('METAR IFR (+1 d)');}
     if(F.news&&F.news.items&&F.news.items.length&&!(pgNewsHit[x.code]&&pgNewsHit[x.code].length)){p+=1;why.push(`${F.news.items.length} notícia(s) de interrupção (+1 d)`);}
     (F.gdacs||[]).forEach(e=>{if(e.level!=='green'){p+=2;why.push(`alerta GDACS ${e.level} (+2 d)`);}});}
@@ -2035,7 +2047,7 @@ async function pgReportBuild(){const cli=$('#repClient').value.trim()||'Cliente'
     <h3>Riscos da rota recomendada</h3><ul class="rp-r">${sigHtml(x.sig.filter(s=>s.lv>=0).sort((a,b)=>b.lv-a.lv))}${sigHtml(x.sig.filter(s=>s.lv<0))}</ul></section>`).join('')}
   <section class="rp-m"><h2>Metodologia e fontes</h2><p>Tempos estimados para comparar opções; não são schedule nem promessa de prazo. Estrada: distância em linha reta × ${PRM.roadF}, ${PRM.roadKmD} km por dia. ${air?`Voo a ${PRM.airKmh} km/h + ${PRM.airD} dia de handling em cada aeroporto. Voo direto ou conexão conforme as tabelas de rotas publicadas por aeroporto (Wikipedia, consultadas na geração); conexão soma ${PRM.connD} dia. Não são schedules das cias: frequência, aeronave e espaço de carga a confirmar.`:`Navegação direta a ${PRM.seaKn} nós pela rota marítima mais curta + ${PRM.portD} dia de operação em cada porto + espera por navio conforme a frequência de escalas do porto: 3,5 d × (1 − escalas semanais de porta-contêineres/20), sem espera a partir de 20 escalas por semana; não inclui escalas intermediárias nem transbordo. Serviços marítimos: biblioteca curada de serviços regulares para o Brasil (armador, rotação e fonte; atualizada em ${esc((SVCAT||'').split('-').reverse().join('/'))}); com serviço direto, a navegação segue a rotação publicada com 0,5 dia por escala intermediária; sem serviço direto, transbordo soma ${PRM_TS} dias. Opção intermodal (trem) para terminais ferroviários com corredor regular até o porto: ferrovia em linha reta × ${PRM.railF}, ${PRM.railKmD} km por dia + ${PRM.railD} dia de terminal; serviço e cut-off a confirmar com o operador.`}</p>
     <p>Ideal por cenário = dias estimados + penalidades: clima severo previsto (+2 d) ou moderado (+0,5 d); METAR crítico (+2 d) ou IFR (+1 d); notícias de interrupção nas últimas 72 h (+1 d); alerta GDACS laranja ou vermelho (+2 d); queda de 25% ou mais nas escalas do porto (+2 d); ponto de estrangulamento na rota (+0,5 d).</p>
-    ${Object.keys(OPS).length?`<p>Alertas operacionais curados (atualizados em ${esc((OPSAT||'').split('-').reverse().join('/'))}): quando um porto ou aeroporto tem backlog documentado em fontes públicas, a estimativa soma os dias de carga parada indicados no alerta (premissa) e cita as fontes.</p>`:''}<p>Fontes: portos UN/LOCODE; aeroportos OurAirports; rotas marítimas searoute (Eurostat); clima Open-Meteo; METAR aviationweather.gov (NOAA); notícias GDELT; alertas GDACS; atividade portuária IMF PortWatch; geocodificação OpenStreetMap (Nominatim) e ViaCEP. ${RISKF?'Sinais coletados em '+fdt2(RISKF.generated_at)+'.':''}</p></section>`;
+    ${Object.keys(OPS).length?`<p>Alertas operacionais curados (atualizados em ${esc((OPSAT||'').split('-').reverse().join('/'))}): quando um porto ou aeroporto tem backlog documentado em fontes públicas, a estimativa soma os dias de carga parada indicados no alerta (premissa) e cita as fontes.</p>`:''}<p>Fontes: portos UN/LOCODE; aeroportos OurAirports; rotas marítimas searoute (Eurostat); clima: previsão de modelo ECMWF Open Data (CC BY 4.0) e NOAA GFS (domínio público), climatologia NASA POWER, nunca apresentadas como observação; METAR aviationweather.gov (NOAA/NWS) só para aeroportos dos EUA; notícias GDELT; alertas GDACS; atividade portuária IMF PortWatch; geocodificação OpenStreetMap (Nominatim) e ViaCEP. ${RISKF?'Sinais coletados em '+fdt2(RISKF.generated_at)+'.':''}</p></section>`;
   // map
   const svg=$('#repMap'),svgF=$('#repMapF');pgDraw(svg);pgDraw(svgF,true);
   btn.disabled=false;btn.textContent='Gerar PDF';$('#repDlg').hidden=true;

@@ -271,10 +271,14 @@ begin
               values (%L,'aaaaaaaa-0000-0000-0000-00000000000a','x',1,'BRL','x','indisponivel')$q$, v_est))),
     ('7 Rastreabilidade', 'usuário não altera o registro de fontes', pg_temp.refused(dA, oA,
       $q$update ref.sources set commercial_status = 'confirmado' where id = 'ptax'$q$)),
-    ('7 Rastreabilidade', 'nenhuma fonte liberada hoje',
-      (select count(*) = 0 from ref.sources where commercial_status = 'confirmado'));
+    ('7 Rastreabilidade', 'toda fonte confirmada tem data e documento de evidência',
+      (select count(*) = 0 from ref.sources where commercial_status = 'confirmado'
+         and (confirmed_at is null or coalesce(confirmation_doc,'') = ''))),
+    ('7 Rastreabilidade', 'fontes pendentes do dossiê seguem não confirmadas',
+      (select count(*) = 0 from ref.sources where id in ('inmet','decea_redemet','meteostat','imf_portwatch','comexstat','antaq','noaa_awc_intl')
+         and commercial_status = 'confirmado'));
   begin
-    update ref.sources set commercial_status = 'confirmado' where id = 'ptax';
+    update ref.sources set commercial_status = 'confirmado' where id = 'inmet';
     ok := false;
   exception when check_violation then ok := true;
   end;
