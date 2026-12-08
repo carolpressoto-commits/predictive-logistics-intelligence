@@ -1,19 +1,29 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
       "code": "GRU",
       "kind": "air",
       "lv": 2,
-      "title": "Terminal de cargas com backlog após operação da Polícia Federal; importação limitada a 500 t/dia",
-      "detail": "Em 30/11 ainda havia backlog substancial a processar; a GRU Airport recomendou desviar importações de carga seca quando possível. A Portaria ALF/GRU nº 108, publicada no DOU em 03/12/2026, limita a recepção de carga de importação no TECA a 500 toneladas por dia (peso bruto); atingido ou previsto o limite, a concessionária aciona plano de contingência, com desvio ou reprogramação de voos cargueiros para outros aeroportos. Exportação, courier e bagagem acompanhada ficam fora do teto. Não há data oficial de normalização.",
+      "title": "TECA suspende recebimento de carga seca de importação de 7 a 11/12; importação limitada a 500 t/dia",
+      "detail": "A GRU Airport suspendeu o recebimento de carga seca de importação no TECA entre 7 e 11/12/2026; cargas com chegada prevista no período devem ser redirecionadas ou reprogramadas. A liberação de mercadorias já armazenadas e a expedição seguem operando. Segundo a concessionária, o volume de importação está muito acima da média para o período, com migração de carga marítima para o aéreo após incêndios em navios porta contêineres e demanda de fim de ano. A Portaria ALF/GRU nº 108 (DOU de 03/12/2026) mantém o teto de 500 t/dia de carga de importação e trânsito. A retomada depende da normalização do fluxo; a ampliação de armazenagem (cerca de 90% a mais de capacidade) está prevista para o fim de dezembro. Não há data oficial de normalização.",
       "dwell_d": 3,
-      "dwell_basis": "premissa baseada em relatos de caminhões esperando dias para descarregar e de atraso na entrega de importações já liberadas",
+      "dwell_basis": "premissa baseada em relatos de caminhões esperando dias para descarregar, atraso na entrega de importações já liberadas e na suspensão de recebimento por 5 dias, que obriga redirecionamento ou reprogramação de voos",
       "since": "2026-11-18",
-      "verified": "2026-12-07",
-      "review_by": "2026-12-14",
+      "verified": "2026-12-08",
+      "review_by": "2026-12-15",
       "sources": [
+        {
+          "name": "Terra (Reuters)",
+          "date": "2026-12-04",
+          "url": "https://www.terra.com.br/economia/gru-airport-suspende-temporariamente-recebimento-de-cargas-secas-no-teca,298c3f25c6385b5091d1cf61ab0084b9dubcovnu.html"
+        },
+        {
+          "name": "Click Guarulhos (com informações da Aeroin)",
+          "date": "2026-12-05",
+          "url": "https://www.clickguarulhos.com.br/2026/12/05/gru-airport-suspende-temporariamente-o-recebimento-de-cargas-secas-de-importacao/"
+        },
         {
           "name": "Diário Oficial da União (Portaria ALF/GRU nº 108, via Atlas Público)",
           "date": "2026-12-03",
@@ -33,6 +43,63 @@
           "name": "Air Cargo News",
           "date": "2026-11-25",
           "url": "https://www.aircargonews.net/cargo-airport/2026/11/guarulhos-international-cargo-operations-disrupted-after-police-operation/"
+        }
+      ]
+    },
+    {
+      "code": "CNSHA",
+      "kind": "sea",
+      "lv": 1,
+      "title": "Congestionamento significativo, espera média de navios de cerca de 2 dias",
+      "detail": "Na semana de 25/11 a 1/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,2 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo persistente, pátio com alta densidade, chegada de navios em bloco e obras de reconstrução de cais no terminal WGQ2. Acima do limiar de 2 dias que a fonte classifica como levemente afetado.",
+      "dwell_d": 0,
+      "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
+      "since": "2026-11-25",
+      "verified": "2026-12-08",
+      "review_by": "2026-12-15",
+      "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 25 Nov a 1 Dez 2026)",
+          "date": "2026-12-01",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026"
+        }
+      ]
+    },
+    {
+      "code": "BEANR",
+      "kind": "sea",
+      "lv": 1,
+      "title": "Pátio quase cheio e restrição de berço por manutenção de guindastes",
+      "detail": "Na semana de 25/11 a 1/12/2026 a espera média para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Ocupação de pátio de 97% no Q913, com capacidade para contêineres vazios totalmente usada, e reparo de trilhos de guindaste de 30/11 a 5/12 restringindo berços; nova manutenção prevista para a semana 49.",
+      "dwell_d": 0,
+      "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
+      "since": "2026-11-25",
+      "verified": "2026-12-08",
+      "review_by": "2026-12-15",
+      "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 25 Nov a 1 Dez 2026)",
+          "date": "2026-12-01",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026"
+        }
+      ]
+    },
+    {
+      "code": "DEHAM",
+      "kind": "sea",
+      "lv": 1,
+      "title": "Pátio do CTH com reefer e carga perigosa no limite; atrasos no Elba",
+      "detail": "Na semana de 25/11 a 1/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel. Ocupação de pátio de 91% no CTH, com armazenagem de reefer e carga perigosa no limite, baixa produtividade e atrasos de navios pelo tráfego no rio Elba. A fonte cita risco de falta de mão de obra e de nível baixo de água.",
+      "dwell_d": 0,
+      "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
+      "since": "2026-11-25",
+      "verified": "2026-12-08",
+      "review_by": "2026-12-15",
+      "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 25 Nov a 1 Dez 2026)",
+          "date": "2026-12-01",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026"
         }
       ]
     }
