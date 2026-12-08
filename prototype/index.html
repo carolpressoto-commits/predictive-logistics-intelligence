@@ -382,6 +382,15 @@ html[data-theme=light] .pgn{background:#0d1b2e;color:#fff}
 .pgrisk{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}.pgrisk li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}.pgrisk li>span:last-child{display:grid;gap:2px}
 .pgpw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.pgpw>div{display:grid;gap:3px;padding:8px 10px;border:1px solid var(--line2);border-radius:2px}
 
+
+.pgseg{border:1px solid var(--line2);border-radius:4px;padding:12px 14px;margin-bottom:12px;background:var(--panel,transparent)}.pgseg:empty{display:none}
+.sg-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.sg-hd b{font-size:14px}.sg-hd span{font-size:13px;font-weight:700;color:var(--y)}
+.pgseg ol{list-style:none;margin:0;padding:0;display:grid;gap:0}.pgseg ol>li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);position:relative}.pgseg ol>li:first-child{border-top:0}
+.sg-i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#118DFF1f;color:#118DFF}.sg-i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.sg-road{background:#12239E1a;color:#12239E}.sg-ramp,.sg-rail{background:#6B007B1a;color:#6B007B}.sg-ts,.sg-cons{background:#E66C371f;color:#E66C37}
+html:not([data-theme=light]) .sg-road{color:#8fb4e8;background:#8fb4e81f}html:not([data-theme=light]) .sg-ramp,html:not([data-theme=light]) .sg-rail{color:#c9a2ff;background:#c9a2ff1f}html:not([data-theme=light]) .sg-i.sg-sea,html:not([data-theme=light]) .sg-i.sg-air{color:#3aa0ff;background:#3aa0ff1f}
+.sg-b b{font-size:13.5px;display:block}.sg-b>span{font-size:13px;display:block}.sg-b em{font-style:normal;font-size:12px;color:var(--mute);display:block}.sg-d{font-size:13px;font-weight:700;white-space:nowrap;padding-top:2px}
+.sg-h{font-size:12px;color:var(--mute);margin:6px 0 2px}.sg-c{font-size:12.5px;margin:4px 0 0;padding-left:14px}.sg-c li{margin:2px 0}.sg-c li span{color:var(--mute)}p.sg-c{padding-left:0}.sg-c.n{color:var(--mute)}.sg-ft{margin:8px 0 0}.pgsegw{color:#e05a4f;margin:0 0 8px}
 /* Routing map: Power BI-like */
 .pgmapw{background:#eef1f5;border-color:#d9dee5}.pgmapw>svg{cursor:default;font-family:"Segoe UI",system-ui,sans-serif}
 .pg-sea{fill:#eef1f5}.pg-land{fill:#dde2e8;stroke:#ffffff;stroke-width:.6}.pg-brd{fill:none;stroke:#ffffff;stroke-width:.6;opacity:1}
@@ -1550,8 +1559,8 @@ async function pgLoadSea(){if(SEA)return SEA;SEA=(await (await fetch('data/sea-r
 function pgLoadCtry(){if(CTRY)return;CTRY='loading';fetch('data/countries-50m.json').then(r=>r.json()).then(j=>{CTRY=topojson.feature(j,j.objects.countries);CTRY.b=topojson.mesh(j,j.objects.countries,(a,b)=>a!==b);pgDraw();}).catch(()=>{CTRY=null;});}
 const pgSleep=ms=>new Promise(r=>setTimeout(r,ms));let pgLastNom=0;
 async function pgNominatim(q){const wait=1100-(Date.now()-pgLastNom);if(wait>0)await pgSleep(wait);pgLastNom=Date.now();
-  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=pt-BR&q='+encodeURIComponent(q));if(!r.ok)throw new Error('geo');const j=await r.json();
-  return j.length?{c:[+j[0].lon,+j[0].lat],lab:j[0].display_name,src:'OpenStreetMap (Nominatim)',exact:true}:null;}
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=pt-BR&q='+encodeURIComponent(q));if(!r.ok)throw new Error('geo');const j=await r.json();
+  return j.length?{c:[+j[0].lon,+j[0].lat],lab:j[0].display_name,cc:((j[0].address&&j[0].address.country_code)||'').toUpperCase()||null,src:'OpenStreetMap (Nominatim)',exact:true}:null;}
 function pgLocal(q){const segs=q.replace(/\b\d{5}-?\d{3}\b/g,'').split(/[,·\n]/).map(norm).filter(n=>n.length>=3);let hit=null;
   for(const n of segs){hit=(GPL||[]).find(p=>norm(p.n)===n)||(GPA||[]).find(a=>norm(a.city)===n);if(hit)break;}
   if(!hit)for(const n of segs){hit=(GPL||[]).find(p=>norm(p.n).startsWith(n))||(GPL||[]).find(p=>norm(p.n).split(/[\/ ]/).includes(n));if(hit)break;}
@@ -1580,11 +1589,14 @@ function pgSeaLeg(a,b){const r=SEA[a+'-'+b]||SEA[b+'-'+a];if(!r)return null;retu
 function pgCalls(x){const F=RISKF&&RISKF.gateways&&RISKF.gateways[x.code];return F&&F.pw?F.pw.calls_wk:null;}
 function pgWait(x){const c=pgCalls(x);return c==null?0:3.5*Math.max(0,1-c/20);}
 function pgBR(mode){return mode==='air'?GPA.filter(a=>a.cc==='BR'&&INTL_AIR.has(a.code)).map(a=>({...a,d:0,tag:'internacional'})):GPP.filter(p=>MAJOR.has(p.code)&&p.code.startsWith('BR')).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:0,tag:'porto de contêiner'}));}
-function pgCombos(o,d,mode,onlyH){const OG=pgFO?[{...pgFO,d:km(o.c,pgFO.c)}]:pgNear(o.c,mode),DG=pgFD?[{...pgFD,d:d.any?0:km(d.c,pgFD.c)}]:d.any?pgBR(mode):pgNear(d.c,mode),out=[];
-  for(const a of OG)for(const b of DG){if(a.code===b.code)continue;let main,geo,dist;
+function pgCountryGw(c,cc,mode){if(!cc){const n=pgNear(c,mode)[0];cc=n?(mode==='air'?n.cc:n.code.slice(0,2)):null;}if(!cc)return [];
+  return mode==='air'?GPA.filter(a=>a.cc===cc&&INTL_AIR.has(a.code)).map(a=>({...a,d:km(c,a.c),tag:'aeroporto internacional de carga'})):GPP.filter(p=>MAJOR.has(p.code)&&p.code.startsWith(cc)).map(p=>({...p,n:p.n.split(' = ')[0].replace(/ Pt$/,''),d:km(c,p.c),tag:'porto de contêiner'}));}
+function pgCombos(o,d,mode,onlyH){const OG=pgFO?[{...pgFO,d:km(o.c,pgFO.c)}]:pgNear(o.c,mode),DG=pgFD?[{...pgFD,d:d.any?0:km(d.c,pgFD.c)}]:d.any?pgBR(mode):pgNear(d.c,mode),out=[],ext=[];
+  const OGx=pgFO||onlyH?[]:pgCountryGw(o.c,o.cc,mode).filter(x=>!OG.some(y=>y.code===x.code)),DGx=pgFD||d.any||onlyH?[]:pgCountryGw(d.c,d.cc,mode).filter(x=>!DG.some(y=>y.code===x.code));
+  for(const a of OG.concat(OGx))for(const b of DG.concat(DGx)){if(a.code===b.code)continue;const X=OGx.includes(a)||DGx.includes(b);let main,geo,dist;
     if(mode==='air'){dist=km(a.c,b.c);main=dist/PRM.airKmh/24+2*PRM.airD+pgDwell(a)+pgDwell(b);const it=d3.geoInterpolate(a.c,b.c);geo=d3.range(0,1.0001,.04).map(it);}
     else{const s=pgSeaLeg(a.code,b.code);if(!s)continue;dist=s.nm*1.852;main=s.nm/PRM.seaKn/24+2*PRM.portD+pgWait(a)+pgWait(b)+pgDwell(a)+pgDwell(b);geo=[a.c,...s.g.slice(1,-1),b.c];}
-    const r1=o.gw?0:roadDays(a.d),r2=d.any||d.gw?0:roadDays(b.d);out.push({a,b,r1,r2,main,dist,geo,tot:r1+main+r2,rkm:a.d*PRM.roadF});}
+    const r1=o.gw?0:roadDays(a.d),r2=d.any||d.gw?0:roadDays(b.d);(X?ext:out).push({a,b,r1,r2,main,dist,geo,tot:r1+main+r2,rkm:a.d*PRM.roadF});}
   if(mode!=='air'){const rl=[];RAIL.map(H=>({H,k:km(o.c,H.c)})).filter(x=>onlyH?x.H===onlyH:x.k<=300).forEach(({H,k})=>H.ports.forEach(pc=>{if(pgFO&&pc!==pgFO.code)return;const a0=GPP.find(p=>p.code===pc);if(!a0)return;const rk=km(H.c,a0.c);if(rk<400)return;
       const a={...a0,n:a0.n.split(' = ')[0].replace(/ Pt$/,''),d:km(o.c,a0.c),tag:'porto de contêiner'};
       for(const b of DG){if(a.code===b.code)continue;const s=pgSeaLeg(a.code,b.code);if(!s)continue;const main=s.nm/PRM.seaKn/24+2*PRM.portD+pgWait(a)+pgWait(b)+pgDwell(a)+pgDwell(b),rr=roadDays(k),rd=railDays(rk),r1=rr+rd,r2=d.any||d.gw?0:roadDays(b.d);
@@ -1595,8 +1607,17 @@ function pgCombos(o,d,mode,onlyH){const OG=pgFO?[{...pgFO,d:km(o.c,pgFO.c)}]:pgN
   if(onlyH)return {OG,DG,list:out.filter(c=>c.rail).sort((x,y)=>x.tot-y.tot).slice(0,6)};
   out.sort((x,y)=>x.tot-y.tot);const list=out.slice(0,6),br=out.find(c=>c.rail);if(br&&!list.includes(br))list[5]=br;
   if(!d.any&&DG[0]){const nd=out.find(c=>!c.road&&c.b.code===DG[0].code);if(nd&&!list.includes(nd))list[list[5]===br&&br?4:5]=nd;}
-  return {OG,DG,list:list.sort((x,y)=>x.tot-y.tot)};}
+  return {OG:OG.concat(OGx),DG:DG.concat(DGx),list:list.sort((x,y)=>x.tot-y.tot),all:out.concat(ext)};}
 const pgVia=c=>c.rail?' (trem via '+c.rail.H.n+')':'';
+function pgPickGw(r,code){if(!r||!r.cb)return false;const cur=r.cb.list[r.sel]||{},side=r.cb.OG.some(x=>x.code===code)?'a':'b',oth=side==='a'?'b':'a';
+  const cand=(r.cb.all||r.cb.list).filter(c=>!c.road&&c[side]&&c[side].code===code);if(!cand.length)return false;
+  let pool=!cur.road&&cur[oth]?cand.filter(c=>c[oth].code===cur[oth].code):[];if(!pool.length)pool=cand;
+  if(pgMode!=='air')pool.forEach(pgSvcEnrich);const c=pool.reduce((m,x)=>x.tot<m.tot?x:m);
+  let j=r.cb.list.indexOf(c);if(j<0){c.pick=true;r.cb.list.push(c);j=r.cb.list.length-1;}r.sel=j;
+  if(pgMode==='air'&&!c.net){c.net={ok:false,loading:true};wpAir(c.a,c.b).then(n=>{c.net=n||{ok:false};if(n&&n.ok&&!n.direct.length&&n.via&&n.via.length){const h=n.via[0];c.main+=PRM.connD;c.tot+=PRM.connD;c.hub=h;}pgRender();}).catch(()=>{c.net={ok:false};pgRender();});}
+  return true;}
+function pgPickClick(r,code){if(r&&pgPickGw(r,code)){if(pgRes.includes(r))pgAct=pgRes.indexOf(r);pgFit=false;pgRender();return;}
+  const el=$('#pgSeg');if(el)el.insertAdjacentHTML('afterbegin',`<p class="small pgsegw">Não há rota ${pgMode==='air'?'aérea':'marítima'} na base a partir de ${esc(code)} para este destino.</p>`);}
 /* --- address rows --- */
 const PG_ICO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 async function pgCheck(inp,out){const q=inp.value.trim();out.className='pgchk small';if(!q){out.textContent='';return;}out.textContent='Procurando…';
@@ -1705,7 +1726,7 @@ function pgRender(keep){const air=pgMode==='air',G=air?'aeroporto':'porto';
   if(!pgDest.g){$('#pgOut').innerHTML=`<p class="small" style="margin-top:12px">Destino "${esc(pgDest.q)}" não encontrado. Tente cidade e país, CEP ou coordenadas.</p>`;pgSync();return;}
   const row=(r,i,c,j)=>{const isRec=j===r.rec;const segs=c.road?[['rod',c.r1]]:c.rail?[['rod',c.rr],['rail',c.rd],['main',c.main],['rod',c.r2]]:[['rod',c.r1],['main',c.main],['rod',c.r2]];
     return `<button type="button" class="pgr${j===r.sel?' on':''}${isRec?' isrec':''}${j===0?' isfast':''}" data-a="${i}" data-c="${j}" aria-pressed="${j===r.sel}">
-      <span class="pgr1"><b>${c.road?'Rodoviário direto':esc(pgLab(c.a))+' → '+esc(pgLab(c.b))}</b>${c.rail?'<span class="pill rl">intermodal rail</span>':''}${j===0?'<span class="pill g">mais rápida</span>':''}${j===r.rec?'<span class="pill rec">recomendada</span>':''}<span class="mono pgt">${n1(c.tot)} d</span></span>${c.ev&&c.ev.some(o=>o.lv>0)?`<span class="small pgevs">${c.ev.filter(o=>o.lv>0).slice(0,2).map(o=>esc(o.t)).join(' · ')}</span>`:''}
+      <span class="pgr1"><b>${c.road?'Rodoviário direto':esc(pgLab(c.a))+' → '+esc(pgLab(c.b))}</b>${c.rail?'<span class="pill rl">intermodal rail</span>':''}${j===0?'<span class="pill g">mais rápida</span>':''}${c.pick?'<span class="pill">escolhido no mapa</span>':''}${j===r.rec?'<span class="pill rec">recomendada</span>':''}<span class="mono pgt">${n1(c.tot)} d</span></span>${c.ev&&c.ev.some(o=>o.lv>0)?`<span class="small pgevs">${c.ev.filter(o=>o.lv>0).slice(0,2).map(o=>esc(o.t)).join(' · ')}</span>`:''}
       ${pgNetTxt(c)}${pgSvcTxt(c)}<span class="pgbar">${segs.map(([k,v])=>`<i class="sg-${k}" style="width:${(v/c.tot*100).toFixed(1)}%"></i>`).join('')}</span>
       <span class="small muted">${c.road?Math.round(c.dist).toLocaleString('pt-BR')+' km de estrada (estimado)':`${c.rail?`caminhão até ${esc(c.rail.H.n)} ${dd(c.rr)} · trem até ${esc(pgLab(c.a))} ${dd(c.rd)} · `:c.r1===0?'':'coleta '+dd(c.r1)+' · '}${air?'voo':'navegação'} + operação ${dd(c.main)}${!air&&(pgWait(c.a)+pgWait(c.b))>=.1?` (inclui ${dd(pgWait(c.a)+pgWait(c.b))} de espera por navio)`:''}${[c.a,c.b].filter(x=>pgDwell(x)).map(x=>` <b class="pgbk">+${dd(pgDwell(x))} de backlog em ${esc(pgLab(x))}</b>`).join('')}${c.road?'':[c.a,c.b].filter(x=>!pgDwell(x)&&pgNewsHit[x.code]&&pgNewsHit[x.code].length).map(x=>` <b class="pgbk">⚠ notícias de interrupção em ${esc(pgLab(x))}</b>`).join('')}${c.r2===0&&!pgDest.any?'':' · entrega '+dd(c.r2)}`}</span></button>${pgWarnHtml(c)}`;};
   pgRes.forEach(r=>{if(r.cb&&r.cb.list.length)r.rec=pgBestScenario(r);});
@@ -1715,7 +1736,7 @@ function pgRender(keep){const air=pgMode==='air',G=air?'aeroporto':'porto';
     <div class="pgc">${r.cb.list.length?r.cb.list.map((c,j)=>row(r,i,c,j)).join(''):'<p class="small">Nenhuma combinação de '+G+'s encontrada.</p>'}</div></div>`;};
   $('#pgOut').innerHTML=`<div class="grid2 pgg" style="margin-top:14px"><div><div class="pgmapw"><div id="pgLeaf" hidden></div><svg id="pgMap" role="img" aria-label="Rota porta a porta com ${G}s de origem e destino"></svg><div class="pgmk" id="pgKpi"></div><div class="pgtip" id="pgTip" hidden></div></div>
       <div class="pgleg small"><span><i class="k-pin"></i>Coleta</span><span><i class="k-dst"></i>Entrega</span><span><i class="k-road"></i>Rodoviário</span>${pgList().some(r=>r.cb&&r.cb.list.some(c=>c.rail))?'<span><i class="k-rail"></i>Ferroviário</span>':''}<span><i class="k-main"></i>${air?'Voo':'Navegação'}</span><span><i class="k-alt"></i>Outros ${G}s (toque para escolher)</span></div><div id="pgLegs" class="pglegs" aria-label="Pernadas da rota selecionada"></div></div>
-    <div>${pgEtd?`<p class="small pgetd">ETD na semana de <b>${fd(pgEtd)}</b>: ${pgRes.some(r=>r.cb&&r.cb.list.some(c=>c.ev))?'eventos previstos para as datas de passagem em cada gateway já considerados na recomendação.':'analisando eventos previstos para essa semana…'}</p>`:'<p class="small muted pgetd">Sem ETD escolhido: recomendação pelo cenário atual.</p>'}${pgViewTabs()}${pgConsOn&&pgCons&&pgView==='cons'?pgConsHtml():(pgConsOn&&!pgCons?pgConsHtml():'')+pgRes.map(card).join('')}</div></div><div id="pgRec"></div>`;
+    <div><div id="pgSeg" class="pgseg" aria-live="polite"></div>${pgEtd?`<p class="small pgetd">ETD na semana de <b>${fd(pgEtd)}</b>: ${pgRes.some(r=>r.cb&&r.cb.list.some(c=>c.ev))?'eventos previstos para as datas de passagem em cada gateway já considerados na recomendação.':'analisando eventos previstos para essa semana…'}</p>`:'<p class="small muted pgetd">Sem ETD escolhido: recomendação pelo cenário atual.</p>'}${pgViewTabs()}${pgConsOn&&pgCons&&pgView==='cons'?pgConsHtml():(pgConsOn&&!pgCons?pgConsHtml():'')+pgRes.map(card).join('')}</div></div><div id="pgRec"></div>`;
   $('#pgOut').querySelectorAll('.pgr:not(.pgco)').forEach(b=>b.addEventListener('click',()=>{pgAct=+b.dataset.a;pgRes[pgAct].sel=+b.dataset.c;pgRender();}));
   $('#pgOut').querySelectorAll('.pgtabs button').forEach(b=>b.addEventListener('click',()=>{pgView=b.dataset.v;pgFit=true;pgRender();}));
   $('#pgOut').querySelectorAll('.pgco').forEach(b=>b.addEventListener('click',()=>{pgCons.sel=+b.dataset.k;pgFit=true;pgRender();}));
@@ -1728,7 +1749,37 @@ function pgLegsRender(){const el=$('#pgLegs');if(!el)return;const air=pgMode==='
   else{if(c.rail){leg('rod',CR&&km(CR.g.c,c.rail.H.c)<5?`Armazém → rampa ferroviária (drayage)`:`${O} → ${nm(c.rail.H.n)} (caminhão)`,c.rr);leg('rail',`${nm(c.rail.H.n)} → ${nm(pgLab(c.a))} (trem)`,c.rd);}else leg('rod',CR&&km(CR.g.c,c.a.c)<5?`CFS → terminal ${nm(pgLab(c.a))} (drayage)`:`${O} → ${nm(pgLab(c.a))} (caminhão)`,c.r1);
     leg('main',`${nm(pgLab(c.a))} → ${c.hub?c.hub.code+' → ':''}${c.svc&&c.svc.type==='ts'?nm(pgPortN(c.svc.h))+' → ':''}${nm(pgLab(c.b))} (${air?(c.hub?'voo com conexão':c.net&&c.net.ok&&c.net.direct.length?'voo direto':'voo'):'navio'} + operação)`,c.main);if(!pgDest.any)leg('rod',`${nm(pgLab(c.b))} → ${E} (caminhão)`,c.r2);}
   const K=$('#pgKpi');if(K){const via=c.road?'Rodoviário direto':`${esc(pgLab(c.a).split(',')[0])} → ${esc(pgLab(c.b).split(',')[0])}`;K.innerHTML=`<b>${n1(tot)}<small> dias</small></b><span>porta a porta · ${air?'aéreo':'marítimo'}</span><em>${via}</em>`;}
-  el.innerHTML=`<span class="small muted" style="margin-right:4px">Pernadas:</span>${L.join('<span class="ar">→</span>')}<span class="tt mono">${n1(tot)} d</span>`;}
+  pgSegRender(r,c,CR,tot,O,E);
+  el.innerHTML='';el.style.display='none';}
+const SGI={road:'<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+  rail:'<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M9 16v4M15 16v4"/></svg>',
+  ramp:'<svg viewBox="0 0 24 24"><path d="M3 18h18M5 18l5-8h6l3 8M10 10V6h6v4"/></svg>',
+  sea:'<svg viewBox="0 0 24 24"><path d="M3 15l2 4h14l2-4zM6 15V9h12v6M9 9V5h4v4"/></svg>',
+  air:'<svg viewBox="0 0 24 24"><path d="M2 13l8-2 4-8 2 1-2 7 6 1 2-2 1 1-2 4-4 1-7 2-2 3-2-1 1-3-5-2z"/></svg>',
+  ts:'<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',cons:'<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3zM8 20v-6h8v6"/></svg>'};
+function pgSegRender(r,c,CR,tot,O,E){const el=$('#pgSeg');if(!el)return;const air=pgMode==='air',km0=x=>Math.round(x).toLocaleString('pt-BR')+' km',S=[];
+  const row=(ic,mode,path,meta,days,extra)=>S.push(`<li><span class="sg-i sg-${ic}">${SGI[ic]}</span><div class="sg-b"><b>${mode}</b><span>${path}</span>${meta?`<em>${meta}</em>`:''}${extra||''}</div><span class="sg-d mono">${days==null?'':dd(days)}</span></li>`);
+  const nm=t=>esc(String(t).split(',')[0].slice(0,30));
+  if(CR){const o=pgCons.opts[pgCons.sel];row('road','Caminhão (coletas)',`${o.feed.length} fornecedores → ${nm(o.W.name)}`,'cada fornecedor até o armazém',o.fMax);row('cons','Consolidação',nm(o.W.name),'cargas reunidas antes do embarque',CONS_D);}
+  if(c.road)row('road','Caminhão direto',`${O} → ${E}`,km0(c.dist)+' por estrada',c.r1);
+  else{
+    if(c.rail){row('ramp','Caminhão até a rampa ferroviária',`${O} → ${nm(c.rail.H.n)}`,'drayage · '+km0(c.rkm),c.rr);row('rail','Trem',`${nm(c.rail.H.n)} → ${nm(pgLab(c.a))}`,km0(c.rail.km)+' por ferrovia',c.rd);}
+    else row('road',CR&&km(CR.g.c,c.a.c)<5?'Drayage':'Caminhão',`${O} → ${nm(pgLab(c.a))}`,km0(c.rkm)+' por estrada',c.r1);
+    if(air){const n=c.net;let meta=km0(c.dist)+' em linha reta',ex='';
+      if(n&&n.loading)ex='<p class="sg-c n">consultando as cias aéreas…</p>';
+      else if(n&&n.ok&&n.direct.length)ex=`<p class="sg-c">Voo direto publicado: ${esc(n.direct.slice(0,6).join(', '))}${n.direct.length>6?' +'+(n.direct.length-6):''}</p>`;
+      else if(n&&n.ok&&n.via&&n.via.length){const h=n.via[0];ex=`<p class="sg-c">Conexão em <b>${esc(h.code)}</b> (${esc(h.name)})${h.same.length?': '+esc(h.same.slice(0,3).join(', ')):`: ${esc(h.l1.slice(0,2).join(', '))} + ${esc(h.l2.slice(0,2).join(', '))}`}</p>`;}
+      else ex='<p class="sg-c n">Rotas das cias não verificadas: confirmar com a cia aérea.</p>';
+      row('air',c.hub?'Voo com conexão':(n&&n.ok&&n.direct.length?'Voo direto':'Voo'),`${nm(pgLab(c.a))} → ${c.hub?esc(c.hub.code)+' → ':''}${nm(pgLab(c.b))}`,meta+' · inclui operação nos aeroportos',c.main,ex);}
+    else{const v=c.svc,nmi=Math.round(c.dist/1.852).toLocaleString('pt-BR');const srv=f=>`<li>${esc(f.s.car.join(' / '))} <span>· ${esc(f.s.svc)}${f.L&&f.L.calls?` · ${f.L.calls} escala${f.L.calls>1?'s':''}`:''}${f.s.since&&D(f.s.since)>new Date()?' · a partir de '+fd(D(f.s.since)):''}</span></li>`;
+      if(v&&v.type==='ts'){row('sea','Navio (1ª perna)',`${nm(pgLab(c.a))} → ${nm(pgPortN(v.h))}`,'',null,`<ul class="sg-c">${srv(v.l1)}</ul>`);
+        row('ts','Transbordo',nm(pgPortN(v.h)),'troca de navio; inclui espera no hub',null);
+        row('sea','Navio (2ª perna)',`${nm(pgPortN(v.h))} → ${nm(pgLab(c.b))}`,`total marítimo ${km0(c.dist)} (${nmi} mn) com operação nos portos`,c.main,`<ul class="sg-c">${srv(v.l2)}</ul>`);}
+      else{const ex=v&&v.type==='direct'?`<p class="sg-h">Armadores que operam direto:</p><ul class="sg-c">${v.list.slice(0,5).map(srv).join('')}</ul>${v.list.length>5?`<p class="sg-c n">+${v.list.length-5} serviços</p>`:''}`:'<p class="sg-c n">Nenhum serviço direto nem transbordo na biblioteca: confirmar com o armador.</p>';
+        row('sea',v&&v.type==='direct'?'Navio direto':'Navio',`${nm(pgLab(c.a))} → ${nm(pgLab(c.b))}`,`${km0(c.dist)} (${nmi} mn) · inclui operação nos portos`,c.main,ex);}}
+    if(!pgDest.any)row('road','Caminhão',`${nm(pgLab(c.b))} → ${E}`,km0(c.b.d*PRM.roadF)+' por estrada',c.r2);}
+  el.innerHTML=`<div class="sg-hd"><b>Trechos da rota</b><span class="mono">${n1(tot)} d porta a porta</span></div><ol>${S.join('')}</ol><p class="small muted sg-ft">Clique em qualquer ${air?'aeroporto':'porto'} do mapa para refazer a rota por ele. Distâncias e prazos são estimativas.</p>`;}
+
 /* --- map --- */
 let pgZoomer=null;
 function pgZoomBy(k){const svg=d3.select('#pgMap');if(!pgZoomer)return;if(!k){svg.transition().duration(400).call(pgZoomer.transform,d3.zoomIdentity);return;}svg.transition().duration(300).call(pgZoomer.scaleBy,k);}
@@ -1747,8 +1798,8 @@ function pgLeafDraw(){const el=$('#pgLeaf');if(!el)return false;el.hidden=false;
     const pin=LF.marker(ll(f.r.g.c),{icon:LF.divIcon({className:'pgpinI',html:`<span>${i+1}</span>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(PGLG);tip(pin,f.r.q.split(',')[0].slice(0,28),true,'left');pin.getTooltip().options.offset=[-14,0];});}
   pgList().forEach((r,i)=>{if(!r.g||!r.cb||!r.cb.list.length)return;const s=r.cb.list[r.sel];pts.push(ll(r.g.c));foc.push(ll(r.g.c));r.cb.OG.forEach(x=>foc.push(ll(x.c)));if(!s.road)foc.push(ll(s.a.c));else foc.push(...s.geo.map(ll));
     r.cb.OG.concat(r.cb.DG).forEach(x=>{const used=!s.road&&(x.code===s.a.code||x.code===s.b.code);pts.push(ll(x.c));if(used||seen.has(x.code))return;seen.add(x.code);
-      const m=LF.circleMarker(ll(x.c),{radius:6,color:'#8fb4e8',weight:2,fillColor:light?'#fff':'#030c1a',fillOpacity:1}).addTo(PGLG);tip(m,`${pgLab(x)} · ${Math.round(x.d)} km · toque para usar`,false,'top');
-      m.on('click',()=>{if(r.isCons){const j=r.cb.list.findIndex(c=>!c.road&&(c.a.code===x.code||c.b.code===x.code));if(j>=0){r.sel=j;pgFit=false;pgRender();}return;}let k=-1,rr=r;pgRes.forEach(q=>{if(k<0&&q.cb){const j=q.cb.list.findIndex(c=>!c.road&&(c.a.code===x.code||c.b.code===x.code));if(j>=0){k=j;rr=q;}}});if(k>=0){pgAct=pgRes.indexOf(rr);rr.sel=k;pgFit=false;pgRender();}});});
+      const m=LF.circleMarker(ll(x.c),{radius:6,color:'#8fb4e8',weight:2,fillColor:light?'#fff':'#030c1a',fillOpacity:1}).addTo(PGLG);tip(m,`${pgLab(x)} · ${Math.round(x.d)} km do endereço · clique para usar`,false,'top');
+      m.on('click',()=>pgPickClick(r,x.code));});
     const road=g=>LF.polyline(g.map(ll),{color:roadC,weight:3,dashArray:'6 7',lineCap:'round'}).addTo(PGLG);
     if(s.road)road(s.geo);else if(s.rail){const H=s.rail.H;road([r.g.c,H.c]);pts.push(ll(H.c),ll(s.a.c));foc.push(ll(H.c));
       LF.polyline([ll(H.c),ll(s.a.c)],{color:light?'#5b3fa8':'#b9a2ff',weight:5,lineCap:'butt'}).addTo(PGLG);LF.polyline([ll(H.c),ll(s.a.c)],{color:light?'#fff':'#030c1a',weight:2,dashArray:'7 7',lineCap:'butt'}).addTo(PGLG);
@@ -1796,9 +1847,7 @@ function pgDraw(tg,focus){if(!tg&&window.LF&&!pgNoTiles&&pgDest&&pgDest.g&&$('#p
       h+=`<text class="pg-lt ${l.cls}" x="${b[0]+2}" y="${b[1]+11}">${esc(l.t)}</text>`;break;}});
   h+='</g>';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
   pgZoomer=null;pgZ=null;if(!tg)pgTipBind(svg);
-  svg.querySelectorAll('.pg-alt').forEach(n=>n.addEventListener('click',()=>{const i=+n.dataset.a,code=n.dataset.g;let k=-1,r=pgRes[i];
-    pgRes.forEach((rr,ii)=>{if(k<0&&rr.cb){const j=rr.cb.list.findIndex(c=>!c.road&&(c.a.code===code||c.b.code===code));if(j>=0){k=j;r=rr;i2=ii;}}});
-    if(k>=0){pgAct=pgRes.indexOf(r);r.sel=k;pgRender();}}));}
+  svg.querySelectorAll('.pg-alt').forEach(n=>n.addEventListener('click',()=>{const r=act[+n.dataset.a];pgPickClick(r,n.dataset.g);}));}
 let i2=0;
 /* --- recommended route + monitored risks for the active address --- */
 const PW_ISO={BR:'BRA',ES:'ESP',IT:'ITA',CN:'CHN',NL:'NLD',DE:'DEU',SG:'SGP',KR:'KOR',US:'USA',PT:'PRT',FR:'FRA',BE:'BEL',AR:'ARG',UY:'URY',MA:'MAR',AE:'ARE',GB:'GBR',PA:'PAN',CO:'COL',IN:'IND',JP:'JPN',TW:'TWN',MY:'MYS',VN:'VNM',TH:'THA',GR:'GRC',TR:'TUR',EG:'EGY',CL:'CHL',PE:'PER',MX:'MEX',HK:'HKG',LK:'LKA',ZA:'ZAF',AU:'AUS',ID:'IDN',PH:'PHL',CA:'CAN',NG:'NGA',KE:'KEN',PL:'POL',EC:'ECU'};
