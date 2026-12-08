@@ -43,6 +43,12 @@ button{cursor:pointer}
 .nav a[aria-current=page] svg{color:var(--yt)}
 .side .foot{margin-top:auto;font-size:11.5px;color:var(--mute);padding:14px 16px;border-top:1px solid var(--line);font-family:var(--mono);line-height:1.6}
 .side .foot b{color:var(--yt);font-weight:500}
+.sidetog{position:absolute;top:66px;right:-13px;z-index:20;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);background:#020a16;color:#b8c6dc;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.sidetog svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}.sidetog:hover{color:#fff;border-color:var(--y)}
+.app{transition:grid-template-columns .2s ease}.app.mini{grid-template-columns:60px minmax(0,1fr)}.app.mini .brand span:not(.logo-slot),.app.mini .side .foot{display:none}.app.mini .brand{padding:0;justify-content:center}.app.mini .logo-slot b{font-size:0}.app.mini .logo-slot b::first-letter{font-size:17px}
+.app.mini .nav{padding:10px 6px}.app.mini .nav a{font-size:0;justify-content:center;gap:0;padding:9px 0}.app.mini .nav a svg{width:18px;height:18px}.app.mini .sidetog svg{transform:rotate(180deg)}
+html[data-theme=light] .sidetog{background:#fff;color:#3c4c63}
+@media(max-width:980px){.sidetog{display:none}.app.mini{grid-template-columns:1fr}}
+
 main{min-width:0}
 .top{display:flex;gap:14px;align-items:center;height:56px;padding:0 max(2vw,16px);background:#020a16f2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
 .search{display:flex;flex:1;max-width:640px;background:var(--panel);border:1px solid var(--line2);border-radius:3px;overflow:hidden;transition:border-color .15s}
@@ -375,9 +381,25 @@ html[data-theme=light] .pgn{background:#0d1b2e;color:#fff}
 .pgrec .pgrech{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:6px 0 2px}.pgkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:14px}.pgkpi>div{display:grid;gap:2px}.pgkpi b{font-size:20px;white-space:nowrap}
 .pgrisk{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}.pgrisk li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}.pgrisk li>span:last-child{display:grid;gap:2px}
 .pgpw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.pgpw>div{display:grid;gap:3px;padding:8px 10px;border:1px solid var(--line2);border-radius:2px}
-html[data-theme=light] .pg-sea1{stop-color:#e8eef5}html[data-theme=light] .pg-sea2{stop-color:#d5e0ec}html[data-theme=light] .pg-land{fill:#ffffff;stroke:#b8c6dc}html[data-theme=light] .pg-brd{stroke:#c9d6ea}html[data-theme=light] .pg-grat{stroke:#0000000a}
-html[data-theme=light] .pg-main{stroke:#0d1b2e}html[data-theme=light] .pg-road{stroke:#14a394}html[data-theme=light] .pg-l1 rect{fill:#ffffffee;stroke:#14a394}html[data-theme=light] .pg-l1 text{fill:#0d1b2e}html[data-theme=light] .pg-l2 rect{fill:#ffffffdd;stroke:#0000001a}html[data-theme=light] .pg-l2 text{fill:#3c4c63}
-html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light] .pg-pinn{fill:#fff}html[data-theme=light] .pg-altc{fill:#fff}html[data-theme=light] .pgzoom button{background:#ffffffee;color:#0d1b2e}html[data-theme=light] .k-main{border-color:#0d1b2e}html[data-theme=light] .k-pin{background:#0d1b2e}
+
+/* Routing map: Power BI-like */
+.pgmapw{background:#eef1f5;border-color:#d9dee5}.pgmapw>svg{cursor:default;font-family:"Segoe UI",system-ui,sans-serif}
+.pg-sea{fill:#eef1f5}.pg-land{fill:#dde2e8;stroke:#ffffff;stroke-width:.6}.pg-brd{fill:none;stroke:#ffffff;stroke-width:.6;opacity:1}
+.pg-main{fill:none;stroke:#118DFF;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.pg-road{fill:none;stroke:#12239E;stroke-width:1.8;stroke-dasharray:4 4;stroke-linecap:round}
+.pg-gw{fill:#118DFF;stroke:#fff;stroke-width:2}.pg-ico{fill:#fff}.pg-ico2{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round}
+.pg-altc{fill:#fff;stroke:#8a94a3;stroke-width:1.5}.pg-alt:hover .pg-altc{stroke:#118DFF;stroke-width:2.4}
+.pg-pin{fill:#12239E;stroke:#fff;stroke-width:2}.pg-pinn{font-size:10.5px;font-weight:700;fill:#fff;font-family:"Segoe UI",system-ui,sans-serif}.pg-dst{fill:#E66C37;stroke:#fff;stroke-width:2}
+.pg-lt{font-size:11px;fill:#252423;paint-order:stroke;stroke:#eef1f5;stroke-width:3.5px;stroke-linejoin:round;font-weight:600}
+.pg-n,.pg-alt{cursor:pointer}.pg-n:hover circle,.pg-n:hover rect{filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+.pgmk{position:absolute;left:12px;top:12px;background:#fff;border:1px solid #e1e5ea;border-radius:4px;padding:8px 12px 9px;box-shadow:0 1px 3px rgba(0,0,0,.08);font-family:"Segoe UI",system-ui,sans-serif;color:#252423;min-width:150px;pointer-events:none;z-index:1000}.pgmk:empty{display:none}
+.pgmk b{display:block;font-size:26px;font-weight:600;line-height:1.05}.pgmk b small{font-size:13px;font-weight:400;color:#605e5c}.pgmk span{display:block;font-size:11.5px;color:#605e5c}.pgmk em{display:block;font-style:normal;font-size:12px;margin-top:3px;color:#118DFF;font-weight:600}
+.pgtip{position:absolute;left:0;top:0;z-index:1001;pointer-events:none;background:#fff;color:#252423;border:1px solid #e1e5ea;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:7px 10px;font:12px "Segoe UI",system-ui,sans-serif;max-width:260px}.pgtip b{display:block;font-weight:600}.pgtip span{display:block;color:#605e5c}.pgtip em{display:block;font-style:normal;color:#118DFF;margin-top:2px}
+.k-pin{width:10px;height:10px;background:#12239E;border-radius:50%;transform:none}.k-dst{background:#E66C37}.k-road{border-top:2px dashed #12239E}.k-main{border-top:3px solid #118DFF;box-shadow:none}.k-alt{border-color:#8a94a3}
+html:not([data-theme=light]) .pgmapw{background:#111a27;border-color:var(--line2)}
+html:not([data-theme=light]) .pg-sea{fill:#111a27}html:not([data-theme=light]) .pg-land{fill:#1e2b3c;stroke:#111a27}html:not([data-theme=light]) .pg-brd{stroke:#111a27}
+html:not([data-theme=light]) .pg-main{stroke:#3aa0ff}html:not([data-theme=light]) .pg-road{stroke:#8fb4e8}html:not([data-theme=light]) .pg-gw{fill:#3aa0ff;stroke:#111a27}html:not([data-theme=light]) .pg-pin{fill:#e8eef6;stroke:#111a27}html:not([data-theme=light]) .pg-pinn{fill:#111a27}html:not([data-theme=light]) .pg-altc{fill:#111a27;stroke:#8fa0b8}
+html:not([data-theme=light]) .pg-lt{fill:#e8eef6;stroke:#111a27}html:not([data-theme=light]) .pgmk,html:not([data-theme=light]) .pgtip{background:#1a2638;border-color:#2c3c55;color:#e8eef6}html:not([data-theme=light]) .pgmk span,html:not([data-theme=light]) .pgtip span,html:not([data-theme=light]) .pgmk b small{color:#a9b6c8}html:not([data-theme=light]) .pgmk em,html:not([data-theme=light]) .pgtip em{color:#3aa0ff}
+html:not([data-theme=light]) .k-pin{background:#e8eef6}html:not([data-theme=light]) .k-main{border-color:#3aa0ff}
 @media(max-width:700px){.pgform{grid-template-columns:1fr!important}.pgmapw{height:360px}.pgg>div:first-child{position:static}.pgpw{grid-template-columns:1fr}}
 #pgLeaf{position:absolute;inset:0;background:#0b1626}.leaflet-tooltip.pgtip{background:#030c1ae6;color:#fff;border:1px solid #ffffff30;border-radius:2px;font:11px var(--mono);padding:2px 6px;box-shadow:none}.leaflet-tooltip.pgtip.on{border-color:#2fc6b4;font-weight:600}.leaflet-tooltip.pgtip:before{display:none}
 .pgpinI{background:none;border:0}.pgpinI span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #030c1a;box-shadow:0 2px 6px #0008;font:700 11px var(--mono);color:#030c1a}.pgpinI b{transform:rotate(45deg);font:700 11px var(--mono);color:#030c1a}html[data-theme=light] .pgpinI b{color:#fff}
@@ -434,6 +456,7 @@ html[data-theme=light] .pg-pin{stroke:#0d1b2e;fill:#0d1b2e}html[data-theme=light
     <a href="#integracoes" data-v="integracoes"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 17h8M4 12h16"/><rect x="2" y="3" width="20" height="18" rx="3"/></svg>Data Sources</a>
   </nav>
   <div class="foot">AMBIENTE <b>DEMO</b><br>DADOS SIMULADOS</div>
+  <button type="button" class="sidetog" id="sideTog" aria-label="Recolher menu" aria-expanded="true" title="Recolher menu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 </aside>
 <main>
   <header class="top">
@@ -1690,13 +1713,12 @@ function pgRender(keep){const air=pgMode==='air',G=air?'aeroporto':'porto';
     return `<div class="pgaddr${i===pgAct?' act':''}"><div class="row" style="gap:8px;align-items:baseline"><span class="pgn">${i+1}</span><b>${esc(r.q)}</b></div>
     <div class="small muted" style="margin:2px 0 8px 26px">${esc(r.g.lab)}${r.g.exact?'':' · posição aproximada'}</div>
     <div class="pgc">${r.cb.list.length?r.cb.list.map((c,j)=>row(r,i,c,j)).join(''):'<p class="small">Nenhuma combinação de '+G+'s encontrada.</p>'}</div></div>`;};
-  $('#pgOut').innerHTML=`<div class="grid2 pgg" style="margin-top:14px"><div><div class="pgmapw"><div id="pgLeaf" hidden></div><svg id="pgMap" role="img" aria-label="Rota porta a porta com ${G}s de origem e destino"></svg><div class="pgzoom"><button type="button" data-z="1.6" aria-label="Aproximar">+</button><button type="button" data-z="0.625" aria-label="Afastar">−</button><button type="button" data-z="0" aria-label="Enquadrar rota">⤢</button></div></div>
+  $('#pgOut').innerHTML=`<div class="grid2 pgg" style="margin-top:14px"><div><div class="pgmapw"><div id="pgLeaf" hidden></div><svg id="pgMap" role="img" aria-label="Rota porta a porta com ${G}s de origem e destino"></svg><div class="pgmk" id="pgKpi"></div><div class="pgtip" id="pgTip" hidden></div></div>
       <div class="pgleg small"><span><i class="k-pin"></i>Coleta</span><span><i class="k-dst"></i>Entrega</span><span><i class="k-road"></i>Rodoviário</span>${pgList().some(r=>r.cb&&r.cb.list.some(c=>c.rail))?'<span><i class="k-rail"></i>Ferroviário</span>':''}<span><i class="k-main"></i>${air?'Voo':'Navegação'}</span><span><i class="k-alt"></i>Outros ${G}s (toque para escolher)</span></div><div id="pgLegs" class="pglegs" aria-label="Pernadas da rota selecionada"></div></div>
     <div>${pgEtd?`<p class="small pgetd">ETD na semana de <b>${fd(pgEtd)}</b>: ${pgRes.some(r=>r.cb&&r.cb.list.some(c=>c.ev))?'eventos previstos para as datas de passagem em cada gateway já considerados na recomendação.':'analisando eventos previstos para essa semana…'}</p>`:'<p class="small muted pgetd">Sem ETD escolhido: recomendação pelo cenário atual.</p>'}${pgViewTabs()}${pgConsOn&&pgCons&&pgView==='cons'?pgConsHtml():(pgConsOn&&!pgCons?pgConsHtml():'')+pgRes.map(card).join('')}</div></div><div id="pgRec"></div>`;
   $('#pgOut').querySelectorAll('.pgr:not(.pgco)').forEach(b=>b.addEventListener('click',()=>{pgAct=+b.dataset.a;pgRes[pgAct].sel=+b.dataset.c;pgRender();}));
   $('#pgOut').querySelectorAll('.pgtabs button').forEach(b=>b.addEventListener('click',()=>{pgView=b.dataset.v;pgFit=true;pgRender();}));
   $('#pgOut').querySelectorAll('.pgco').forEach(b=>b.addEventListener('click',()=>{pgCons.sel=+b.dataset.k;pgFit=true;pgRender();}));
-  $('#pgOut').querySelectorAll('.pgzoom button').forEach(b=>b.addEventListener('click',()=>pgZoomBy(+b.dataset.z)));
   if(keep)pgFit=false;pgDraw();pgLegsRender();pgRecRender();pgSync();}
 function pgLegsRender(){const el=$('#pgLegs');if(!el)return;const air=pgMode==='air',CR=pgConsR(),r=CR||pgRes[pgAct];if(!r||!r.g||!r.cb||!r.cb.list.length){el.innerHTML='';return;}const c=r.cb.list[r.sel];
   const nm=t=>esc(String(t).split(',')[0].slice(0,26)),L=[],C={rod:'#8fb4e8',rail:'#9b7be0',main:'var(--y)',cons:'#e8a200'};const leg=(k,t,d)=>(k==='rod'&&d===0)?0:L.push(`<span class="lg"><i style="background:${C[k]}"></i>${t} <b>${dd(d)}</b></span>`);
@@ -1705,16 +1727,17 @@ function pgLegsRender(){const el=$('#pgLegs');if(!el)return;const air=pgMode==='
   if(c.road)leg('rod',`${O} → ${E} (caminhão)`,c.r1);
   else{if(c.rail){leg('rod',CR&&km(CR.g.c,c.rail.H.c)<5?`Armazém → rampa ferroviária (drayage)`:`${O} → ${nm(c.rail.H.n)} (caminhão)`,c.rr);leg('rail',`${nm(c.rail.H.n)} → ${nm(pgLab(c.a))} (trem)`,c.rd);}else leg('rod',CR&&km(CR.g.c,c.a.c)<5?`CFS → terminal ${nm(pgLab(c.a))} (drayage)`:`${O} → ${nm(pgLab(c.a))} (caminhão)`,c.r1);
     leg('main',`${nm(pgLab(c.a))} → ${c.hub?c.hub.code+' → ':''}${c.svc&&c.svc.type==='ts'?nm(pgPortN(c.svc.h))+' → ':''}${nm(pgLab(c.b))} (${air?(c.hub?'voo com conexão':c.net&&c.net.ok&&c.net.direct.length?'voo direto':'voo'):'navio'} + operação)`,c.main);if(!pgDest.any)leg('rod',`${nm(pgLab(c.b))} → ${E} (caminhão)`,c.r2);}
+  const K=$('#pgKpi');if(K){const via=c.road?'Rodoviário direto':`${esc(pgLab(c.a).split(',')[0])} → ${esc(pgLab(c.b).split(',')[0])}`;K.innerHTML=`<b>${n1(tot)}<small> dias</small></b><span>porta a porta · ${air?'aéreo':'marítimo'}</span><em>${via}</em>`;}
   el.innerHTML=`<span class="small muted" style="margin-right:4px">Pernadas:</span>${L.join('<span class="ar">→</span>')}<span class="tt mono">${n1(tot)} d</span>`;}
 /* --- map --- */
 let pgZoomer=null;
 function pgZoomBy(k){const svg=d3.select('#pgMap');if(!pgZoomer)return;if(!k){svg.transition().duration(400).call(pgZoomer.transform,d3.zoomIdentity);return;}svg.transition().duration(300).call(pgZoomer.scaleBy,k);}
 let PGLM=null,PGLG=null,PGLT=null,pgNoTiles=false,pgTileOk=false,pgFit=true;
 const pgStyle=()=>`https://tiles.openfreemap.org/styles/${document.documentElement.dataset.theme==='light'?'positron':'dark'}`;
-function pgLeafDraw(){const el=$('#pgLeaf');if(!el)return false;el.hidden=false;$('#pgMap').style.display='none';$('.pgzoom').style.display='none';
-  if(!PGLM||PGLM.getContainer()!==el){var keep=PGLM&&!pgFit?{c:PGLM.getCenter(),z:PGLM.getZoom()}:null;if(PGLM)PGLM.remove();PGLM=LF.map(el,{worldCopyJump:true,zoomSnap:.5,attributionControl:true,preferCanvas:false});PGLM.attributionControl.setPrefix(false);
+function pgLeafDraw(){const el=$('#pgLeaf');if(!el)return false;el.hidden=false;$('#pgMap').style.display='none';
+  if(!PGLM||PGLM.getContainer()!==el){var keep=PGLM&&!pgFit?{c:PGLM.getCenter(),z:PGLM.getZoom()}:null;if(PGLM)PGLM.remove();PGLM=LF.map(el,{zoomControl:false,worldCopyJump:true,zoomSnap:.5,attributionControl:true,preferCanvas:false});PGLM.attributionControl.setPrefix(false);
     PGLM.setView([0,0],2);PGLT=LF.maplibreGL({style:pgStyle(),attributionControl:false}).addTo(PGLM);PGLM.attributionControl.addAttribution('© OpenStreetMap · OpenFreeMap');
-    const gl=PGLT.getMaplibreMap&&PGLT.getMaplibreMap();let fail=()=>{if(pgTileOk||pgNoTiles)return;pgNoTiles=true;try{PGLM.remove();}catch(e){}PGLM=null;el.hidden=true;$('#pgMap').style.display='';$('.pgzoom').style.display='';pgDraw();};
+    const gl=PGLT.getMaplibreMap&&PGLT.getMaplibreMap();let fail=()=>{if(pgTileOk||pgNoTiles)return;pgNoTiles=true;try{PGLM.remove();}catch(e){}PGLM=null;el.hidden=true;$('#pgMap').style.display='';pgDraw();};
     if(!gl){setTimeout(fail,0);}else{gl.on('load',()=>{pgTileOk=true;});gl.on('error',e=>{if(!pgTileOk)setTimeout(fail,1500);});setTimeout(()=>{if(!pgTileOk)fail();},9000);}
     PGLG=LF.layerGroup().addTo(PGLM);if(keep)PGLM.setView(keep.c,keep.z,{animate:false});else pgFit=true;}
   PGLG.clearLayers();const air=pgMode==='air',light=document.documentElement.dataset.theme==='light',mainC=light?'#0d1b2e':'#e8f7f5',roadC=light?'#14a394':'#2fc6b4';
@@ -1742,32 +1765,37 @@ function pgLeafDraw(){const el=$('#pgLeaf');if(!el)return false;el.hidden=false;
   if(!PGLM._pgCtl){const C=LF.Control.extend({onAdd(){const d=LF.DomUtil.create('div','leaflet-bar pgctl');d.innerHTML='<a href="#" role="button" title="Zoom nos endereços e portos de origem" data-v="f">Origem</a><a href="#" role="button" title="Ver a rota completa" data-v="a">Rota toda</a>';LF.DomEvent.disableClickPropagation(d);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const P=a.dataset.v==='a'?PGLM._pgAll:(PGLM._pgFoc.length?PGLM._pgFoc:PGLM._pgAll);if(P&&P.length)PGLM.fitBounds(LF.latLngBounds(P),{padding:[50,50],maxZoom:10});}));return d;}});PGLM._pgCtl=new C({position:'topright'}).addTo(PGLM);}
   return true;}
 new MutationObserver(()=>{if(PGLT&&PGLM)PGLT.getMaplibreMap().setStyle(pgStyle());if(PGLM)pgLeafDraw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function pgTipBind(root){const tip=$('#pgTip'),wrap=root.closest('.pgmapw');if(!tip||!wrap)return;
+  root.querySelectorAll('[data-tip]').forEach(n=>{n.addEventListener('mouseenter',()=>{const [a,b,c]=n.dataset.tip.split('|');tip.innerHTML=`<b>${a}</b><span>${b}</span>${c?`<em>${c}</em>`:''}`;tip.hidden=false;});
+    n.addEventListener('mousemove',e=>{const r=wrap.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+tip.offsetWidth>r.width-6)x-=tip.offsetWidth+28;if(y+tip.offsetHeight>r.height-6)y-=tip.offsetHeight+28;tip.style.transform=`translate(${x}px,${y}px)`;});
+    n.addEventListener('mouseleave',()=>{tip.hidden=true;});});}
+let pgRsT=null;window.addEventListener('resize',()=>{clearTimeout(pgRsT);pgRsT=setTimeout(()=>{if($('#pgMap')&&pgDest&&pgDest.g){pgFit=true;pgDraw();}},150);});
 function pgDraw(tg,focus){if(!tg&&window.LF&&!pgNoTiles&&pgDest&&pgDest.g&&$('#pgLeaf')){pgLeafDraw();return;}const svg=tg||$('#pgMap');if(!svg||!pgDest||!pgDest.g)return;const W=svg.clientWidth||+svg.getAttribute('width'),H=svg.clientHeight||+svg.getAttribute('height');if(!W)return;const air=pgMode==='air';
   const act=pgList().filter(r=>r.g&&r.cb&&r.cb.list.length);const CRs=pgConsR();const pts=pgDest.any?[]:[pgDest.g.c];if(CRs)CRs.feed.forEach(f=>pts.push(f.r.g.c));act.forEach(r=>{pts.push(r.g.c);const s=r.cb.list[r.sel];pts.push(...s.geo);if(s.rail)pts.push(s.rail.H.c);r.cb.OG.concat(r.cb.DG).forEach(x=>pts.push(x.c));});
   let fp=pts;if(focus){fp=[];if(CRs)CRs.feed.forEach(f=>fp.push(f.r.g.c));act.forEach(r=>{fp.push(r.g.c);r.cb.OG.forEach(x=>fp.push(x.c));const s=r.cb.list[r.sel];if(!s.road)fp.push(s.a.c);if(s.rail)fp.push(s.rail.H.c);});}
-  const span=d3.max(fp,p=>km(p,fp[0]))||0;const proj=(span>3500?d3.geoNaturalEarth1():d3.geoMercator()).fitExtent([[50,50],[W-50,H-50]],{type:'MultiPoint',coordinates:fp});
+  const span=d3.max(fp,p=>km(p,fp[0]))||0;const proj=(span>3500?d3.geoNaturalEarth1():d3.geoMercator()).fitExtent([[70,96],[W-70,H-44]],{type:'MultiPoint',coordinates:fp});
   const P=d3.geoPath(proj),L=land50||land;let h=`<defs><radialGradient id="pgSea" cx="50%" cy="45%" r="75%"><stop offset="0" class="pg-sea1"/><stop offset="1" class="pg-sea2"/></radialGradient><filter id="pgGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-    <rect width="${W}" height="${H}" fill="url(#pgSea)"/><g class="pgz"><path d="${P(d3.geoGraticule10())}" class="pg-grat"/>`;
+    <rect width="${W}" height="${H}" class="pg-sea"/><g class="pgz">`;
   if(CTRY&&CTRY!=='loading'){h+=`<path d="${P(CTRY)}" class="pg-land"/><path d="${P(CTRY.b)}" class="pg-brd"/>`;}else h+=`<path d="${P(L)}" class="pg-land"/>`;
   const labels=[];const lab=(c,t,cls,pri)=>{const [x,y]=proj(c);labels.push({x,y,t,cls,pri});};
   const seen=new Set();act.forEach((r,i)=>{const s=r.cb.list[r.sel];
     r.cb.OG.concat(r.cb.DG).forEach(x=>{const used=!s.road&&(x.code===s.a.code||x.code===s.b.code);if(used||seen.has(x.code))return;seen.add(x.code);const [px,py]=proj(x.c);
-      h+=`<g class="pg-alt" data-a="${i}" data-g="${x.code}" transform="translate(${px},${py})"><circle r="14" fill="transparent"/><circle r="4.5" class="pg-altc"/><title>${esc(pgLab(x))} · ${Math.round(x.d)} km · toque para usar</title></g>`;lab(x.c,pgLab(x),'pg-l2',0);});
+      h+=`<g class="pg-alt" data-a="${i}" data-g="${x.code}" data-tip="${esc(pgLab(x))}|Alternativa · ${Math.round(x.d)} km do endereço|Clique para usar este ${air?'aeroporto':'porto'}" transform="translate(${px},${py})"><circle r="12" fill="transparent"/><circle r="4" class="pg-altc"/></g>`;});
     if(s.road){h+=`<path d="${P({type:'LineString',coordinates:s.geo})}" class="pg-road"/>`;}
     else{if(s.rail){const H=s.rail.H,rd=P({type:'LineString',coordinates:[H.c,s.a.c]});h+=`<path d="${P({type:'LineString',coordinates:[r.g.c,H.c]})}" class="pg-road"/><path d="${rd}" class="pg-rail1"/><path d="${rd}" class="pg-rail2"/>`;const [px,py]=proj(H.c);h+=`<g transform="translate(${px},${py})"><rect x="-17" y="-8" width="34" height="16" rx="2" class="pg-rlb"/><text y="4" text-anchor="middle" class="pg-rlt">RAIL</text></g>`;if(!(r.isCons&&km(r.g.c,H.c)<5))lab(H.c,'Terminal ferroviário · '+H.n,'pg-l1',2);}
       h+=`${s.rail?'':`<path d="${P({type:'LineString',coordinates:[r.g.c,s.a.c]})}" class="pg-road"/>`}${pgDest.any?'':`<path d="${P({type:'LineString',coordinates:[s.b.c,pgDest.g.c]})}" class="pg-road"/>`}`;
-      const d=P({type:'LineString',coordinates:s.geo});h+=`<path d="${d}" class="pg-glow" filter="url(#pgGlow)"/><path d="${d}" class="pg-main"/><path d="${d}" class="pg-flow"/>`;}});
+      const d=P({type:'LineString',coordinates:s.geo});h+=`<path d="${d}" class="pg-main"/>`;}});
   act.forEach(r=>{const s=r.cb.list[r.sel];if(s.hub){const [px,py]=proj(s.hub.c);h+=`<circle cx="${px}" cy="${py}" r="6" fill="#e8a200" stroke="#fff" stroke-width="1.5"/>`;lab(s.hub.c,'Conexão · '+s.hub.code,'pg-l1',2);}});
   act.forEach(r=>{const s=r.cb.list[r.sel];if(s.road)return;[s.a,s.b].forEach(x=>{if(seen.has('S'+x.code))return;seen.add('S'+x.code);const [px,py]=proj(x.c);
-    h+=`<g transform="translate(${px},${py})"><circle r="9" class="pg-gw"/>${air?'<path d="M-4 1L4 -3L1 4L0 1Z" class="pg-ico"/>':'<path d="M0 -4V4M-3 1Q0 5 3 1M-2 -2H2" class="pg-ico2"/>'}</g>`;lab(x.c,pgLab(x),'pg-l1',2);});});
-  if(CRs)CRs.feed.forEach(f=>{const i=pgRes.indexOf(f.r);h+=`<path d="${P({type:'LineString',coordinates:[f.r.g.c,CRs.g.c]})}" fill="none" stroke="#8fb4e8" stroke-width="2" stroke-dasharray="3 6"/>`;const [px,py]=proj(f.r.g.c);h+=`<g transform="translate(${px},${py})"><path d="M0 0C-7 -9 -9 -13 -9 -17A9 9 0 0 1 9 -17C9 -13 7 -9 0 0Z" class="pg-pin"/><text y="-14" text-anchor="middle" class="pg-pinn">${i+1}</text></g>`;lab(f.r.g.c,f.r.q.split(',')[0].slice(0,24),'pg-l1',3);});
-  act.forEach(r=>{if(r.isCons){const [px,py]=proj(r.g.c);h+=`<g transform="translate(${px},${py})"><rect x="-15" y="-9" width="30" height="18" rx="2" class="pg-gw"/><text y="4" text-anchor="middle" class="pg-pinn">CFS</text></g>`;lab(r.g.c,'Consolidação · '+r.W.name,'pg-l1',3);return;}const i=pgRes.indexOf(r);const [px,py]=proj(r.g.c);h+=`<g transform="translate(${px},${py})"><path d="M0 0C-7 -9 -9 -13 -9 -17A9 9 0 0 1 9 -17C9 -13 7 -9 0 0Z" class="pg-pin"/><text y="-14" text-anchor="middle" class="pg-pinn">${i+1}</text></g>`;lab(r.g.c,r.q.split(',')[0].slice(0,24),'pg-l1',3);});
-  if(!pgDest.any){const [px,py]=proj(pgDest.g.c);h+=`<g transform="translate(${px},${py})"><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" class="pg-dst"/></g>`;lab(pgDest.g.c,'Entrega · '+pgDest.q.split(',')[0].slice(0,20),'pg-l1',3);}
-  const boxes=[];labels.sort((a,b)=>b.pri-a.pri).forEach(l=>{const w=l.t.length*6.6+12,hh=18;const opts=[[12,-22],[12,6],[-w-12,-22],[-w-12,6],[-w/2,-34],[-w/2,14]];
+    h+=`<g class="pg-n" data-tip="${esc(pgLab(x))}|${x.code===s.a.code?'Gateway de origem':'Gateway de destino'}|${air?'Aeroporto':'Porto'} · ${esc(x.code)}" transform="translate(${px},${py})"><circle r="8" class="pg-gw"/>${air?'<path d="M-4 1L4 -3L1 4L0 1Z" class="pg-ico"/>':'<path d="M0 -4V4M-3 1Q0 5 3 1M-2 -2H2" class="pg-ico2"/>'}</g>`;lab(x.c,pgLab(x),'pg-l1',2);});});
+  if(CRs)CRs.feed.forEach(f=>{const i=pgRes.indexOf(f.r);h+=`<path d="${P({type:'LineString',coordinates:[f.r.g.c,CRs.g.c]})}" fill="none" stroke="#8fb4e8" stroke-width="2" stroke-dasharray="3 6"/>`;const [px,py]=proj(f.r.g.c);h+=`<g class="pg-n" data-tip="${esc(f.r.q)}|Coleta ${i+1}|Caminhão até a consolidação" transform="translate(${px},${py})"><circle r="10" class="pg-pin"/><text y="3.5" text-anchor="middle" class="pg-pinn">${i+1}</text></g>`;lab(f.r.g.c,f.r.q.split(',')[0].slice(0,24),'pg-l1',3);});
+  act.forEach(r=>{if(r.isCons){const [px,py]=proj(r.g.c);h+=`<g class="pg-n" data-tip="${esc(r.W.name)}|Consolidação (CFS)|Cargas reunidas antes do embarque" transform="translate(${px},${py})"><rect x="-15" y="-9" width="30" height="18" rx="2" class="pg-gw"/><text y="4" text-anchor="middle" class="pg-pinn">CFS</text></g>`;lab(r.g.c,'Consolidação · '+r.W.name,'pg-l1',3);return;}const i=pgRes.indexOf(r);const [px,py]=proj(r.g.c);h+=`<g class="pg-n" data-tip="${esc(r.q)}|Coleta ${i+1}|${esc(r.g.lab||'')}" transform="translate(${px},${py})"><circle r="10" class="pg-pin"/><text y="3.5" text-anchor="middle" class="pg-pinn">${i+1}</text></g>`;lab(r.g.c,r.q.split(',')[0].slice(0,24),'pg-l1',3);});
+  if(!pgDest.any){const [px,py]=proj(pgDest.g.c);h+=`<g class="pg-n" data-tip="${esc(pgDest.q)}|Entrega|Destino final" transform="translate(${px},${py})"><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" class="pg-dst"/></g>`;lab(pgDest.g.c,'Entrega · '+pgDest.q.split(',')[0].slice(0,20),'pg-l1',3);}
+  const boxes=[];labels.sort((a,b)=>b.pri-a.pri).forEach(l=>{const w=l.t.length*6.1+4,hh=14;const opts=[[13,-7],[-w-13,-7],[-w/2,-26],[-w/2,13],[13,-20],[-w-13,6]];
     for(const [dx,dy] of opts){const b=[l.x+dx,l.y+dy,w,hh];if(b[0]<4||b[0]+w>W-4||b[1]<4||b[1]+hh>H-4)continue;if(boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+w>o[0]&&b[1]<o[1]+o[3]&&b[1]+hh>o[1]))continue;boxes.push(b);
-      h+=`<g class="${l.cls}" transform="translate(${b[0]},${b[1]})"><rect width="${w}" height="${hh}" rx="2"/><text x="6" y="13">${esc(l.t)}</text></g>`;break;}});
+      h+=`<text class="pg-lt ${l.cls}" x="${b[0]+2}" y="${b[1]+11}">${esc(l.t)}</text>`;break;}});
   h+='</g>';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
-  const g=d3.select(svg).select('g.pgz');pgZoomer=d3.zoom().scaleExtent([.6,14]).on('zoom',e=>{g.attr('transform',e.transform);pgZ=e.transform;});d3.select(svg).call(pgZoomer);if(pgZ)d3.select(svg).call(pgZoomer.transform,pgZ);
+  pgZoomer=null;pgZ=null;if(!tg)pgTipBind(svg);
   svg.querySelectorAll('.pg-alt').forEach(n=>n.addEventListener('click',()=>{const i=+n.dataset.a,code=n.dataset.g;let k=-1,r=pgRes[i];
     pgRes.forEach((rr,ii)=>{if(k<0&&rr.cb){const j=rr.cb.list.findIndex(c=>!c.road&&(c.a.code===code||c.b.code===code));if(j>=0){k=j;r=rr;i2=ii;}}});
     if(k>=0){pgAct=pgRes.indexOf(r);r.sel=k;pgRender();}}));}
@@ -2070,6 +2098,13 @@ function show(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';docu
   if(v==='performance')renderPerf();}
 addEventListener('hashchange',show);show();
 }
+
+/* sidebar collapse */
+(function(){const app=document.querySelector('.app'),b=document.getElementById('sideTog');if(!app||!b)return;
+  document.querySelectorAll('.nav a').forEach(a=>{if(!a.title)a.title=a.textContent.trim();});
+  const set=m=>{app.classList.toggle('mini',m);b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',m?'Expandir menu':'Recolher menu');b.title=m?'Expandir menu':'Recolher menu';try{localStorage.setItem('sideMini',m?'1':'0');}catch(e){}setTimeout(()=>window.dispatchEvent(new Event('resize')),230);};
+  let m=false;try{m=localStorage.getItem('sideMini')==='1';}catch(e){}if(m)set(true);
+  b.addEventListener('click',()=>set(!app.classList.contains('mini')));})();
 </script>
 </body>
 </html>
