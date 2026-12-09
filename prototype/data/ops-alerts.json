@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
@@ -7,13 +7,28 @@
       "kind": "air",
       "lv": 2,
       "title": "TECA suspende recebimento de carga seca de importação de 7 a 11/12; importação limitada a 500 t/dia",
-      "detail": "A GRU Airport suspendeu o recebimento de carga seca de importação no TECA entre 7 e 11/12/2026; cargas com chegada prevista no período devem ser redirecionadas ou reprogramadas. A liberação de mercadorias já armazenadas e a expedição seguem operando. Segundo a concessionária, o volume de importação está muito acima da média para o período, com migração de carga marítima para o aéreo após incêndios em navios porta contêineres e demanda de fim de ano. A Portaria ALF/GRU nº 108 (DOU de 03/12/2026) mantém o teto de 500 t/dia de carga de importação e trânsito. A retomada depende da normalização do fluxo; a ampliação de armazenagem (cerca de 90% a mais de capacidade) está prevista para o fim de dezembro. Não há data oficial de normalização.",
+      "detail": "A GRU Airport suspendeu o recebimento de carga seca de importação no TECA entre 7 e 11/12/2026 (aviso DECEA F7330/26: das 21h de 6/12 às 20h59 de 11/12, horário de Brasília); cargas com chegada prevista no período devem ser redirecionadas ou reprogramadas, e a LATAM Cargo informou que não transportará carga seca de importação para GRU durante a restrição. A liberação de mercadorias já armazenadas, a exportação e o recebimento de perecíveis e cargas especiais seguem operando. Segundo a concessionária, o volume de importação está muito acima da média para o período, com migração de carga marítima para o aéreo após incêndios em navios porta contêineres e demanda de fim de ano. A Portaria ALF/GRU nº 108 (DOU de 03/12/2026) mantém o teto de 500 t/dia de carga de importação e trânsito aduaneiro. A retomada está condicionada à normalização do fluxo; cerca de 3.500 novas posições de armazenagem (aproximadamente 90% a mais) estão previstas para o fim de dezembro. Até 7/12 não havia data oficial de normalização nem notícia de prorrogação.",
       "dwell_d": 3,
       "dwell_basis": "premissa baseada em relatos de caminhões esperando dias para descarregar, atraso na entrega de importações já liberadas e na suspensão de recebimento por 5 dias, que obriga redirecionamento ou reprogramação de voos",
       "since": "2026-11-18",
-      "verified": "2026-12-08",
-      "review_by": "2026-12-15",
+      "verified": "2026-12-09",
+      "review_by": "2026-12-16",
       "sources": [
+        {
+          "name": "NC News",
+          "date": "2026-12-07",
+          "url": "https://ncnews.com.br/2026/12/07/guarulhos-suspende-cargas-denuncia-ncnews/"
+        },
+        {
+          "name": "Click Petróleo e Gás",
+          "date": "2026-12-05",
+          "url": "https://clickpetroleoegas.com.br/guarulhos-suspendera-a-entrada-de-cargas-secas-por-cinco-dias-apos-importacoes-lotarem-o-terminal-do-aeroporto-afch/"
+        },
+        {
+          "name": "Atlas Público (Portaria ALF/GRU nº 108)",
+          "date": "2026-12-04",
+          "url": "https://atlaspublico.com.br/noticias/alfandega-de-guarulhos-limita-a-500-toneladas-por-dia-a-107761"
+        },
         {
           "name": "Terra (Reuters)",
           "date": "2026-12-04",
