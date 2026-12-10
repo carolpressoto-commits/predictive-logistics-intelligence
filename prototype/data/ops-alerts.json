@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
@@ -7,13 +7,18 @@
       "kind": "air",
       "lv": 2,
       "title": "TECA suspende recebimento de carga seca de importação de 7 a 11/12; importação limitada a 500 t/dia",
-      "detail": "A GRU Airport suspendeu o recebimento de carga seca de importação no TECA entre 7 e 11/12/2026 (aviso DECEA F7330/26: das 21h de 6/12 às 20h59 de 11/12, horário de Brasília); cargas com chegada prevista no período devem ser redirecionadas ou reprogramadas, e a LATAM Cargo informou que não transportará carga seca de importação para GRU durante a restrição. A liberação de mercadorias já armazenadas, a exportação e o recebimento de perecíveis e cargas especiais seguem operando. Segundo a concessionária, o volume de importação está muito acima da média para o período, com migração de carga marítima para o aéreo após incêndios em navios porta contêineres e demanda de fim de ano. A Portaria ALF/GRU nº 108 (DOU de 03/12/2026) mantém o teto de 500 t/dia de carga de importação e trânsito aduaneiro. A retomada está condicionada à normalização do fluxo; cerca de 3.500 novas posições de armazenagem (aproximadamente 90% a mais) estão previstas para o fim de dezembro. Até 7/12 não havia data oficial de normalização nem notícia de prorrogação.",
+      "detail": "A GRU Airport suspendeu o recebimento de carga seca de importação no TECA entre 7 e 11/12/2026 (aviso DECEA F7330/26: das 21h de 6/12 às 20h59 de 11/12, horário de Brasília); cargas com chegada prevista no período devem ser redirecionadas ou reprogramadas, e a LATAM Cargo informou que não transportará carga seca de importação para GRU durante a restrição. A liberação de mercadorias já armazenadas, a exportação e o recebimento de perecíveis e cargas especiais seguem operando. Segundo a concessionária, o volume de importação está muito acima da média para o período, com migração de carga marítima para o aéreo após incêndios em navios porta contêineres e demanda de fim de ano. A Portaria ALF/GRU nº 108 (DOU de 03/12/2026) mantém o teto de 500 t/dia de carga de importação e trânsito aduaneiro. A retomada está condicionada à normalização do fluxo; cerca de 3.500 novas posições de armazenagem (aproximadamente 90% a mais) estão previstas para o fim de dezembro. Até 8/12 nenhuma fonte noticiava prorrogação: a retomada do recebimento estava prevista para a noite de 11/12, condicionada à normalização do fluxo. A portaria do teto de 500 t/dia não fixa data de término, o que pode voltar a travar o recebimento em dias de pico depois de 11/12. Viracopos informou operar normalmente e montou grupo para acompanhar cargas desviadas.",
       "dwell_d": 3,
       "dwell_basis": "premissa baseada em relatos de caminhões esperando dias para descarregar, atraso na entrega de importações já liberadas e na suspensão de recebimento por 5 dias, que obriga redirecionamento ou reprogramação de voos",
       "since": "2026-11-18",
-      "verified": "2026-12-09",
-      "review_by": "2026-12-16",
+      "verified": "2026-12-10",
+      "review_by": "2026-12-17",
       "sources": [
+        {
+          "name": "Efficienza",
+          "date": "2026-12-08",
+          "url": "https://efficienza.com.br/guarulhos-suspende-carga-importacao-limite-500-toneladas/"
+        },
         {
           "name": "NC News",
           "date": "2026-12-07",
@@ -66,17 +71,17 @@
       "kind": "sea",
       "lv": 1,
       "title": "Congestionamento significativo, espera média de navios de cerca de 2 dias",
-      "detail": "Na semana de 25/11 a 1/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,2 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo persistente, pátio com alta densidade, chegada de navios em bloco e obras de reconstrução de cais no terminal WGQ2. Acima do limiar de 2 dias que a fonte classifica como levemente afetado.",
+      "detail": "Na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-08",
-      "review_by": "2026-12-15",
+      "verified": "2026-12-10",
+      "review_by": "2026-12-17",
       "sources": [
         {
-          "name": "Kuehne+Nagel (Port operational updates, 25 Nov a 1 Dez 2026)",
-          "date": "2026-12-01",
-          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026"
+          "name": "Kuehne+Nagel (Port operational updates, 2 a 8 Dez 2026)",
+          "date": "2026-12-08",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-08-12-2026"
         }
       ]
     },
@@ -84,18 +89,18 @@
       "code": "BEANR",
       "kind": "sea",
       "lv": 1,
-      "title": "Pátio quase cheio e restrição de berço por manutenção de guindastes",
-      "detail": "Na semana de 25/11 a 1/12/2026 a espera média para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Ocupação de pátio de 97% no Q913, com capacidade para contêineres vazios totalmente usada, e reparo de trilhos de guindaste de 30/11 a 5/12 restringindo berços; nova manutenção prevista para a semana 49.",
+      "title": "Pátio do PSA Q913 congestionado; queda de energia afetou guindastes",
+      "detail": "Na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue particularmente severo no PSA Q913, com ocupação de 92% e densidade de contêineres vazios acima de 140%; queda de energia em 3/12 afetou vários guindastes e há possibilidade de atraso de barcaças.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-08",
-      "review_by": "2026-12-15",
+      "verified": "2026-12-10",
+      "review_by": "2026-12-17",
       "sources": [
         {
-          "name": "Kuehne+Nagel (Port operational updates, 25 Nov a 1 Dez 2026)",
-          "date": "2026-12-01",
-          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026"
+          "name": "Kuehne+Nagel (Port operational updates, 2 a 8 Dez 2026)",
+          "date": "2026-12-08",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-08-12-2026"
         }
       ]
     },
@@ -103,18 +108,37 @@
       "code": "DEHAM",
       "kind": "sea",
       "lv": 1,
-      "title": "Pátio do CTH com reefer e carga perigosa no limite; atrasos no Elba",
-      "detail": "Na semana de 25/11 a 1/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel. Ocupação de pátio de 91% no CTH, com armazenagem de reefer e carga perigosa no limite, baixa produtividade e atrasos de navios pelo tráfego no rio Elba. A fonte cita risco de falta de mão de obra e de nível baixo de água.",
+      "title": "CTH com pátio a 98% e congestionamento severo; atrasos de vários dias",
+      "detail": "Na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,1 dia, segundo a Kuehne+Nagel. O CTH tem ocupação de pátio de 98%, áreas de reefer e carga perigosa no limite e congestionamento severo; baixa produtividade, falta de mão de obra e mau tempo causam atrasos de vários dias, e neblina forte pode fechar temporariamente o CTA. A fonte espera novas restrições de capacidade.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-08",
-      "review_by": "2026-12-15",
+      "verified": "2026-12-10",
+      "review_by": "2026-12-17",
       "sources": [
         {
-          "name": "Kuehne+Nagel (Port operational updates, 25 Nov a 1 Dez 2026)",
-          "date": "2026-12-01",
-          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026"
+          "name": "Kuehne+Nagel (Port operational updates, 2 a 8 Dez 2026)",
+          "date": "2026-12-08",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-08-12-2026"
+        }
+      ]
+    },
+    {
+      "code": "NLRTM",
+      "kind": "sea",
+      "lv": 1,
+      "title": "Espera média de cerca de 2 dias; terminais retomam após incêndio em duto em 6/12",
+      "detail": "Na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado.",
+      "dwell_d": 0,
+      "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
+      "since": "2026-12-02",
+      "verified": "2026-12-10",
+      "review_by": "2026-12-17",
+      "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 2 a 8 Dez 2026)",
+          "date": "2026-12-08",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-08-12-2026"
         }
       ]
     }
