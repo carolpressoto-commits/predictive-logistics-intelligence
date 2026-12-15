@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
@@ -87,6 +87,108 @@
       ]
     },
     {
+      "code": "BRITJ",
+      "kind": "sea",
+      "lv": 1,
+      "title": "Marinha amplia folga sob a quilha para 1,30 m; navios operam com menos carga",
+      "detail": "Em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Nenhuma fonte consultada até 15/12 informa a revogação.",
+      "dwell_d": 0,
+      "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam redução de calado e de carga por navio, sem dado publicado de atraso ou de contêineres afetados",
+      "since": "2026-12-02",
+      "verified": "2026-12-15",
+      "review_by": "2026-12-22",
+      "sources": [
+        {
+          "name": "Jornal Razão",
+          "date": "2026-12-10",
+          "url": "https://jornalrazao.com/economia/porto-de-itajai-crise-canal-marinha-concessao-codeba"
+        },
+        {
+          "name": "Brasil em Folhas",
+          "date": "2026-12-10",
+          "url": "https://brasilemfolhas.com.br/2026/12/marinha-amplia-restricao-de-navegacao-no-porto-de-itajai/"
+        },
+        {
+          "name": "Efficienza",
+          "date": "2026-12-04",
+          "url": "https://efficienza.com.br/itajai-navegantes-folga-quilha-130-navios-menos-carga/"
+        },
+        {
+          "name": "Agência iNFRA",
+          "date": "2026-12-03",
+          "url": "https://agenciainfra.com/blog/marinha-amplia-restricoes-a-navegacao-no-porto-de-itajai-sc/"
+        },
+        {
+          "name": "Diarinho",
+          "date": "2026-12-03",
+          "url": "https://diarinho.net/materia/677507/Marinha-reduz-margem-para-o-calado-dos-navios-no-complexo-portuario-de-Itajai"
+        }
+      ]
+    },
+    {
+      "code": "BRNVT",
+      "kind": "sea",
+      "lv": 1,
+      "title": "Canal compartilhado com Itajaí: folga sob a quilha de 1,30 m reduz calado dos navios",
+      "detail": "Em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Nenhuma fonte consultada até 15/12 informa a revogação. O terminal de Navegantes usa o mesmo canal de acesso.",
+      "dwell_d": 0,
+      "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam redução de calado e de carga por navio, sem dado publicado de atraso ou de contêineres afetados",
+      "since": "2026-12-02",
+      "verified": "2026-12-15",
+      "review_by": "2026-12-22",
+      "sources": [
+        {
+          "name": "Efficienza",
+          "date": "2026-12-04",
+          "url": "https://efficienza.com.br/itajai-navegantes-folga-quilha-130-navios-menos-carga/"
+        },
+        {
+          "name": "Diarinho",
+          "date": "2026-12-03",
+          "url": "https://diarinho.net/materia/677507/Marinha-reduz-margem-para-o-calado-dos-navios-no-complexo-portuario-de-Itajai"
+        },
+        {
+          "name": "Agência iNFRA",
+          "date": "2026-12-03",
+          "url": "https://agenciainfra.com/blog/marinha-amplia-restricoes-a-navegacao-no-porto-de-itajai-sc/"
+        },
+        {
+          "name": "Agência iNFRA (ANTAQ e o canal de acesso)",
+          "date": "2026-11-13",
+          "url": "https://agenciainfra.com/blog/antaq-pede-urgencia-em-acoes-para-evitar-encalhe-de-navios-em-itajai/"
+        }
+      ]
+    },
+    {
+      "code": "BRSSZ",
+      "kind": "sea",
+      "lv": 1,
+      "title": "Filas de caminhões na Alemoa e contingências no acesso rodoviário",
+      "detail": "A Autoridade Portuária de Santos registrou quatro situações de contingência entre 3/12 e 8/12/2026; em 8/12 os terminais da margem direita entraram em contingência por excesso de veículos comerciais na Anchieta, entre os km 60 e 65. O sindicato dos caminhoneiros autônomos (Sindicam) relata congestionamento durante todo o dia na Alemoa e motoristas retidos por horas, e deu prazo até 9/12 para medidas, sob ameaça de levar uma greve a votação. Em 8/12 o próprio sindicato negou que houvesse paralisação em curso; não foi encontrada fonte posterior a 9/12 sobre o desfecho.",
+      "dwell_d": 0,
+      "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes relatam filas e horas de retenção de caminhões, sem dado publicado de atraso da carga",
+      "since": "2026-12-03",
+      "verified": "2026-12-15",
+      "review_by": "2026-12-22",
+      "sources": [
+        {
+          "name": "Gazeta de S.Paulo",
+          "date": "2026-12-09",
+          "url": "https://www.gazetasp.com.br/brasil/greve-de-caminhoneiros-pode-afetar-o-porto-de-santos-por-tempo-indeterminado-apos-categoria-denunciar-congestionamentos-e-condicoes-precarias-nas-vias/"
+        },
+        {
+          "name": "CBN Santos",
+          "date": "2026-12-08",
+          "url": "https://www.cbnsantos.com.br/noticias/noticias/sindicam-da-ate-quarta-9-por-solucoes-contra-transito-na-alemoa-e-ameaca-paralisacao.html"
+        },
+        {
+          "name": "Costa Norte",
+          "date": "2026-12-08",
+          "url": "https://costanorte.com.br/cidades/filas-quilometricas-e-buracos-na-pista-fazem-sindicato-dos-caminhoneiros-buscar-solucao-com-prefeitura-de-santos.html"
+        }
+      ]
+    },
+    {
       "code": "CNSHA",
       "kind": "sea",
       "lv": 1,
@@ -158,13 +260,18 @@
       "kind": "sea",
       "lv": 1,
       "title": "Espera média de cerca de 2 dias; terminais retomam após incêndio em duto em 6/12",
-      "detail": "Na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 11/12 a Flexport informou que Rotterdam se recupera do incêndio em duto de 6/12 em Maasvlakte, com guindastes fora de serviço e conexões de barcaça e feeder de 24 a 72 horas de atraso; a fonte espera atrasos durante as festas e em janeiro de 2027.",
+      "detail": "Na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 11/12 a Flexport informou que Rotterdam se recupera do incêndio em duto de 6/12 em Maasvlakte, com guindastes fora de serviço e conexões de barcaça e feeder de 24 a 72 horas de atraso; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 14/12 a Shippio, com dados de 6 a 8/12, informou espera de cerca de 2,0 dias e fila de navios fundeados 33,6% maior que na semana anterior.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-12-02",
-      "verified": "2026-12-14",
-      "review_by": "2026-12-21",
+      "verified": "2026-12-15",
+      "review_by": "2026-12-22",
       "sources": [
+        {
+          "name": "Shippio Trade News",
+          "date": "2026-12-14",
+          "url": "https://note.com/shippiotradenews/n/nf3ba7067df78?hl=en"
+        },
         {
           "name": "Flexport (North Europe and UK port congestion, atualização de 11 Dez 2026)",
           "date": "2026-12-11",
