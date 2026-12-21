@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-21",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
@@ -135,13 +135,28 @@
       "kind": "sea",
       "lv": 1,
       "title": "Dragagem recupera profundidade, mas revisão do calado ainda depende da Marinha",
-      "detail": "Em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 16/12 o Diarinho informou que novo levantamento apresentado pela superintendência indica 13,6 m no canal externo e 13,1 m no interno, ainda abaixo das metas de 14 m e 13,5 m. Os dados foram entregues à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 17/12 informa a revogação da folga de 1,30 m. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha. O Diarinho informou que as profundidades homologadas venciam em 10/12; não foi encontrada fonte sobre a renovação.",
+      "detail": "Em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha. O Diarinho informou que as profundidades homologadas venciam em 10/12; não foi encontrada fonte sobre a renovação.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam redução de calado e de carga por navio, sem dado publicado de atraso ou de contêineres afetados",
       "since": "2026-12-02",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-21",
+      "review_by": "2026-12-28",
       "sources": [
+        {
+          "name": "Diarinho (dragagem em um mês)",
+          "date": "2026-12-19",
+          "url": "https://diarinho.net/materia/677981/Dragagem-retira-mais-de-1-milhao-de-metros-cubicos-de-sedimentos-do-Porto-de-Itajai-em-um-mes"
+        },
+        {
+          "name": "Diarinho (operação da draga)",
+          "date": "2026-12-17",
+          "url": "https://diarinho.net/materia/677934/DIARINHO-embarcou-na-draga-que-funciona-como-um-aspirador-gigante-no-rio-Itajai-Acu"
+        },
+        {
+          "name": "Reconecta News (comunicado da superintendência)",
+          "date": "2026-12-17",
+          "url": "https://reconectanews.com.br/campanha-de-dragagem-do-porto-de-itajai-aponta-recuperacao-de-ate-15-metro-de-profundidade-no-canal-de-acesso/"
+        },
         {
           "name": "Diarinho (novas profundidades)",
           "date": "2026-12-16",
@@ -189,13 +204,28 @@
       "kind": "sea",
       "lv": 1,
       "title": "Canal compartilhado com Itajaí: profundidade melhora, revisão do calado depende da Marinha",
-      "detail": "Em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 16/12 o Diarinho informou que novo levantamento apresentado pela superintendência indica 13,6 m no canal externo e 13,1 m no interno, ainda abaixo das metas de 14 m e 13,5 m. Os dados foram entregues à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 17/12 informa a revogação da folga de 1,30 m. O terminal de Navegantes usa o mesmo canal de acesso. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha. O Diarinho informou que as profundidades homologadas venciam em 10/12; não foi encontrada fonte sobre a renovação.",
+      "detail": "Em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. O terminal de Navegantes usa o mesmo canal de acesso. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha. O Diarinho informou que as profundidades homologadas venciam em 10/12; não foi encontrada fonte sobre a renovação.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam redução de calado e de carga por navio, sem dado publicado de atraso ou de contêineres afetados",
       "since": "2026-12-02",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-21",
+      "review_by": "2026-12-28",
       "sources": [
+        {
+          "name": "Diarinho (dragagem em um mês)",
+          "date": "2026-12-19",
+          "url": "https://diarinho.net/materia/677981/Dragagem-retira-mais-de-1-milhao-de-metros-cubicos-de-sedimentos-do-Porto-de-Itajai-em-um-mes"
+        },
+        {
+          "name": "Diarinho (operação da draga)",
+          "date": "2026-12-17",
+          "url": "https://diarinho.net/materia/677934/DIARINHO-embarcou-na-draga-que-funciona-como-um-aspirador-gigante-no-rio-Itajai-Acu"
+        },
+        {
+          "name": "Reconecta News (comunicado da superintendência)",
+          "date": "2026-12-17",
+          "url": "https://reconectanews.com.br/campanha-de-dragagem-do-porto-de-itajai-aponta-recuperacao-de-ate-15-metro-de-profundidade-no-canal-de-acesso/"
+        },
         {
           "name": "Diarinho (novas profundidades)",
           "date": "2026-12-16",
@@ -335,13 +365,18 @@
       "kind": "sea",
       "lv": 1,
       "title": "Pátio do PSA Q913 a 95%; feeders e barcaças com interrupções",
-      "detail": "Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,8 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue severo, sobretudo no PSA Q913, com ocupação de 95% e densidade de contêineres vazios acima de 110%. O atendimento a caminhões está relativamente estável, mas feeders e barcaças sofrem interrupções. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue particularmente severo no PSA Q913, com ocupação de 92% e densidade de contêineres vazios acima de 140%; queda de energia em 3/12 afetou vários guindastes e há possibilidade de atraso de barcaças. Em 11/12 a Flexport informou pátios cheios em Antwerp e guindastes fora de serviço, com queda de produtividade pela falha de energia nas duas semanas anteriores; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátio do PSA 913 entre 90% e 95% e espera de navios de cerca de 1,5 a 2,1 dias.",
+      "detail": "Em 18/12/2026 a WSSA citou Antwerp entre os portos europeus que seguem congestionados, sem publicar números. Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,8 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue severo, sobretudo no PSA Q913, com ocupação de 95% e densidade de contêineres vazios acima de 110%. O atendimento a caminhões está relativamente estável, mas feeders e barcaças sofrem interrupções. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue particularmente severo no PSA Q913, com ocupação de 92% e densidade de contêineres vazios acima de 140%; queda de energia em 3/12 afetou vários guindastes e há possibilidade de atraso de barcaças. Em 11/12 a Flexport informou pátios cheios em Antwerp e guindastes fora de serviço, com queda de produtividade pela falha de energia nas duas semanas anteriores; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátio do PSA 913 entre 90% e 95% e espera de navios de cerca de 1,5 a 2,1 dias.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-21",
+      "review_by": "2026-12-28",
       "sources": [
+        {
+          "name": "WSSA (Global Logistics Update)",
+          "date": "2026-12-18",
+          "url": "https://www.wssa.com/blog/global-logistics-update-121826"
+        },
         {
           "name": "Kuehne+Nagel (Port operational updates, 9 a 15 Dez 2026)",
           "date": "2026-12-15",
@@ -369,13 +404,18 @@
       "kind": "sea",
       "lv": 1,
       "title": "Pátio do CTH entre 91% e 99%, falta de mão de obra e produtividade reduzida",
-      "detail": "Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,05 dia, segundo a Kuehne+Nagel, com ocupação de pátio de 72% no CTA e 91% no CTH. O CTA está estável, apesar de manutenção de guindastes; o CTH enfrenta falta de mão de obra, produtividade reduzida e espera maior de navios. A Zencargo, na mesma data de 15/12, informou ocupação mais alta, entre 98% e 99%. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,1 dia, segundo a Kuehne+Nagel. O CTH tem ocupação de pátio de 98%, áreas de reefer e carga perigosa no limite e congestionamento severo; baixa produtividade, falta de mão de obra e mau tempo causam atrasos de vários dias, e neblina forte pode fechar temporariamente o CTA. A fonte espera novas restrições de capacidade. Em 11/12 a Flexport confirmou pátios cheios em Hamburg e espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátios entre 98% e 99%, capacidade de reefer e carga perigosa excedida, espera de navios de cerca de 1 a 1,5 dia e atrasos adicionais por nível baixo do Elba e manutenção de guindastes.",
+      "detail": "Em 18/12/2026 a WSSA informou que a ocupação de pátio em Hamburg se aproxima da capacidade total, sem publicar percentual. Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,05 dia, segundo a Kuehne+Nagel, com ocupação de pátio de 72% no CTA e 91% no CTH. O CTA está estável, apesar de manutenção de guindastes; o CTH enfrenta falta de mão de obra, produtividade reduzida e espera maior de navios. A Zencargo, na mesma data de 15/12, informou ocupação mais alta, entre 98% e 99%. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,1 dia, segundo a Kuehne+Nagel. O CTH tem ocupação de pátio de 98%, áreas de reefer e carga perigosa no limite e congestionamento severo; baixa produtividade, falta de mão de obra e mau tempo causam atrasos de vários dias, e neblina forte pode fechar temporariamente o CTA. A fonte espera novas restrições de capacidade. Em 11/12 a Flexport confirmou pátios cheios em Hamburg e espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátios entre 98% e 99%, capacidade de reefer e carga perigosa excedida, espera de navios de cerca de 1 a 1,5 dia e atrasos adicionais por nível baixo do Elba e manutenção de guindastes.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-21",
+      "review_by": "2026-12-28",
       "sources": [
+        {
+          "name": "WSSA (Global Logistics Update)",
+          "date": "2026-12-18",
+          "url": "https://www.wssa.com/blog/global-logistics-update-121826"
+        },
         {
           "name": "Kuehne+Nagel (Port operational updates, 9 a 15 Dez 2026)",
           "date": "2026-12-15",
@@ -402,14 +442,24 @@
       "code": "NLRTM",
       "kind": "sea",
       "lv": 1,
-      "title": "Operação em recuperação; barcaças e feeders ainda atrasam de 48 a 72 horas",
-      "detail": "Na semana de 9 a 15/12/2026 a espera média para atracação caiu para cerca de 1,7 dia, segundo a Kuehne+Nagel, abaixo do limiar de 2 dias da fonte. A operação se recupera do incêndio em duto de hidrogênio em Maasvlakte, com ocupação de pátio entre 24% e 80%, mas falhas de equipamentos e falta de veículos automáticos persistem e barcaças e feeders atrasam de 48 a 72 horas. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 11/12 a Flexport informou que Rotterdam se recupera do incêndio em duto de 6/12 em Maasvlakte, com guindastes fora de serviço e conexões de barcaça e feeder de 24 a 72 horas de atraso; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 14/12 a Shippio, com dados de 6 a 8/12, informou espera de cerca de 2,0 dias e fila de navios fundeados 33,6% maior que na semana anterior. Em 15/12 a Zencargo informou espera de cerca de 2,1 dias, pátio do RWG entre 80% e 85%, atrasos de barcaças e feeders de 24 a 72 horas e previsão de normalizar o acúmulo do incêndio na segunda quinzena de dezembro.",
+      "title": "Operação em recuperação; barcaças e feeders com atrasos de até 72 horas",
+      "detail": "Em 18/12/2026 a WSSA informou atrasos de barcaças e feeders de até 72 horas em Rotterdam, e em 17/12 a Global Freight relatou que o porto segue em recuperação após o incêndio em duto de hidrogênio do início do mês. Na semana de 9 a 15/12/2026 a espera média para atracação caiu para cerca de 1,7 dia, segundo a Kuehne+Nagel, abaixo do limiar de 2 dias da fonte. A operação se recupera do incêndio em duto de hidrogênio em Maasvlakte, com ocupação de pátio entre 24% e 80%, mas falhas de equipamentos e falta de veículos automáticos persistem e barcaças e feeders atrasam de 48 a 72 horas. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 11/12 a Flexport informou que Rotterdam se recupera do incêndio em duto de 6/12 em Maasvlakte, com guindastes fora de serviço e conexões de barcaça e feeder de 24 a 72 horas de atraso; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 14/12 a Shippio, com dados de 6 a 8/12, informou espera de cerca de 2,0 dias e fila de navios fundeados 33,6% maior que na semana anterior. Em 15/12 a Zencargo informou espera de cerca de 2,1 dias, pátio do RWG entre 80% e 85%, atrasos de barcaças e feeders de 24 a 72 horas e previsão de normalizar o acúmulo do incêndio na segunda quinzena de dezembro.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-12-02",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-21",
+      "review_by": "2026-12-28",
       "sources": [
+        {
+          "name": "WSSA (Global Logistics Update)",
+          "date": "2026-12-18",
+          "url": "https://www.wssa.com/blog/global-logistics-update-121826"
+        },
+        {
+          "name": "Global Freight (Market Update, dezembro de 2026)",
+          "date": "2026-12-17",
+          "url": "https://www.global-freight.co.uk/global-freight-market-update-december-2026/"
+        },
         {
           "name": "Kuehne+Nagel (Port operational updates, 9 a 15 Dez 2026)",
           "date": "2026-12-15",
