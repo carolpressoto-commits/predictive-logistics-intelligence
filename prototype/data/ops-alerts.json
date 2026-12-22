@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
@@ -330,14 +330,19 @@
       "code": "CNSHA",
       "kind": "sea",
       "lv": 1,
-      "title": "Espera média de navios sobe para cerca de 2,8 dias; 4 a 5 dias em dois terminais",
-      "detail": "Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,8 dias, segundo a Kuehne+Nagel, com 4 a 5 dias nos terminais WGQ2 e WGQ5 e cerca de 2 dias em Yangshan. A fonte aponta pátio com alta densidade, chegada de navios em bloco e transporte limitado entre terminais; um novo terminal em Yangshan começou a operar em 10/12. Em 16/12 a Oceanbridge informou que Ningbo e Shanghai seguem como os portos mais afetados, com congestionamento, omissões de escala e atrasos. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 14/12 a Shippio, com dados até 8/12, informou espera de cerca de 2,0 dias; citando a Linerlytica, aponta cerca de 1,25 milhão de TEU aguardando em Shanghai e Ningbo somados.",
+      "title": "Espera de navios de 2 a 5 dias nos terminais de Yangshan e Waigaoqiao",
+      "detail": "Em 21/12/2026 a Shippio, citando dados da Hapag-Lloyd de 16/12, informou espera média de 4 a 5 dias no Yangshan Fase 3, 3 a 4 dias no Yangshan Fase 4, 3 a 4 dias no Waigaoqiao Fase 2 e 2 a 3 dias no Waigaoqiao Fase 5 (os três últimos números excluem navios da Gemini Cooperation), e afirma que a espera está se prolongando em vários terminais. Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,8 dias, segundo a Kuehne+Nagel, com 4 a 5 dias nos terminais WGQ2 e WGQ5 e cerca de 2 dias em Yangshan. A fonte aponta pátio com alta densidade, chegada de navios em bloco e transporte limitado entre terminais; um novo terminal em Yangshan começou a operar em 10/12. Em 16/12 a Oceanbridge informou que Ningbo e Shanghai seguem como os portos mais afetados, com congestionamento, omissões de escala e atrasos. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 14/12 a Shippio, com dados até 8/12, informou espera de cerca de 2,0 dias; citando a Linerlytica, aponta cerca de 1,25 milhão de TEU aguardando em Shanghai e Ningbo somados.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-22",
+      "review_by": "2026-12-29",
       "sources": [
+        {
+          "name": "Shippio Trade News",
+          "date": "2026-12-21",
+          "url": "https://note.com/shippiotradenews/n/n9dfb43244314?hl=en"
+        },
         {
           "name": "Oceanbridge (View from the Bridge)",
           "date": "2026-12-16",
@@ -365,13 +370,18 @@
       "kind": "sea",
       "lv": 1,
       "title": "Pátio do PSA Q913 a 95%; feeders e barcaças com interrupções",
-      "detail": "Em 18/12/2026 a WSSA citou Antwerp entre os portos europeus que seguem congestionados, sem publicar números. Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,8 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue severo, sobretudo no PSA Q913, com ocupação de 95% e densidade de contêineres vazios acima de 110%. O atendimento a caminhões está relativamente estável, mas feeders e barcaças sofrem interrupções. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue particularmente severo no PSA Q913, com ocupação de 92% e densidade de contêineres vazios acima de 140%; queda de energia em 3/12 afetou vários guindastes e há possibilidade de atraso de barcaças. Em 11/12 a Flexport informou pátios cheios em Antwerp e guindastes fora de serviço, com queda de produtividade pela falha de energia nas duas semanas anteriores; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátio do PSA 913 entre 90% e 95% e espera de navios de cerca de 1,5 a 2,1 dias.",
+      "detail": "Em 21/12/2026 a Shippio repetiu a ocupação de 95% no pátio do PSA Q913 e atrasos de feeders e barcaças. Em 18/12/2026 a WSSA citou Antwerp entre os portos europeus que seguem congestionados, sem publicar números. Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,8 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue severo, sobretudo no PSA Q913, com ocupação de 95% e densidade de contêineres vazios acima de 110%. O atendimento a caminhões está relativamente estável, mas feeders e barcaças sofrem interrupções. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue particularmente severo no PSA Q913, com ocupação de 92% e densidade de contêineres vazios acima de 140%; queda de energia em 3/12 afetou vários guindastes e há possibilidade de atraso de barcaças. Em 11/12 a Flexport informou pátios cheios em Antwerp e guindastes fora de serviço, com queda de produtividade pela falha de energia nas duas semanas anteriores; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátio do PSA 913 entre 90% e 95% e espera de navios de cerca de 1,5 a 2,1 dias.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-21",
-      "review_by": "2026-12-28",
+      "verified": "2026-12-22",
+      "review_by": "2026-12-29",
       "sources": [
+        {
+          "name": "Shippio Trade News",
+          "date": "2026-12-21",
+          "url": "https://note.com/shippiotradenews/n/n9dfb43244314?hl=en"
+        },
         {
           "name": "WSSA (Global Logistics Update)",
           "date": "2026-12-18",
@@ -443,13 +453,18 @@
       "kind": "sea",
       "lv": 1,
       "title": "Operação em recuperação; barcaças e feeders com atrasos de até 72 horas",
-      "detail": "Em 18/12/2026 a WSSA informou atrasos de barcaças e feeders de até 72 horas em Rotterdam, e em 17/12 a Global Freight relatou que o porto segue em recuperação após o incêndio em duto de hidrogênio do início do mês. Na semana de 9 a 15/12/2026 a espera média para atracação caiu para cerca de 1,7 dia, segundo a Kuehne+Nagel, abaixo do limiar de 2 dias da fonte. A operação se recupera do incêndio em duto de hidrogênio em Maasvlakte, com ocupação de pátio entre 24% e 80%, mas falhas de equipamentos e falta de veículos automáticos persistem e barcaças e feeders atrasam de 48 a 72 horas. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 11/12 a Flexport informou que Rotterdam se recupera do incêndio em duto de 6/12 em Maasvlakte, com guindastes fora de serviço e conexões de barcaça e feeder de 24 a 72 horas de atraso; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 14/12 a Shippio, com dados de 6 a 8/12, informou espera de cerca de 2,0 dias e fila de navios fundeados 33,6% maior que na semana anterior. Em 15/12 a Zencargo informou espera de cerca de 2,1 dias, pátio do RWG entre 80% e 85%, atrasos de barcaças e feeders de 24 a 72 horas e previsão de normalizar o acúmulo do incêndio na segunda quinzena de dezembro.",
+      "detail": "Em 21/12/2026 a Shippio, citando o liveblog da autoridade portuária, informou que a operação de carga foi retomada após o incêndio no duto de hidrogênio, com atrasos de 48 a 72 horas para barcaças e feeders. Em 18/12/2026 a WSSA informou atrasos de barcaças e feeders de até 72 horas em Rotterdam, e em 17/12 a Global Freight relatou que o porto segue em recuperação após o incêndio em duto de hidrogênio do início do mês. Na semana de 9 a 15/12/2026 a espera média para atracação caiu para cerca de 1,7 dia, segundo a Kuehne+Nagel, abaixo do limiar de 2 dias da fonte. A operação se recupera do incêndio em duto de hidrogênio em Maasvlakte, com ocupação de pátio entre 24% e 80%, mas falhas de equipamentos e falta de veículos automáticos persistem e barcaças e feeders atrasam de 48 a 72 horas. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 11/12 a Flexport informou que Rotterdam se recupera do incêndio em duto de 6/12 em Maasvlakte, com guindastes fora de serviço e conexões de barcaça e feeder de 24 a 72 horas de atraso; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 14/12 a Shippio, com dados de 6 a 8/12, informou espera de cerca de 2,0 dias e fila de navios fundeados 33,6% maior que na semana anterior. Em 15/12 a Zencargo informou espera de cerca de 2,1 dias, pátio do RWG entre 80% e 85%, atrasos de barcaças e feeders de 24 a 72 horas e previsão de normalizar o acúmulo do incêndio na segunda quinzena de dezembro.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-12-02",
-      "verified": "2026-12-21",
-      "review_by": "2026-12-28",
+      "verified": "2026-12-22",
+      "review_by": "2026-12-29",
       "sources": [
+        {
+          "name": "Shippio Trade News",
+          "date": "2026-12-21",
+          "url": "https://note.com/shippiotradenews/n/n9dfb43244314?hl=en"
+        },
         {
           "name": "WSSA (Global Logistics Update)",
           "date": "2026-12-18",
@@ -608,13 +623,18 @@
       "kind": "sea",
       "lv": 1,
       "title": "APM Terminals reduz de 14 para 9 dias a janela de entrega de exportação",
-      "detail": "Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,4 dias, segundo a Kuehne+Nagel, acima do limiar de 2 dias que a fonte classifica como levemente afetado. Por congestionamento, a APM Terminals Valencia reduziu temporariamente de 14 para 9 dias antes da chegada prevista do navio a janela de recebimento de contêineres de exportação, até novo aviso. A fonte não informa a data exata de início da restrição; a data do alerta é a da publicação.",
+      "detail": "Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,4 dias, segundo a Kuehne+Nagel, acima do limiar de 2 dias que a fonte classifica como levemente afetado. Por congestionamento, a APM Terminals Valencia reduziu temporariamente de 14 para 9 dias antes da chegada prevista do navio a janela de recebimento de contêineres de exportação, até novo aviso. A fonte não informa a data exata de início da restrição; a data do alerta é a da publicação. Em 21/12/2026 a Shippio voltou a reportar a redução da janela de 14 para 9 dias, sem informar fim da restrição.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa espera média de navios e redução da janela de entrega",
       "since": "2026-12-15",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-22",
+      "review_by": "2026-12-29",
       "sources": [
+        {
+          "name": "Shippio Trade News",
+          "date": "2026-12-21",
+          "url": "https://note.com/shippiotradenews/n/n9dfb43244314?hl=en"
+        },
         {
           "name": "Kuehne+Nagel (Port operational updates, 9 a 15 Dez 2026)",
           "date": "2026-12-15",
