@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
@@ -134,14 +134,19 @@
       "code": "BRITJ",
       "kind": "sea",
       "lv": 1,
-      "title": "Dragagem recupera profundidade, mas revisão do calado ainda depende da Marinha",
-      "detail": "Em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha. O Diarinho informou que as profundidades homologadas venciam em 10/12; não foi encontrada fonte sobre a renovação.",
+      "title": "Marinha homologa novas profundidades; folga adicional abaixo da quilha sem revisão confirmada",
+      "detail": "Por ofício recebido pela superintendência do porto em 19/12/2026, a Marinha homologou novas menores profundidades observadas, válidas até 17/3/2027 para navios de até 350 m de comprimento e 52 m de boca: canal externo de 12,10 m para 13,50 m, canal interno de 11,80 m para 12,90 m, bacia de evolução 1 de 11,50 m para 12,90 m e bacia 2 de 12,00 m para 13,20 m. Uma medição da superintendência de 18/12 indica ganhos adicionais de até 30 cm, ainda em análise pela Marinha, e a dragagem continua até restabelecer as profundidades de projeto. A fonte não informa o calado máximo resultante nem se a folga adicional abaixo da quilha foi revogada. Histórico: em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam redução de calado e de carga por navio, sem dado publicado de atraso ou de contêineres afetados",
       "since": "2026-12-02",
-      "verified": "2026-12-21",
-      "review_by": "2026-12-28",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "DataPortuaria (Marinha homologa novas profundidades)",
+          "date": "2026-12-21",
+          "url": "https://dataportuaria.com/pt/brasil/portos/marinha-homologa-novas-profundidades-do-canal-de-acesso-de-itajai-9de821"
+        },
         {
           "name": "Diarinho (dragagem em um mês)",
           "date": "2026-12-19",
@@ -203,14 +208,19 @@
       "code": "BRNVT",
       "kind": "sea",
       "lv": 1,
-      "title": "Canal compartilhado com Itajaí: profundidade melhora, revisão do calado depende da Marinha",
-      "detail": "Em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. O terminal de Navegantes usa o mesmo canal de acesso. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha. O Diarinho informou que as profundidades homologadas venciam em 10/12; não foi encontrada fonte sobre a renovação.",
+      "title": "Marinha homologa novas profundidades; folga adicional abaixo da quilha sem revisão confirmada",
+      "detail": "Por ofício recebido pela superintendência do porto em 19/12/2026, a Marinha homologou novas menores profundidades observadas, válidas até 17/3/2027 para navios de até 350 m de comprimento e 52 m de boca: canal externo de 12,10 m para 13,50 m, canal interno de 11,80 m para 12,90 m, bacia de evolução 1 de 11,50 m para 12,90 m e bacia 2 de 12,00 m para 13,20 m. Uma medição da superintendência de 18/12 indica ganhos adicionais de até 30 cm, ainda em análise pela Marinha, e a dragagem continua até restabelecer as profundidades de projeto. A fonte não informa o calado máximo resultante nem se a folga adicional abaixo da quilha foi revogada. Histórico: em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. O terminal de Navegantes usa o mesmo canal de acesso. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam redução de calado e de carga por navio, sem dado publicado de atraso ou de contêineres afetados",
       "since": "2026-12-02",
-      "verified": "2026-12-21",
-      "review_by": "2026-12-28",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "DataPortuaria (Marinha homologa novas profundidades)",
+          "date": "2026-12-21",
+          "url": "https://dataportuaria.com/pt/brasil/portos/marinha-homologa-novas-profundidades-do-canal-de-acesso-de-itajai-9de821"
+        },
         {
           "name": "Diarinho (dragagem em um mês)",
           "date": "2026-12-19",
@@ -267,14 +277,19 @@
       "code": "BRSSZ",
       "kind": "sea",
       "lv": 1,
-      "title": "Espera média de navios de cerca de 2,7 dias e congestionamento de caminhões",
-      "detail": "Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,67 dias, segundo a Kuehne+Nagel, acima do limiar de 2 dias que a fonte classifica como levemente afetado; na edição de 24/11 era de 1,11 dia. A fonte cita exportação agrícola e carga industrial fortes, congestionamento de caminhões, dificuldade de reposicionar equipamentos e variação na programação dos navios. A Autoridade Portuária de Santos registrou quatro situações de contingência entre 3/12 e 8/12/2026; em 8/12 os terminais da margem direita entraram em contingência por excesso de veículos comerciais na Anchieta, entre os km 60 e 65. O sindicato dos caminhoneiros autônomos (Sindicam) relata congestionamento durante todo o dia na Alemoa e motoristas retidos por horas, e deu prazo até 9/12 para medidas, sob ameaça de levar uma greve a votação. Em 8/12 o próprio sindicato negou que houvesse paralisação em curso; não foi encontrada fonte posterior a 9/12 sobre o desfecho.",
+      "title": "Espera média de navios de cerca de 2,2 dias e congestionamento de caminhões",
+      "detail": "Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,17 dias, segundo a Kuehne+Nagel, que cita congestionamento elevado, variação na programação dos navios, uso de pátio e demanda de caminhões, e aponta possível aumento da permanência da carga. Histórico: na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,67 dias, segundo a Kuehne+Nagel, acima do limiar de 2 dias que a fonte classifica como levemente afetado; na edição de 24/11 era de 1,11 dia. A fonte cita exportação agrícola e carga industrial fortes, congestionamento de caminhões, dificuldade de reposicionar equipamentos e variação na programação dos navios. A Autoridade Portuária de Santos registrou quatro situações de contingência entre 3/12 e 8/12/2026; em 8/12 os terminais da margem direita entraram em contingência por excesso de veículos comerciais na Anchieta, entre os km 60 e 65. O sindicato dos caminhoneiros autônomos (Sindicam) relata congestionamento durante todo o dia na Alemoa e motoristas retidos por horas, e deu prazo até 9/12 para medidas, sob ameaça de levar uma greve a votação. Em 8/12 o próprio sindicato negou que houvesse paralisação em curso; não foi encontrada fonte posterior a 9/12 sobre o desfecho.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam espera média de navios, filas e horas de retenção de caminhões, sem dado publicado de atraso da carga",
       "since": "2026-12-03",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Kuehne+Nagel (Port operational updates, 9 a 15 Dez 2026)",
           "date": "2026-12-15",
@@ -330,14 +345,19 @@
       "code": "CNSHA",
       "kind": "sea",
       "lv": 1,
-      "title": "Espera de navios de 2 a 5 dias nos terminais de Yangshan e Waigaoqiao",
-      "detail": "Em 21/12/2026 a Shippio, citando dados da Hapag-Lloyd de 16/12, informou espera média de 4 a 5 dias no Yangshan Fase 3, 3 a 4 dias no Yangshan Fase 4, 3 a 4 dias no Waigaoqiao Fase 2 e 2 a 3 dias no Waigaoqiao Fase 5 (os três últimos números excluem navios da Gemini Cooperation), e afirma que a espera está se prolongando em vários terminais. Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,8 dias, segundo a Kuehne+Nagel, com 4 a 5 dias nos terminais WGQ2 e WGQ5 e cerca de 2 dias em Yangshan. A fonte aponta pátio com alta densidade, chegada de navios em bloco e transporte limitado entre terminais; um novo terminal em Yangshan começou a operar em 10/12. Em 16/12 a Oceanbridge informou que Ningbo e Shanghai seguem como os portos mais afetados, com congestionamento, omissões de escala e atrasos. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 14/12 a Shippio, com dados até 8/12, informou espera de cerca de 2,0 dias; citando a Linerlytica, aponta cerca de 1,25 milhão de TEU aguardando em Shanghai e Ningbo somados.",
+      "title": "Espera média de navios de cerca de 2,7 dias; até 5 dias em alguns terminais",
+      "detail": "Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,74 dias, segundo a Kuehne+Nagel, com navios chegando em bloco e pátio de alta densidade restringindo a produtividade; o transporte limitado entre terminais pode reduzir a prioridade de atracação ou levar a atracação dupla. Em 21/12/2026 a Shippio, citando dados da Hapag-Lloyd de 16/12, informou espera média de 4 a 5 dias no Yangshan Fase 3, 3 a 4 dias no Yangshan Fase 4, 3 a 4 dias no Waigaoqiao Fase 2 e 2 a 3 dias no Waigaoqiao Fase 5 (os três últimos números excluem navios da Gemini Cooperation), e afirma que a espera está se prolongando em vários terminais. Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,8 dias, segundo a Kuehne+Nagel, com 4 a 5 dias nos terminais WGQ2 e WGQ5 e cerca de 2 dias em Yangshan. A fonte aponta pátio com alta densidade, chegada de navios em bloco e transporte limitado entre terminais; um novo terminal em Yangshan começou a operar em 10/12. Em 16/12 a Oceanbridge informou que Ningbo e Shanghai seguem como os portos mais afetados, com congestionamento, omissões de escala e atrasos. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 14/12 a Shippio, com dados até 8/12, informou espera de cerca de 2,0 dias; citando a Linerlytica, aponta cerca de 1,25 milhão de TEU aguardando em Shanghai e Ningbo somados.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-22",
-      "review_by": "2026-12-29",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Shippio Trade News",
           "date": "2026-12-21",
@@ -369,14 +389,19 @@
       "code": "BEANR",
       "kind": "sea",
       "lv": 1,
-      "title": "Pátio do PSA Q913 a 95%; feeders e barcaças com interrupções",
-      "detail": "Em 21/12/2026 a Shippio repetiu a ocupação de 95% no pátio do PSA Q913 e atrasos de feeders e barcaças. Em 18/12/2026 a WSSA citou Antwerp entre os portos europeus que seguem congestionados, sem publicar números. Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,8 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue severo, sobretudo no PSA Q913, com ocupação de 95% e densidade de contêineres vazios acima de 110%. O atendimento a caminhões está relativamente estável, mas feeders e barcaças sofrem interrupções. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue particularmente severo no PSA Q913, com ocupação de 92% e densidade de contêineres vazios acima de 140%; queda de energia em 3/12 afetou vários guindastes e há possibilidade de atraso de barcaças. Em 11/12 a Flexport informou pátios cheios em Antwerp e guindastes fora de serviço, com queda de produtividade pela falha de energia nas duas semanas anteriores; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátio do PSA 913 entre 90% e 95% e espera de navios de cerca de 1,5 a 2,1 dias.",
+      "title": "Pátio a 91% e densidade de vazios acima de 160% no PSA Q913; atrasos de navios de sete dias",
+      "detail": "Na semana de 16 a 22/12/2026 a espera média para atracação foi de cerca de 1,61 dia, segundo a Kuehne+Nagel, mas a fonte informa atrasos gerais de navios de sete dias, congestionamento de contêineres vazios com densidade acima de 160% no PSA Q913, ocupação de pátio de 91% e de 60% no Q869. Histórico: em 21/12/2026 a Shippio repetiu a ocupação de 95% no pátio do PSA Q913 e atrasos de feeders e barcaças. Em 18/12/2026 a WSSA citou Antwerp entre os portos europeus que seguem congestionados, sem publicar números. Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,8 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue severo, sobretudo no PSA Q913, com ocupação de 95% e densidade de contêineres vazios acima de 110%. O atendimento a caminhões está relativamente estável, mas feeders e barcaças sofrem interrupções. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,5 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte). O congestionamento de pátio segue particularmente severo no PSA Q913, com ocupação de 92% e densidade de contêineres vazios acima de 140%; queda de energia em 3/12 afetou vários guindastes e há possibilidade de atraso de barcaças. Em 11/12 a Flexport informou pátios cheios em Antwerp e guindastes fora de serviço, com queda de produtividade pela falha de energia nas duas semanas anteriores; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátio do PSA 913 entre 90% e 95% e espera de navios de cerca de 1,5 a 2,1 dias.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-22",
-      "review_by": "2026-12-29",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Shippio Trade News",
           "date": "2026-12-21",
@@ -413,14 +438,19 @@
       "code": "DEHAM",
       "kind": "sea",
       "lv": 1,
-      "title": "Pátio do CTH entre 91% e 99%, falta de mão de obra e produtividade reduzida",
-      "detail": "Em 18/12/2026 a WSSA informou que a ocupação de pátio em Hamburg se aproxima da capacidade total, sem publicar percentual. Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,05 dia, segundo a Kuehne+Nagel, com ocupação de pátio de 72% no CTA e 91% no CTH. O CTA está estável, apesar de manutenção de guindastes; o CTH enfrenta falta de mão de obra, produtividade reduzida e espera maior de navios. A Zencargo, na mesma data de 15/12, informou ocupação mais alta, entre 98% e 99%. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,1 dia, segundo a Kuehne+Nagel. O CTH tem ocupação de pátio de 98%, áreas de reefer e carga perigosa no limite e congestionamento severo; baixa produtividade, falta de mão de obra e mau tempo causam atrasos de vários dias, e neblina forte pode fechar temporariamente o CTA. A fonte espera novas restrições de capacidade. Em 11/12 a Flexport confirmou pátios cheios em Hamburg e espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátios entre 98% e 99%, capacidade de reefer e carga perigosa excedida, espera de navios de cerca de 1 a 1,5 dia e atrasos adicionais por nível baixo do Elba e manutenção de guindastes.",
+      "title": "Pátio a 84% no CTH e 77% no CTA; CTH com falta de mão de obra e estadias longas",
+      "detail": "Na semana de 16 a 22/12/2026 a espera média para atracação foi de cerca de 1,12 dia, segundo a Kuehne+Nagel, com ocupação de pátio de 77% no CTA e 84% no CTH, abaixo dos 91% a 99% relatados na semana anterior. O CTA tem manutenção de guindastes; o CTH segue com estadias prolongadas de navios e menor disponibilidade de mão de obra. Histórico: em 18/12/2026 a WSSA informou que a ocupação de pátio em Hamburg se aproxima da capacidade total, sem publicar percentual. Na semana de 9 a 15/12/2026 a espera média para atracação foi de cerca de 1,05 dia, segundo a Kuehne+Nagel, com ocupação de pátio de 72% no CTA e 91% no CTH. O CTA está estável, apesar de manutenção de guindastes; o CTH enfrenta falta de mão de obra, produtividade reduzida e espera maior de navios. A Zencargo, na mesma data de 15/12, informou ocupação mais alta, entre 98% e 99%. Histórico: na semana de 2 a 8/12/2026 a espera média para atracação foi de cerca de 1,1 dia, segundo a Kuehne+Nagel. O CTH tem ocupação de pátio de 98%, áreas de reefer e carga perigosa no limite e congestionamento severo; baixa produtividade, falta de mão de obra e mau tempo causam atrasos de vários dias, e neblina forte pode fechar temporariamente o CTA. A fonte espera novas restrições de capacidade. Em 11/12 a Flexport confirmou pátios cheios em Hamburg e espera atrasos durante as festas e em janeiro de 2027. Em 15/12 a Zencargo informou pátios entre 98% e 99%, capacidade de reefer e carga perigosa excedida, espera de navios de cerca de 1 a 1,5 dia e atrasos adicionais por nível baixo do Elba e manutenção de guindastes.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-21",
-      "review_by": "2026-12-28",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "WSSA (Global Logistics Update)",
           "date": "2026-12-18",
@@ -452,14 +482,19 @@
       "code": "NLRTM",
       "kind": "sea",
       "lv": 1,
-      "title": "Operação em recuperação; barcaças e feeders com atrasos de até 72 horas",
-      "detail": "Em 21/12/2026 a Shippio, citando o liveblog da autoridade portuária, informou que a operação de carga foi retomada após o incêndio no duto de hidrogênio, com atrasos de 48 a 72 horas para barcaças e feeders. Em 18/12/2026 a WSSA informou atrasos de barcaças e feeders de até 72 horas em Rotterdam, e em 17/12 a Global Freight relatou que o porto segue em recuperação após o incêndio em duto de hidrogênio do início do mês. Na semana de 9 a 15/12/2026 a espera média para atracação caiu para cerca de 1,7 dia, segundo a Kuehne+Nagel, abaixo do limiar de 2 dias da fonte. A operação se recupera do incêndio em duto de hidrogênio em Maasvlakte, com ocupação de pátio entre 24% e 80%, mas falhas de equipamentos e falta de veículos automáticos persistem e barcaças e feeders atrasam de 48 a 72 horas. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 11/12 a Flexport informou que Rotterdam se recupera do incêndio em duto de 6/12 em Maasvlakte, com guindastes fora de serviço e conexões de barcaça e feeder de 24 a 72 horas de atraso; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 14/12 a Shippio, com dados de 6 a 8/12, informou espera de cerca de 2,0 dias e fila de navios fundeados 33,6% maior que na semana anterior. Em 15/12 a Zencargo informou espera de cerca de 2,1 dias, pátio do RWG entre 80% e 85%, atrasos de barcaças e feeders de 24 a 72 horas e previsão de normalizar o acúmulo do incêndio na segunda quinzena de dezembro.",
+      "title": "Falhas de equipamento no ECT; barcaças e feeders com atrasos de 12 a 32 horas",
+      "detail": "Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,37 dias, segundo a Kuehne+Nagel, que informa atrasos gerais de navios de cerca de três dias, falhas de equipamento limitando a produtividade dos guindastes no ECT, falta de veículos automáticos em Maasvlakte II, ocupação de pátio entre 25% e 75% e atrasos de barcaças e feeders de 12 a 32 horas, menores que os 48 a 72 horas relatados na semana anterior. Histórico: em 21/12/2026 a Shippio, citando o liveblog da autoridade portuária, informou que a operação de carga foi retomada após o incêndio no duto de hidrogênio, com atrasos de 48 a 72 horas para barcaças e feeders. Em 18/12/2026 a WSSA informou atrasos de barcaças e feeders de até 72 horas em Rotterdam, e em 17/12 a Global Freight relatou que o porto segue em recuperação após o incêndio em duto de hidrogênio do início do mês. Na semana de 9 a 15/12/2026 a espera média para atracação caiu para cerca de 1,7 dia, segundo a Kuehne+Nagel, abaixo do limiar de 2 dias da fonte. A operação se recupera do incêndio em duto de hidrogênio em Maasvlakte, com ocupação de pátio entre 24% e 80%, mas falhas de equipamentos e falta de veículos automáticos persistem e barcaças e feeders atrasam de 48 a 72 horas. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel. Um incêndio em duto de hidrogênio em 6/12 afetou o acesso rodoviário a Maasvlakte, já reaberto, e os terminais retomam gradualmente. Quebras de guindastes no ECT limitam a produtividade a 60% a 70%, e há atrasos de barcaças e feeders de 24 a 72 horas. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 11/12 a Flexport informou que Rotterdam se recupera do incêndio em duto de 6/12 em Maasvlakte, com guindastes fora de serviço e conexões de barcaça e feeder de 24 a 72 horas de atraso; a fonte espera atrasos durante as festas e em janeiro de 2027. Em 14/12 a Shippio, com dados de 6 a 8/12, informou espera de cerca de 2,0 dias e fila de navios fundeados 33,6% maior que na semana anterior. Em 15/12 a Zencargo informou espera de cerca de 2,1 dias, pátio do RWG entre 80% e 85%, atrasos de barcaças e feeders de 24 a 72 horas e previsão de normalizar o acúmulo do incêndio na segunda quinzena de dezembro.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-12-02",
-      "verified": "2026-12-22",
-      "review_by": "2026-12-29",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Shippio Trade News",
           "date": "2026-12-21",
@@ -506,14 +541,19 @@
       "code": "USSAV",
       "kind": "sea",
       "lv": 1,
-      "title": "Espera média de navios de cerca de 2 dias e permanência de importação em alta",
-      "detail": "Em 15/12/2026 a Zencargo informou 8 navios em espera em Savannah, 2 a mais que na atualização anterior, e permanência de 2 dias para carga ferroviária. A fonte informa que o transporte ferroviário e rodoviário a partir dos portos dos EUA segue apertado e recomenda acrescentar de 7 a 10 dias às chegadas na costa leste. Na semana de 9 a 15/12 a Kuehne+Nagel informou espera média de navios de cerca de 2,0 dias, com filas periódicas e pátio com uso elevado. Em 16/12 a Oceanbridge informou tempo de atracação de 6 horas, permanência de importação em alta, de 5,1 dias, e ferroviária de 1,3 dia; as fontes divergem nos números.",
+      "title": "Congestionamento localizado de navios; espera média de cerca de 1,9 dia",
+      "detail": "Na semana de 16 a 22/12/2026 a Kuehne+Nagel informou espera média de navios de cerca de 1,86 dia, congestionamento localizado de navios persistente e permanência de 2 dias para carga ferroviária. Histórico: em 15/12/2026 a Zencargo informou 8 navios em espera em Savannah, 2 a mais que na atualização anterior, e permanência de 2 dias para carga ferroviária. A fonte informa que o transporte ferroviário e rodoviário a partir dos portos dos EUA segue apertado e recomenda acrescentar de 7 a 10 dias às chegadas na costa leste. Na semana de 9 a 15/12 a Kuehne+Nagel informou espera média de navios de cerca de 2,0 dias, com filas periódicas e pátio com uso elevado. Em 16/12 a Oceanbridge informou tempo de atracação de 6 horas, permanência de importação em alta, de 5,1 dias, e ferroviária de 1,3 dia; as fontes divergem nos números.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada neste porto; os 7 a 10 dias são uma margem de planejamento da fonte para toda a costa leste, não uma medição",
       "since": "2026-12-15",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Oceanbridge (View from the Bridge)",
           "date": "2026-12-16",
@@ -535,14 +575,19 @@
       "code": "USNYC",
       "kind": "sea",
       "lv": 1,
-      "title": "Transporte terrestre congestionado nos picos; fontes divergem sobre a carga ferroviária",
-      "detail": "Em 15/12/2026 a Zencargo informou 3 navios em espera em Nova York e Nova Jersey, 1 a mais que na atualização anterior, e permanência de 4 dias para carga ferroviária. A fonte informa que o transporte ferroviário e rodoviário a partir dos portos dos EUA segue apertado e recomenda acrescentar de 7 a 10 dias às chegadas na costa leste. Na semana de 9 a 15/12 a Kuehne+Nagel também informou 4 dias de permanência ferroviária, espera média de navios de cerca de 1,2 dia e congestionamento no transporte terrestre nos picos de coleta. Em 16/12 a Oceanbridge informou ausência de atraso de atracação e permanência ferroviária de 0,3 dia; as fontes divergem.",
+      "title": "Terminais administráveis; permanência ferroviária de 4 dias",
+      "detail": "Na semana de 16 a 22/12/2026 a Kuehne+Nagel informou espera média de navios de cerca de 1,08 dia, operação dos terminais administrável e permanência de 4 dias para carga ferroviária. Histórico: em 15/12/2026 a Zencargo informou 3 navios em espera em Nova York e Nova Jersey, 1 a mais que na atualização anterior, e permanência de 4 dias para carga ferroviária. A fonte informa que o transporte ferroviário e rodoviário a partir dos portos dos EUA segue apertado e recomenda acrescentar de 7 a 10 dias às chegadas na costa leste. Na semana de 9 a 15/12 a Kuehne+Nagel também informou 4 dias de permanência ferroviária, espera média de navios de cerca de 1,2 dia e congestionamento no transporte terrestre nos picos de coleta. Em 16/12 a Oceanbridge informou ausência de atraso de atracação e permanência ferroviária de 0,3 dia; as fontes divergem.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada neste porto; os 7 a 10 dias são uma margem de planejamento da fonte para toda a costa leste, não uma medição",
       "since": "2026-12-15",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Oceanbridge (View from the Bridge)",
           "date": "2026-12-16",
@@ -564,14 +609,19 @@
       "code": "CNNGB",
       "kind": "sea",
       "lv": 1,
-      "title": "Pátio cheio, dragagem e espera de 1 a 3 dias, com omissões de escala",
-      "detail": "Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 1,3 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte), variando de 1 a 3 dias entre terminais, com pátio de alta densidade e obras de dragagem. A fonte espera que a chegada de navios em bloco leve a espera a 2 a 3 dias. Em 8/12 a mesma fonte citou omissões de escala em serviços para a América Latina. Em 16/12 a Oceanbridge informou demora de 3 a 4 dias para conseguir berço.",
+      "title": "Navios chegando em bloco, pátio cheio e ventos fortes; espera média de cerca de 1,3 dia",
+      "detail": "Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 1,28 dia, segundo a Kuehne+Nagel, com navios chegando em bloco após interrupções no norte da China, pátio com uso elevado e ventos fortes que podem aumentar os atrasos de navios maiores. Histórico: na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 1,3 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte), variando de 1 a 3 dias entre terminais, com pátio de alta densidade e obras de dragagem. A fonte espera que a chegada de navios em bloco leve a espera a 2 a 3 dias. Em 8/12 a mesma fonte citou omissões de escala em serviços para a América Latina. Em 16/12 a Oceanbridge informou demora de 3 a 4 dias para conseguir berço.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam espera de navios, não permanência da carga",
       "since": "2026-11-24",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Oceanbridge (View from the Bridge)",
           "date": "2026-12-16",
@@ -598,14 +648,19 @@
       "code": "SGSIN",
       "kind": "sea",
       "lv": 1,
-      "title": "Congestionamento no transbordo; agente de carga relata atrasos em alguns armadores",
-      "detail": "Em 16/12/2026 a Oceanbridge informou congestionamento no transbordo em Singapore, com atrasos médios de 2 a 4 semanas em alguns armadores, no contexto das exportações da Europa. Na semana de 9 a 15/12 a Kuehne+Nagel informou espera média de navios de cerca de 1,35 dia (abaixo do limiar de 2 dias da fonte), com pátio congestionado e conexões de feeder interrompidas afetando a confiabilidade das programações. Recomenda-se confirmar a conexão com o armador para carga em transbordo.",
+      "title": "Volume de fim de ano pressiona berço e pátio; espera média de cerca de 2,2 dias",
+      "detail": "Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,17 dias, segundo a Kuehne+Nagel, com volumes altos de fim de ano pressionando berços e pátio; os terminais priorizam o embarque em relação à descarga, o que pode atrasar a liberação de carga de importação e transbordo. Histórico: em 16/12/2026 a Oceanbridge informou congestionamento no transbordo em Singapore, com atrasos médios de 2 a 4 semanas em alguns armadores, no contexto das exportações da Europa. Na semana de 9 a 15/12 a Kuehne+Nagel informou espera média de navios de cerca de 1,35 dia (abaixo do limiar de 2 dias da fonte), com pátio congestionado e conexões de feeder interrompidas afetando a confiabilidade das programações. Recomenda-se confirmar a conexão com o armador para carga em transbordo.",
       "dwell_d": 0,
       "dwell_basis": "sem estimativa aplicada: os atrasos de 2 a 4 semanas vêm de um único agente de carga e valem só para alguns armadores, portanto não são generalizáveis",
       "since": "2026-12-15",
-      "verified": "2026-12-17",
-      "review_by": "2026-12-24",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Oceanbridge (View from the Bridge)",
           "date": "2026-12-16",
@@ -623,13 +678,18 @@
       "kind": "sea",
       "lv": 1,
       "title": "APM Terminals reduz de 14 para 9 dias a janela de entrega de exportação",
-      "detail": "Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,4 dias, segundo a Kuehne+Nagel, acima do limiar de 2 dias que a fonte classifica como levemente afetado. Por congestionamento, a APM Terminals Valencia reduziu temporariamente de 14 para 9 dias antes da chegada prevista do navio a janela de recebimento de contêineres de exportação, até novo aviso. A fonte não informa a data exata de início da restrição; a data do alerta é a da publicação. Em 21/12/2026 a Shippio voltou a reportar a redução da janela de 14 para 9 dias, sem informar fim da restrição.",
+      "detail": "Na semana de 16 a 22/12/2026 a Kuehne+Nagel manteve a redução de 14 para 9 dias da janela de exportação na APM Terminals Valencia, com efeito imediato, e espera média para atracação de cerca de 1,29 dia. Histórico: na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,4 dias, segundo a Kuehne+Nagel, acima do limiar de 2 dias que a fonte classifica como levemente afetado. Por congestionamento, a APM Terminals Valencia reduziu temporariamente de 14 para 9 dias antes da chegada prevista do navio a janela de recebimento de contêineres de exportação, até novo aviso. A fonte não informa a data exata de início da restrição; a data do alerta é a da publicação. Em 21/12/2026 a Shippio voltou a reportar a redução da janela de 14 para 9 dias, sem informar fim da restrição.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa espera média de navios e redução da janela de entrega",
       "since": "2026-12-15",
-      "verified": "2026-12-22",
-      "review_by": "2026-12-29",
+      "verified": "2026-12-23",
+      "review_by": "2026-12-30",
       "sources": [
+        {
+          "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
+          "date": "2026-12-22",
+          "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-16-12-2026"
+        },
         {
           "name": "Shippio Trade News",
           "date": "2026-12-21",
