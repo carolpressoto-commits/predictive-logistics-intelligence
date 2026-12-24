@@ -11,7 +11,6 @@ Predictive Logistics Intelligence: plataforma para investigar atrasos de embarqu
 | `prototype/index.html` | Protótipo em página única: Home, Shipment Investigation, Delay Analysis, Port Intelligence, Predictive Routing, Scenario Simulator, Customer Performance e Integrações |
 | `prototype/data/land-50m.json` | Contornos de terra (Natural Earth via pacote `world-atlas`), usados no mapa 2D. Sem ele, a página usa o contorno simplificado embutido |
 | `CLAUDE.md` | Regras do projeto para o Claude Code |
-| `MASTER_PROMPT.md` | Prompt mestre do produto |
 | `.claude/skills/` | Skills do projeto: arquitetura, investigação de embarques, análise causal, rotas e spot, conectores de dados, experiência 3D, segurança |
 
 ## Como abrir o protótipo
@@ -24,7 +23,7 @@ python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
 
-É preciso estar conectado à internet: d3 e topojson vêm de `cdn.jsdelivr.net` e as fontes do Google Fonts.
+É preciso estar conectado à internet: as fontes vêm do Google Fonts e os mapas de serviços externos. As bibliotecas ficam em `prototype/vendor/`.
 
 ## Princípios
 
