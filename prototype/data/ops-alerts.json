@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
@@ -351,13 +351,18 @@
       "kind": "sea",
       "lv": 1,
       "title": "Espera média de navios de cerca de 2,7 dias; até 5 dias em alguns terminais",
-      "detail": "Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,74 dias, segundo a Kuehne+Nagel, com navios chegando em bloco e pátio de alta densidade restringindo a produtividade; o transporte limitado entre terminais pode reduzir a prioridade de atracação ou levar a atracação dupla. Em 21/12/2026 a Shippio, citando dados da Hapag-Lloyd de 16/12, informou espera média de 4 a 5 dias no Yangshan Fase 3, 3 a 4 dias no Yangshan Fase 4, 3 a 4 dias no Waigaoqiao Fase 2 e 2 a 3 dias no Waigaoqiao Fase 5 (os três últimos números excluem navios da Gemini Cooperation), e afirma que a espera está se prolongando em vários terminais. Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,8 dias, segundo a Kuehne+Nagel, com 4 a 5 dias nos terminais WGQ2 e WGQ5 e cerca de 2 dias em Yangshan. A fonte aponta pátio com alta densidade, chegada de navios em bloco e transporte limitado entre terminais; um novo terminal em Yangshan começou a operar em 10/12. Em 16/12 a Oceanbridge informou que Ningbo e Shanghai seguem como os portos mais afetados, com congestionamento, omissões de escala e atrasos. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 14/12 a Shippio, com dados até 8/12, informou espera de cerca de 2,0 dias; citando a Linerlytica, aponta cerca de 1,25 milhão de TEU aguardando em Shanghai e Ningbo somados. Em 24/12 a GoComet, com dados até 23/12, informou atraso mediano de porto de 3,5 dias em 30 dias (dias acrescidos à chegada planejada do contêiner).",
+      "detail": "Em 28/12/2026 a Shippio, citando dados da Kpler/MarineTraffic de 23/12, informou espera mediana para atracação em Shanghai de 36,2 horas na semana de 14/12 (35,3 horas na semana anterior, alta de 3%), 46 porta-contêineres aguardando atracação em 20/12 e três terminais da área de Waigaoqiao concentrando 59% do tempo de espera acumulado do porto; segundo a mesma fonte, portos chineses pedem retirada antecipada de carga e há dificuldade para conseguir transporte rodoviário. Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,74 dias, segundo a Kuehne+Nagel, com navios chegando em bloco e pátio de alta densidade restringindo a produtividade; o transporte limitado entre terminais pode reduzir a prioridade de atracação ou levar a atracação dupla. Em 21/12/2026 a Shippio, citando dados da Hapag-Lloyd de 16/12, informou espera média de 4 a 5 dias no Yangshan Fase 3, 3 a 4 dias no Yangshan Fase 4, 3 a 4 dias no Waigaoqiao Fase 2 e 2 a 3 dias no Waigaoqiao Fase 5 (os três últimos números excluem navios da Gemini Cooperation), e afirma que a espera está se prolongando em vários terminais. Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,8 dias, segundo a Kuehne+Nagel, com 4 a 5 dias nos terminais WGQ2 e WGQ5 e cerca de 2 dias em Yangshan. A fonte aponta pátio com alta densidade, chegada de navios em bloco e transporte limitado entre terminais; um novo terminal em Yangshan começou a operar em 10/12. Em 16/12 a Oceanbridge informou que Ningbo e Shanghai seguem como os portos mais afetados, com congestionamento, omissões de escala e atrasos. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 14/12 a Shippio, com dados até 8/12, informou espera de cerca de 2,0 dias; citando a Linerlytica, aponta cerca de 1,25 milhão de TEU aguardando em Shanghai e Ningbo somados. Em 24/12 a GoComet, com dados até 23/12, informou atraso mediano de porto de 3,5 dias em 30 dias (dias acrescidos à chegada planejada do contêiner).",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-28",
-      "review_by": "2027-01-04",
+      "verified": "2026-12-30",
+      "review_by": "2027-01-06",
       "sources": [
+        {
+          "name": "Shippio Trade News (dados Kpler/MarineTraffic de 23/12)",
+          "date": "2026-12-28",
+          "url": "https://note.com/shippiotradenews/n/n9e5792391e43?hl=en"
+        },
         {
           "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
           "date": "2026-12-22",
