@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "Alertas operacionais curados a partir de fontes públicas. Cada alerta tem fonte, data e validade. O impacto em dias é uma estimativa (premissa), não um dado medido.",
   "alerts": [
     {
@@ -139,14 +139,24 @@
       "code": "BRITJ",
       "kind": "sea",
       "lv": 1,
-      "title": "Marinha homologa novas profundidades; folga adicional abaixo da quilha sem revisão confirmada",
-      "detail": "Por ofício recebido pela superintendência do porto em 19/12/2026, a Marinha homologou novas menores profundidades observadas, válidas até 17/3/2027 para navios de até 350 m de comprimento e 52 m de boca: canal externo de 12,10 m para 13,50 m, canal interno de 11,80 m para 12,90 m, bacia de evolução 1 de 11,50 m para 12,90 m e bacia 2 de 12,00 m para 13,20 m. Uma medição da superintendência de 18/12 indica ganhos adicionais de até 30 cm, ainda em análise pela Marinha, e a dragagem continua até restabelecer as profundidades de projeto. A fonte não informa o calado máximo resultante nem se a folga adicional abaixo da quilha foi revogada. Histórico: em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha.",
+      "title": "Marinha homologa 13,50 m no canal interno; folga adicional de 1,30 m abaixo da quilha segue sem data de fim",
+      "detail": "Em 29/12/2026 a Marinha homologou nova sondagem do canal interno de acesso, com profundidade de referência de 13,50 m (60 cm acima da sondagem anterior), pelo Ofício nº 00985/2026 da Delegacia da Capitania dos Portos em Itajaí, válido até 21/3/2027 para navios de até 350 m de comprimento e 52 m de boca, segundo o B-11 em 30/12. A fonte ressalta que profundidade não é calado autorizado: continuam valendo a folga abaixo da quilha e as regras da Autoridade Marítima, e não informa data para encerrar a folga adicional de 1,30 m fixada no início de dezembro. Segundo a mesma fonte, a dragagem melhorou 10 de 11 pontos avaliados, os berços da Portonave ganharam de 50 cm a 1 m, e o monitoramento e a dragagem seguem em 2027. Em 24/12 o Diarinho informou que a empresa de dragagem tinha até o fim de dezembro para restabelecer 14 m e que a superintendência espera menos limites de horário para entrada e saída de navios, sem data definida. Histórico: Por ofício recebido pela superintendência do porto em 19/12/2026, a Marinha homologou novas menores profundidades observadas, válidas até 17/3/2027 para navios de até 350 m de comprimento e 52 m de boca: canal externo de 12,10 m para 13,50 m, canal interno de 11,80 m para 12,90 m, bacia de evolução 1 de 11,50 m para 12,90 m e bacia 2 de 12,00 m para 13,20 m. Uma medição da superintendência de 18/12 indica ganhos adicionais de até 30 cm, ainda em análise pela Marinha, e a dragagem continua até restabelecer as profundidades de projeto. A fonte não informa o calado máximo resultante nem se a folga adicional abaixo da quilha foi revogada. Histórico: em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam redução de calado e de carga por navio, sem dado publicado de atraso ou de contêineres afetados",
       "since": "2026-12-02",
-      "verified": "2026-12-23",
-      "review_by": "2026-12-30",
+      "verified": "2026-12-31",
+      "review_by": "2027-01-07",
       "sources": [
+        {
+          "name": "B-11 (Marinha homologa 13,50 m no canal interno, Ofício nº 00985/2026)",
+          "date": "2026-12-30",
+          "url": "https://www.b-11.net/2026/12/30/porto-de-itajai-por-que-135-metros-de-profundidade-nao-significam-135-metros-de-calado/"
+        },
+        {
+          "name": "Diarinho (recuperação de profundidade)",
+          "date": "2026-12-24",
+          "url": "https://diarinho.net/materia/678093/Porto-de-Itajai-recupera-profundidade-e-projeta-canal-de-16-metros"
+        },
         {
           "name": "DataPortuaria (Marinha homologa novas profundidades)",
           "date": "2026-12-21",
@@ -213,14 +223,24 @@
       "code": "BRNVT",
       "kind": "sea",
       "lv": 1,
-      "title": "Marinha homologa novas profundidades; folga adicional abaixo da quilha sem revisão confirmada",
-      "detail": "Por ofício recebido pela superintendência do porto em 19/12/2026, a Marinha homologou novas menores profundidades observadas, válidas até 17/3/2027 para navios de até 350 m de comprimento e 52 m de boca: canal externo de 12,10 m para 13,50 m, canal interno de 11,80 m para 12,90 m, bacia de evolução 1 de 11,50 m para 12,90 m e bacia 2 de 12,00 m para 13,20 m. Uma medição da superintendência de 18/12 indica ganhos adicionais de até 30 cm, ainda em análise pela Marinha, e a dragagem continua até restabelecer as profundidades de projeto. A fonte não informa o calado máximo resultante nem se a folga adicional abaixo da quilha foi revogada. Histórico: em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. O terminal de Navegantes usa o mesmo canal de acesso. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha.",
+      "title": "Marinha homologa 13,50 m no canal interno; folga adicional de 1,30 m abaixo da quilha segue sem data de fim",
+      "detail": "Em 29/12/2026 a Marinha homologou nova sondagem do canal interno de acesso, com profundidade de referência de 13,50 m (60 cm acima da sondagem anterior), pelo Ofício nº 00985/2026 da Delegacia da Capitania dos Portos em Itajaí, válido até 21/3/2027 para navios de até 350 m de comprimento e 52 m de boca, segundo o B-11 em 30/12. A fonte ressalta que profundidade não é calado autorizado: continuam valendo a folga abaixo da quilha e as regras da Autoridade Marítima, e não informa data para encerrar a folga adicional de 1,30 m fixada no início de dezembro. Segundo a mesma fonte, a dragagem melhorou 10 de 11 pontos avaliados, os berços da Portonave ganharam de 50 cm a 1 m, e o monitoramento e a dragagem seguem em 2027. Em 24/12 o Diarinho informou que a empresa de dragagem tinha até o fim de dezembro para restabelecer 14 m e que a superintendência espera menos limites de horário para entrada e saída de navios, sem data definida. Histórico: Por ofício recebido pela superintendência do porto em 19/12/2026, a Marinha homologou novas menores profundidades observadas, válidas até 17/3/2027 para navios de até 350 m de comprimento e 52 m de boca: canal externo de 12,10 m para 13,50 m, canal interno de 11,80 m para 12,90 m, bacia de evolução 1 de 11,50 m para 12,90 m e bacia 2 de 12,00 m para 13,20 m. Uma medição da superintendência de 18/12 indica ganhos adicionais de até 30 cm, ainda em análise pela Marinha, e a dragagem continua até restabelecer as profundidades de projeto. A fonte não informa o calado máximo resultante nem se a folga adicional abaixo da quilha foi revogada. Histórico: em ofício de 2/12/2026 a Marinha elevou de 0,80 m para 1,30 m a folga abaixo da quilha exigida no canal interno e nas bacias de evolução 1 e 2 do complexo Itajaí e Navegantes. Na mesma condição de profundidade e maré, os navios precisam operar com calado menor e podem levar menos carga por escala. A medida é descrita como excepcional e temporária e, segundo a imprensa local, vale até a dragagem restabelecer 14 m no canal externo e 13,5 m no interno. Em 3/12 a Marinha declarou praticabilidade total do canal de acesso: o tráfego continua, mas a nova folga permanece. A superintendência do porto contesta a medida e atribui a diferença de medição a uma camada de lama fluida. Em 19/12 o Diarinho informou nova medição da superintendência: 13,1 a 13,2 m no canal interno, 12,9 a 13,2 m na bacia de evolução 1 e 13,3 m na bacia 2, ante 13,5 m previstos em projeto; no canal externo vale a medição de 15/12, de 13,6 m, ante meta de 14 m. Os dados foram enviados à Marinha, a quem cabe decidir sobre a revisão dos limites de calado; nenhuma fonte consultada até 21/12 informa decisão nem a revogação da folga adicional. A draga HAM 316 tem saída programada em 21/12 para reabastecimento, por até 48 horas; a diretoria de engenharia do porto espera atingir as profundidades de projeto até o fim de dezembro. O terminal de Navegantes usa o mesmo canal de acesso. Segundo a superintendência do porto, a dragagem retirou cerca de 1 milhão de m³ de lama fluida em 18 dias, desde 21/11, e o canal segue navegável dentro dos limites da Marinha.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam redução de calado e de carga por navio, sem dado publicado de atraso ou de contêineres afetados",
       "since": "2026-12-02",
-      "verified": "2026-12-23",
-      "review_by": "2026-12-30",
+      "verified": "2026-12-31",
+      "review_by": "2027-01-07",
       "sources": [
+        {
+          "name": "B-11 (Marinha homologa 13,50 m no canal interno, Ofício nº 00985/2026)",
+          "date": "2026-12-30",
+          "url": "https://www.b-11.net/2026/12/30/porto-de-itajai-por-que-135-metros-de-profundidade-nao-significam-135-metros-de-calado/"
+        },
+        {
+          "name": "Diarinho (recuperação de profundidade)",
+          "date": "2026-12-24",
+          "url": "https://diarinho.net/materia/678093/Porto-de-Itajai-recupera-profundidade-e-projeta-canal-de-16-metros"
+        },
         {
           "name": "DataPortuaria (Marinha homologa novas profundidades)",
           "date": "2026-12-21",
@@ -350,14 +370,19 @@
       "code": "CNSHA",
       "kind": "sea",
       "lv": 1,
-      "title": "Espera média de navios de cerca de 2,7 dias; até 5 dias em alguns terminais",
-      "detail": "Em 28/12/2026 a Shippio, citando dados da Kpler/MarineTraffic de 23/12, informou espera mediana para atracação em Shanghai de 36,2 horas na semana de 14/12 (35,3 horas na semana anterior, alta de 3%), 46 porta-contêineres aguardando atracação em 20/12 e três terminais da área de Waigaoqiao concentrando 59% do tempo de espera acumulado do porto; segundo a mesma fonte, portos chineses pedem retirada antecipada de carga e há dificuldade para conseguir transporte rodoviário. Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,74 dias, segundo a Kuehne+Nagel, com navios chegando em bloco e pátio de alta densidade restringindo a produtividade; o transporte limitado entre terminais pode reduzir a prioridade de atracação ou levar a atracação dupla. Em 21/12/2026 a Shippio, citando dados da Hapag-Lloyd de 16/12, informou espera média de 4 a 5 dias no Yangshan Fase 3, 3 a 4 dias no Yangshan Fase 4, 3 a 4 dias no Waigaoqiao Fase 2 e 2 a 3 dias no Waigaoqiao Fase 5 (os três últimos números excluem navios da Gemini Cooperation), e afirma que a espera está se prolongando em vários terminais. Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,8 dias, segundo a Kuehne+Nagel, com 4 a 5 dias nos terminais WGQ2 e WGQ5 e cerca de 2 dias em Yangshan. A fonte aponta pátio com alta densidade, chegada de navios em bloco e transporte limitado entre terminais; um novo terminal em Yangshan começou a operar em 10/12. Em 16/12 a Oceanbridge informou que Ningbo e Shanghai seguem como os portos mais afetados, com congestionamento, omissões de escala e atrasos. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 14/12 a Shippio, com dados até 8/12, informou espera de cerca de 2,0 dias; citando a Linerlytica, aponta cerca de 1,25 milhão de TEU aguardando em Shanghai e Ningbo somados. Em 24/12 a GoComet, com dados até 23/12, informou atraso mediano de porto de 3,5 dias em 30 dias (dias acrescidos à chegada planejada do contêiner).",
+      "title": "Espera de até 4 dias para atracação no Yangshan Fase 3; armadores omitem escalas em alguns serviços",
+      "detail": "Em 30/12/2026 a BRF Logistics, citando a atualização Asia-Pacific Week 52 da Hapag-Lloyd, de 28/12, informou espera média para atracação de 96 horas no Yangshan Fase 3, com parte da carga para Shanghai, Ningbo, Qingdao e Xiamen redirecionada para Hong Kong, Busan ou Singapore e omissões de escala em Shanghai em alguns serviços. Recomenda-se confirmar com o armador a escala e o eventual porto de transbordo. Em 28/12/2026 a Shippio, citando dados da Kpler/MarineTraffic de 23/12, informou espera mediana para atracação em Shanghai de 36,2 horas na semana de 14/12 (35,3 horas na semana anterior, alta de 3%), 46 porta-contêineres aguardando atracação em 20/12 e três terminais da área de Waigaoqiao concentrando 59% do tempo de espera acumulado do porto; segundo a mesma fonte, portos chineses pedem retirada antecipada de carga e há dificuldade para conseguir transporte rodoviário. Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,74 dias, segundo a Kuehne+Nagel, com navios chegando em bloco e pátio de alta densidade restringindo a produtividade; o transporte limitado entre terminais pode reduzir a prioridade de atracação ou levar a atracação dupla. Em 21/12/2026 a Shippio, citando dados da Hapag-Lloyd de 16/12, informou espera média de 4 a 5 dias no Yangshan Fase 3, 3 a 4 dias no Yangshan Fase 4, 3 a 4 dias no Waigaoqiao Fase 2 e 2 a 3 dias no Waigaoqiao Fase 5 (os três últimos números excluem navios da Gemini Cooperation), e afirma que a espera está se prolongando em vários terminais. Na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,8 dias, segundo a Kuehne+Nagel, com 4 a 5 dias nos terminais WGQ2 e WGQ5 e cerca de 2 dias em Yangshan. A fonte aponta pátio com alta densidade, chegada de navios em bloco e transporte limitado entre terminais; um novo terminal em Yangshan começou a operar em 10/12. Em 16/12 a Oceanbridge informou que Ningbo e Shanghai seguem como os portos mais afetados, com congestionamento, omissões de escala e atrasos. Histórico: na semana de 2 a 8/12/2026 a espera média de 7 dias para atracação foi de cerca de 2,1 dias, segundo a Kuehne+Nagel, que relata congestionamento significativo em vários terminais, pátio com alta densidade, recursos limitados de transporte entre terminais, chegada de navios em bloco e omissões de escala afetando programações em dezembro. A reconstrução de cais no WGQ2 restringe 150 m de berço. Acima do limiar de 2 dias que a fonte classifica como levemente afetado. Em 14/12 a Shippio, com dados até 8/12, informou espera de cerca de 2,0 dias; citando a Linerlytica, aponta cerca de 1,25 milhão de TEU aguardando em Shanghai e Ningbo somados. Em 24/12 a GoComet, com dados até 23/12, informou atraso mediano de porto de 3,5 dias em 30 dias (dias acrescidos à chegada planejada do contêiner).",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; a fonte informa apenas espera média de navios e ocupação de pátio",
       "since": "2026-11-25",
-      "verified": "2026-12-30",
-      "review_by": "2027-01-06",
+      "verified": "2026-12-31",
+      "review_by": "2027-01-07",
       "sources": [
+        {
+          "name": "BRF Logistics (relata a atualização Asia-Pacific Week 52 da Hapag-Lloyd, de 28/12)",
+          "date": "2026-12-30",
+          "url": "https://brf-logistics.com/brf-logistics-china-shipping-market-update-week-52/"
+        },
         {
           "name": "Shippio Trade News (dados Kpler/MarineTraffic de 23/12)",
           "date": "2026-12-28",
@@ -649,14 +674,19 @@
       "code": "CNNGB",
       "kind": "sea",
       "lv": 1,
-      "title": "Navios chegando em bloco, pátio cheio e ventos fortes; espera média de cerca de 1,3 dia",
-      "detail": "Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 1,28 dia, segundo a Kuehne+Nagel, com navios chegando em bloco após interrupções no norte da China, pátio com uso elevado e ventos fortes que podem aumentar os atrasos de navios maiores. Histórico: na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 1,3 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte), variando de 1 a 3 dias entre terminais, com pátio de alta densidade e obras de dragagem. A fonte espera que a chegada de navios em bloco leve a espera a 2 a 3 dias. Em 8/12 a mesma fonte citou omissões de escala em serviços para a América Latina. Em 16/12 a Oceanbridge informou demora de 3 a 4 dias para conseguir berço.",
+      "title": "Espera de cerca de 1,5 dia no Meishan; omissões de escala em alguns serviços",
+      "detail": "Em 30/12/2026 a BRF Logistics, citando a atualização Asia-Pacific Week 52 da Hapag-Lloyd, de 28/12, informou espera média para atracação de 36 horas no terminal Meishan, com omissões de escala em Ningbo em alguns serviços e parte da carga redirecionada para Hong Kong, Busan ou Singapore. Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação foi de cerca de 1,28 dia, segundo a Kuehne+Nagel, com navios chegando em bloco após interrupções no norte da China, pátio com uso elevado e ventos fortes que podem aumentar os atrasos de navios maiores. Histórico: na semana de 9 a 15/12/2026 a espera média de 7 dias para atracação foi de cerca de 1,3 dia, segundo a Kuehne+Nagel (abaixo do limiar de 2 dias da fonte), variando de 1 a 3 dias entre terminais, com pátio de alta densidade e obras de dragagem. A fonte espera que a chegada de navios em bloco leve a espera a 2 a 3 dias. Em 8/12 a mesma fonte citou omissões de escala em serviços para a América Latina. Em 16/12 a Oceanbridge informou demora de 3 a 4 dias para conseguir berço.",
       "dwell_d": 0,
       "dwell_basis": "sem base para estimar dias extras de carga parada; as fontes informam espera de navios, não permanência da carga",
       "since": "2026-11-24",
-      "verified": "2026-12-23",
-      "review_by": "2026-12-30",
+      "verified": "2026-12-31",
+      "review_by": "2027-01-07",
       "sources": [
+        {
+          "name": "BRF Logistics (relata a atualização Asia-Pacific Week 52 da Hapag-Lloyd, de 28/12)",
+          "date": "2026-12-30",
+          "url": "https://brf-logistics.com/brf-logistics-china-shipping-market-update-week-52/"
+        },
         {
           "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
           "date": "2026-12-22",
@@ -688,14 +718,19 @@
       "code": "SGSIN",
       "kind": "sea",
       "lv": 1,
-      "title": "Volume de fim de ano pressiona berço e pátio; espera média de cerca de 2,2 dias",
-      "detail": "Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,17 dias, segundo a Kuehne+Nagel, com volumes altos de fim de ano pressionando berços e pátio; os terminais priorizam o embarque em relação à descarga, o que pode atrasar a liberação de carga de importação e transbordo. Histórico: em 16/12/2026 a Oceanbridge informou congestionamento no transbordo em Singapore, com atrasos médios de 2 a 4 semanas em alguns armadores, no contexto das exportações da Europa. Na semana de 9 a 15/12 a Kuehne+Nagel informou espera média de navios de cerca de 1,35 dia (abaixo do limiar de 2 dias da fonte), com pátio congestionado e conexões de feeder interrompidas afetando a confiabilidade das programações. Recomenda-se confirmar a conexão com o armador para carga em transbordo.",
+      "title": "Espera média de cerca de 2 dias para atracação; pressão de fim de ano e cargas redirecionadas da China",
+      "detail": "Em 30/12/2026 a BRF Logistics, citando a atualização Asia-Pacific Week 52 da Hapag-Lloyd, de 28/12, informou espera média para atracação de 48 horas em Singapore, ante 60 horas na semana 51; a mesma atualização cita Singapore entre os portos que recebem carga redirecionada de portos chineses congestionados. Na semana de 16 a 22/12/2026 a espera média de 7 dias para atracação subiu para cerca de 2,17 dias, segundo a Kuehne+Nagel, com volumes altos de fim de ano pressionando berços e pátio; os terminais priorizam o embarque em relação à descarga, o que pode atrasar a liberação de carga de importação e transbordo. Histórico: em 16/12/2026 a Oceanbridge informou congestionamento no transbordo em Singapore, com atrasos médios de 2 a 4 semanas em alguns armadores, no contexto das exportações da Europa. Na semana de 9 a 15/12 a Kuehne+Nagel informou espera média de navios de cerca de 1,35 dia (abaixo do limiar de 2 dias da fonte), com pátio congestionado e conexões de feeder interrompidas afetando a confiabilidade das programações. Recomenda-se confirmar a conexão com o armador para carga em transbordo.",
       "dwell_d": 0,
       "dwell_basis": "sem estimativa aplicada: os atrasos de 2 a 4 semanas vêm de um único agente de carga e valem só para alguns armadores, portanto não são generalizáveis",
       "since": "2026-12-15",
-      "verified": "2026-12-23",
-      "review_by": "2026-12-30",
+      "verified": "2026-12-31",
+      "review_by": "2027-01-07",
       "sources": [
+        {
+          "name": "BRF Logistics (relata a atualização Asia-Pacific Week 52 da Hapag-Lloyd, de 28/12)",
+          "date": "2026-12-30",
+          "url": "https://brf-logistics.com/brf-logistics-china-shipping-market-update-week-52/"
+        },
         {
           "name": "Kuehne+Nagel (Port operational updates, 16 a 22 Dez 2026)",
           "date": "2026-12-22",
